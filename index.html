@@ -64,9 +64,14 @@
       </div>
       <button onclick="tutupWaToast()" class="text-slate-400 hover:text-white text-sm px-1">Tutup</button>
     </div>
-    <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition">
-      <span>Buka & Kirim WhatsApp Sekarang</span>
-    </a>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      <button type="button" onclick="salinPesanWATerakhir()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl border border-slate-600 transition">
+        Salin Teks WA
+      </button>
+      <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-xl flex items-center justify-center transition">
+        <span>Kirim ke WhatsApp</span>
+      </a>
+    </div>
   </div>
 
   <!-- KONTEN UTAMA -->
@@ -153,7 +158,7 @@
       <div id="panel-absensi-input" class="space-y-4">
         <form id="formAbsensi" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Absensi Harian Relawan</h3>
+            <h3 class="text-sm font-bold text-slate-900">Absensi Harian Team Dishwasher</h3>
             <span id="badgeHariKe" class="text-xs font-semibold px-2.5 py-1 bg-slate-100 rounded-full text-slate-600">0 / 10 Hari</span>
           </div>
 
@@ -163,13 +168,23 @@
               <input type="date" id="absTanggal" required onchange="cekTanggalAbsensi()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Anggaran Harian (Rp)</label>
-              <input type="number" id="absAnggaran" required placeholder="Contoh: 300000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 mb-1">Jam Masuk</label>
+              <input type="text" id="absJamMasuk" value="13.00 WIB" required placeholder="Contoh: 13.00 WIB" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
             </div>
           </div>
 
+          <div class="px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
+            <span id="infoHariIndonesia" class="font-semibold text-slate-800">-</span>
+            <span class="text-slate-500">Senin–Kamis 13.00 • Jum'at 14.00</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Anggaran Harian (Rp)</label>
+            <input type="number" id="absAnggaran" required placeholder="Contoh: 300000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+          </div>
+
           <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-semibold text-slate-500">Daftar Kehadiran (10 Relawan)</span>
+            <span class="text-xs font-semibold text-slate-500">Daftar Kehadiran (11 Anggota)</span>
             <button type="button" onclick="setSemuaHadir()" class="text-xs font-semibold text-emerald-600">Tandai Semua Hadir</button>
           </div>
 
@@ -194,6 +209,7 @@
             <h3 class="text-sm font-bold text-slate-900">Periode & Ringkasan Gaji</h3>
             <button onclick="kirimWARekapGaji()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
           </div>
+          <p class="text-[11px] text-slate-500">Perhitungan gaji mencakup 10 anggota (Dava Gusfahendra tidak diikutsertakan dalam perhitungan gaji).</p>
           <div class="flex gap-2">
             <input type="text" id="inputPeriodeGaji" placeholder="Contoh: 1 - 10 Nov 2026" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
             <button type="button" onclick="simpanPeriodeGaji()" class="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-xl">Simpan</button>
@@ -511,16 +527,107 @@
     let appData = null;
     let autoWA = true;
     let jenisHutangTerpilih = "bon";
+    let pesanWATerakhir = "";
 
-    const DEFAULT_RELAWAN = [
-      "Alfin Dimas Efendi", "Dian Dwi Bintang", "Emi Herlinawati",
-      "Imelda Elisa", "Punta Dewa", "Raditte Senja Raga",
-      "Ratna Lia", "Tamma Azifah", "Apriantanta Fariza Putra", "Noval Dio"
+    // Susunan 11 anggota untuk pesan WA (9 Relawan Terdata + 2 Relawan Tidak Terdata)
+    // sheetIdx: 0..9 menunjuk kolom C..L pada sheet Absensi; null untuk Dava Gusfahendra (tidak masuk perhitungan gaji)
+    const ANGGOTA_TERDATA_WA = [
+      { label: "Alfin Dimas Efendi", sheetIdx: 0 },
+      { label: "Dava Gusfahendra", sheetIdx: null },
+      { label: "Dian Dwi Bintang", sheetIdx: 1 },
+      { label: "Emi Herlinawati", sheetIdx: 2 },
+      { label: "Imelda Ellsa", sheetIdx: 3 },
+      { label: "Punta Dewa", sheetIdx: 4 },
+      { label: "Raditte Senja Raga", sheetIdx: 5 },
+      { label: "Ratna Lia", sheetIdx: 6 },
+      { label: "Tamma Azifah", sheetIdx: 7 }
     ];
+
+    const ANGGOTA_TIDAK_TERDATA_WA = [
+      { label: "Apriantanta Fariza Putra", sheetIdx: 8 },
+      { label: "Noval Dio", sheetIdx: 9 }
+    ];
+
+    function getMetaAbsensiMap() {
+      try {
+        return JSON.parse(localStorage.getItem("ompreng_absensi_meta") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMetaAbsensi(tgl, davaStatus, jamMasuk) {
+      const map = getMetaAbsensiMap();
+      map[tgl] = { davaStatus, jamMasuk };
+      localStorage.setItem("ompreng_absensi_meta", JSON.stringify(map));
+    }
 
     function todayISO() {
       const now = new Date();
       return new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().split("T")[0];
+    }
+
+    function parseLocalDate(isoDate) {
+      if (!isoDate || !isoDate.includes("-")) return null;
+      const parts = isoDate.split("-");
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    // Ketentuan hari kerja: SENIN-KAMIS masuk 13.00 WIB, JUM'AT masuk 14.00 WIB
+    function getDefaultJamMasuk(isoDate) {
+      const dt = parseLocalDate(isoDate);
+      if (!dt) return "13.00 WIB";
+      const day = dt.getDay(); // 0=Minggu, 1=Senin, ..., 5=Jumat, 6=Sabtu
+      if (day === 5) return "14.00 WIB";
+      return "13.00 WIB";
+    }
+
+    function formatHariTanggalID(isoDate) {
+      const dt = parseLocalDate(isoDate);
+      if (!dt) return isoDate || "-";
+      const hariList = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const bulanList = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      return `${hariList[dt.getDay()]}, ${dt.getDate()} ${bulanList[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function statusEmoji(st) {
+      if (st === "Hadir") return "✅";
+      if (st === "Terlambat") return "⏰";
+      return "📝";
+    }
+
+    function buatTeksAbsensiWA(tanggal, jamMasuk, sheetStatuses, davaStatus) {
+      const hariTeks = formatHariTanggalID(tanggal);
+      const jamTeks = (jamMasuk || getDefaultJamMasuk(tanggal)).trim();
+
+      let jmlHadir = 0;
+      let jmlTerlambat = 0;
+      let jmlIzinSakit = 0;
+
+      const hitung = (st) => {
+        if (st === "Hadir") jmlHadir++;
+        else if (st === "Terlambat") jmlTerlambat++;
+        else jmlIzinSakit++;
+      };
+
+      const barisTerdata = ANGGOTA_TERDATA_WA.map((org, idx) => {
+        const st = org.sheetIdx === null ? (davaStatus || "Hadir") : (sheetStatuses[org.sheetIdx] || "Hadir");
+        hitung(st);
+        return `${idx + 1}. ${org.label} ${statusEmoji(st)}`;
+      }).join("\n");
+
+      const barisTidakTerdata = ANGGOTA_TIDAK_TERDATA_WA.map((org, idx) => {
+        const st = sheetStatuses[org.sheetIdx] || "Hadir";
+        hitung(st);
+        return `${idx + 1}. ${org.label} ${statusEmoji(st)}`;
+      }).join("\n");
+
+      const totalAnggota = ANGGOTA_TERDATA_WA.length + ANGGOTA_TIDAK_TERDATA_WA.length;
+
+      return `ABSEN KEHADIRAN HARIAN - TEAM DISHWASHER\n\nHARI: ${hariTeks}\nJAM MASUK: ${jamTeks}\n\nRELAWAN TERDATA:\n${barisTerdata}\n\nRELAWAN TIDAK TERDATA:\n${barisTidakTerdata}\n\nKETERANGAN:\n✅ Hadir: ${jmlHadir} orang\n⏰ Terlambat: ${jmlTerlambat} orang\n📝 Izin/Sakit: ${jmlIzinSakit} orang\n\nTOTAL ANGGOTA: ${totalAnggota} ORANG\nNOTE: Relawan terdata yang tidak masuk kerja tetap akan dicatat kehadirannya secara manual.`;
     }
 
     function rp(angka) {
@@ -537,6 +644,7 @@
         const el = document.getElementById(id);
         if (el && !el.value) el.value = t;
       });
+      cekTanggalAbsensi();
     }
 
     function toggleAutoWA() {
@@ -559,6 +667,7 @@
     }
 
     function prosesKirimWA(pesan, ringkasanJudul, paksaBuka = false) {
+      pesanWATerakhir = pesan;
       const url = buildWaUrl(pesan);
       const toast = document.getElementById("waToast");
       document.getElementById("waToastDesc").innerText = ringkasanJudul;
@@ -567,6 +676,22 @@
 
       if (autoWA || paksaBuka) {
         window.location.href = url;
+      }
+    }
+
+    async function salinPesanWATerakhir() {
+      if (!pesanWATerakhir) return;
+      try {
+        await navigator.clipboard.writeText(pesanWATerakhir);
+        alert("Teks laporan WhatsApp berhasil disalin.");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = pesanWATerakhir;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("Teks laporan WhatsApp berhasil disalin.");
       }
     }
 
@@ -698,41 +823,65 @@
     function kirimWASaldo() {
       if (!appData) return;
       const rows = appData.saldoTerpadu.rows || [];
-      let teks = `*LAPORAN SALDO TERPADU OMPRENG*
-Tanggal: ${todayISO()}
-
-`;
+      let teks = `*LAPORAN SALDO TERPADU OMPRENG*\nTanggal: ${todayISO()}\n\n`;
       rows.forEach(r => {
         if (String(r.komponen).toUpperCase().includes("SISA SALDO")) {
-          teks += `
-*${r.komponen}: ${rp(r.netto)}*`;
+          teks += `\n*${r.komponen}: ${rp(r.netto)}*`;
         } else {
           const val = r.masuk > 0 ? `+${rp(r.masuk)}` : (r.keluar > 0 ? `-${rp(r.keluar)}` : rp(0));
-          teks += `• ${r.komponen}: ${val}
-`;
+          teks += `• ${r.komponen}: ${val}\n`;
         }
       });
       prosesKirimWA(teks, "Laporan Saldo Terpadu siap dikirim.", true);
     }
 
     // ==================== RENDER 2: ABSENSI & GAJI ====================
-    function renderFormRelawan(names, existingStatuses = []) {
+    function buatSelectStatusHTML(attrName, attrVal, selectedVal) {
+      return `
+        <select ${attrName}="${attrVal}" class="abs-status-select px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800">
+          <option value="Hadir" ${selectedVal === "Hadir" ? "selected" : ""}>Hadir ✅</option>
+          <option value="Terlambat" ${selectedVal === "Terlambat" ? "selected" : ""}>Terlambat ⏰</option>
+          <option value="Izin" ${selectedVal === "Izin" ? "selected" : ""}>Izin 📝</option>
+          <option value="Sakit" ${selectedVal === "Sakit" ? "selected" : ""}>Sakit 📝</option>
+        </select>
+      `;
+    }
+
+    function renderFormRelawan(existingSheetStatuses = [], davaStatus = "Hadir") {
       const container = document.getElementById("daftarInputRelawan");
-      container.innerHTML = "";
-      names.forEach((nama, idx) => {
-        const val = existingStatuses[idx] || "Hadir";
-        container.innerHTML += `
+      let html = `<p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Relawan Terdata (9 Orang)</p>`;
+
+      ANGGOTA_TERDATA_WA.forEach((org, idx) => {
+        const val = org.sheetIdx === null ? (davaStatus || "Hadir") : (existingSheetStatuses[org.sheetIdx] || "Hadir");
+        const attrName = org.sheetIdx === null ? "data-dava-status" : "data-sheet-idx";
+        const attrVal = org.sheetIdx === null ? "1" : org.sheetIdx;
+        const badgeDava = org.sheetIdx === null
+          ? `<span class="block text-[10px] font-normal text-amber-600">Tidak masuk perhitungan gaji</span>`
+          : "";
+        html += `
           <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
-            <span class="text-xs font-semibold text-slate-800 pr-2">${idx + 1}. ${nama}</span>
-            <select data-relawan-idx="${idx}" class="abs-status-select px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800">
-              <option value="Hadir" ${val === "Hadir" ? "selected" : ""}>Hadir</option>
-              <option value="Terlambat" ${val === "Terlambat" ? "selected" : ""}>Terlambat</option>
-              <option value="Izin" ${val === "Izin" ? "selected" : ""}>Izin</option>
-              <option value="Sakit" ${val === "Sakit" ? "selected" : ""}>Sakit</option>
-            </select>
+            <div class="pr-2">
+              <span class="text-xs font-semibold text-slate-800">${idx + 1}. ${org.label}</span>
+              ${badgeDava}
+            </div>
+            ${buatSelectStatusHTML(attrName, attrVal, val)}
           </div>
         `;
       });
+
+      html += `<p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-3">Relawan Tidak Terdata (2 Orang)</p>`;
+
+      ANGGOTA_TIDAK_TERDATA_WA.forEach((org, idx) => {
+        const val = existingSheetStatuses[org.sheetIdx] || "Hadir";
+        html += `
+          <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
+            <span class="text-xs font-semibold text-slate-800 pr-2">${idx + 1}. ${org.label}</span>
+            ${buatSelectStatusHTML("data-sheet-idx", org.sheetIdx, val)}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
     }
 
     function setSemuaHadir() {
@@ -740,20 +889,29 @@ Tanggal: ${todayISO()}
     }
 
     function cekTanggalAbsensi() {
-      if (!appData) return;
       const tgl = document.getElementById("absTanggal").value;
+      const infoHariEl = document.getElementById("infoHariIndonesia");
+      if (infoHariEl) {
+        infoHariEl.innerText = formatHariTanggalID(tgl);
+      }
+
+      const meta = getMetaAbsensiMap()[tgl] || {};
+      document.getElementById("absJamMasuk").value = meta.jamMasuk || getDefaultJamMasuk(tgl);
+
+      if (!appData) {
+        renderFormRelawan([], meta.davaStatus || "Hadir");
+        return;
+      }
       const found = (appData.absensi.list || []).find(item => item.tanggal === tgl);
-      const names = appData.absensi.relawanNames || DEFAULT_RELAWAN;
       if (found) {
         document.getElementById("absAnggaran").value = found.anggaranHarian || "";
-        renderFormRelawan(names, found.status);
+        renderFormRelawan(found.status || [], meta.davaStatus || "Hadir");
       } else {
-        renderFormRelawan(names);
+        renderFormRelawan([], meta.davaStatus || "Hadir");
       }
     }
 
     function renderAbsensi() {
-      const names = appData.absensi.relawanNames || DEFAULT_RELAWAN;
       const list = appData.absensi.list || [];
       document.getElementById("badgeHariKe").innerText = `${list.length} / 10 Hari`;
       cekTanggalAbsensi();
@@ -766,11 +924,13 @@ Tanggal: ${todayISO()}
       }
 
       list.forEach((item, idx) => {
+        const meta = getMetaAbsensiMap()[item.tanggal] || {};
+        const jamTampil = meta.jamMasuk || getDefaultJamMasuk(item.tanggal);
         wadah.innerHTML += `
           <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/70 flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${item.tanggal} (${item.hari || ""})</p>
-              <p class="text-xs text-slate-500 mt-0.5">Hadir: ${item.hadirTotal} org • Gaji/org: ${rp(item.gajiPerOrang)}</p>
+              <p class="text-xs font-bold text-slate-900">${formatHariTanggalID(item.tanggal)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">Masuk ${jamTampil} • Hadir Gaji: ${item.hadirTotal} org • ${rp(item.gajiPerOrang)}/org</p>
               <p class="text-xs text-slate-400">Anggaran: ${rp(item.anggaranHarian)}</p>
             </div>
             <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">
@@ -783,20 +943,11 @@ Tanggal: ${todayISO()}
 
     function kirimWAAbsensiIdx(idx) {
       const item = appData.absensi.list[idx];
-      const names = appData.absensi.relawanNames || DEFAULT_RELAWAN;
-      let teks = `*ABSENSI HARIAN OMPRENG*
-Tanggal: ${item.tanggal}
-Hadir: ${item.hadirTotal} Relawan
-Anggaran: ${rp(item.anggaranHarian)}
-Gaji/Orang: ${rp(item.gajiPerOrang)}
-
-*Detail Kehadiran:*
-`;
-      names.forEach((nm, i) => {
-        teks += `${i + 1}. ${nm}: ${item.status[i] || "-"}
-`;
-      });
-      prosesKirimWA(teks, `Absensi ${item.tanggal} siap dikirim.`, true);
+      const meta = getMetaAbsensiMap()[item.tanggal] || {};
+      const jamMasuk = meta.jamMasuk || getDefaultJamMasuk(item.tanggal);
+      const davaStatus = meta.davaStatus || "Hadir";
+      const teks = buatTeksAbsensiWA(item.tanggal, jamMasuk, item.status || [], davaStatus);
+      prosesKirimWA(teks, `Absensi ${formatHariTanggalID(item.tanggal)} siap dikirim.`, true);
     }
 
     document.getElementById("formAbsensi").addEventListener("submit", async function(e) {
@@ -806,28 +957,26 @@ Gaji/Orang: ${rp(item.gajiPerOrang)}
       btn.innerText = "Menyimpan...";
 
       const tanggal = document.getElementById("absTanggal").value;
+      const jamMasuk = (document.getElementById("absJamMasuk").value || "").trim() || getDefaultJamMasuk(tanggal);
       const anggaranHarian = Number(document.getElementById("absAnggaran").value) || 0;
-      const statuses = Array.from(document.querySelectorAll(".abs-status-select")).map(s => s.value);
-      const names = (appData && appData.absensi.relawanNames) ? appData.absensi.relawanNames : DEFAULT_RELAWAN;
+
+      // Kumpulkan 10 status sesuai urutan kolom C..L pada sheet Absensi (Dava tidak dikirim ke Sheets agar rumus gaji tidak bergeser)
+      const sheetStatuses = new Array(10).fill("Hadir");
+      document.querySelectorAll("select[data-sheet-idx]").forEach(sel => {
+        const i = Number(sel.getAttribute("data-sheet-idx"));
+        sheetStatuses[i] = sel.value;
+      });
+
+      const davaSel = document.querySelector("select[data-dava-status]");
+      const davaStatus = davaSel ? davaSel.value : "Hadir";
 
       try {
-        await postAction({ action: "saveAbsensi", tanggal, statuses, anggaranHarian });
+        await postAction({ action: "saveAbsensi", tanggal, statuses: sheetStatuses, anggaranHarian });
+        saveMetaAbsensi(tanggal, davaStatus, jamMasuk);
         await muatSemuaData();
 
-        const hadirCount = statuses.filter(s => s === "Hadir" || s === "Terlambat").length;
-        const perOrang = hadirCount > 0 ? Math.round(anggaranHarian / hadirCount) : 0;
-        let teks = `*ABSENSI HARIAN OMPRENG*
-Tanggal: ${tanggal}
-Hadir: ${hadirCount} Relawan
-Anggaran: ${rp(anggaranHarian)}
-Estimasi Gaji/Orang: ${rp(perOrang)}
-
-`;
-        names.forEach((nm, i) => {
-          teks += `${i + 1}. ${nm}: ${statuses[i]}
-`;
-        });
-        prosesKirimWA(teks, `Absensi tanggal ${tanggal} tersimpan.`);
+        const teks = buatTeksAbsensiWA(tanggal, jamMasuk, sheetStatuses, davaStatus);
+        prosesKirimWA(teks, `Absensi ${formatHariTanggalID(tanggal)} tersimpan.`);
       } finally {
         btn.disabled = false;
         btn.innerText = "Simpan Absensi Harian";
@@ -926,25 +1075,15 @@ Estimasi Gaji/Orang: ${rp(perOrang)}
     function kirimWASlipGaji(idx) {
       const g = appData.rekapGaji.list[idx];
       const periode = appData.rekapGaji.periode || "-";
-      const teks = `*SLIP GAJI RELAWAN OMPRENG*
-Periode: ${periode}
-Nama: *${g.nama}*
-Status: ${g.status}
-Total Hadir: ${g.hariHadir} hari
-Gaji Dibayar: *${rp(g.gajiDibayar)}*
-Status Transfer: ${g.statusTransfer}`;
+      const teks = `*SLIP GAJI RELAWAN OMPRENG*\nPeriode: ${periode}\nNama: *${g.nama}*\nStatus: ${g.status}\nTotal Hadir: ${g.hariHadir} hari\nGaji Dibayar: *${rp(g.gajiDibayar)}*\nStatus Transfer: ${g.statusTransfer}`;
       prosesKirimWA(teks, `Slip gaji ${g.nama} siap dikirim.`, true);
     }
 
     function kirimWARekapGaji() {
       const rg = appData.rekapGaji;
-      let teks = `*REKAP GAJI RELAWAN OMPRENG*
-Periode: ${rg.periode || "-"}
-
-`;
+      let teks = `*REKAP GAJI RELAWAN OMPRENG*\nPeriode: ${rg.periode || "-"}\n\n`;
       (rg.list || []).forEach(g => {
-        teks += `${g.no}. ${g.nama} (${g.hariHadir} hr): *${rp(g.gajiDibayar)}* [${g.statusTransfer}]
-`;
+        teks += `${g.no}. ${g.nama} (${g.hariHadir} hr): *${rp(g.gajiDibayar)}* [${g.statusTransfer}]\n`;
       });
       prosesKirimWA(teks, "Rekap Gaji 10 Relawan siap dikirim.", true);
     }
@@ -1044,14 +1183,7 @@ Periode: ${rg.periode || "-"}
         await muatSemuaData();
 
         const tot = payload.me + payload.amir + payload.rodiyah;
-        const teks = `*CATATAN PENGAMBILAN LIMBAH OMPRENG*
-Tanggal: ${payload.tanggal}
-Jenis: ${payload.jenis}
-• Me: ${payload.me} KG
-• Amir: ${payload.amir} KG
-• Rodiyah: ${payload.rodiyah} KG
-*Total: ${tot} KG*
-Ket: ${payload.keterangan || "-"}`;
+        const teks = `*CATATAN PENGAMBILAN LIMBAH OMPRENG*\nTanggal: ${payload.tanggal}\nJenis: ${payload.jenis}\n• Me: ${payload.me} KG\n• Amir: ${payload.amir} KG\n• Rodiyah: ${payload.rodiyah} KG\n*Total: ${tot} KG*\nKet: ${payload.keterangan || "-"}`;
         prosesKirimWA(teks, `Limbah ${tot} KG tersimpan.`);
       } finally {
         btn.disabled = false;
@@ -1061,14 +1193,7 @@ Ket: ${payload.keterangan || "-"}`;
 
     function kirimWAInputLimbah(idx) {
       const item = appData.limbah.inputList[idx];
-      const teks = `*CATATAN PENGAMBILAN LIMBAH OMPRENG*
-Tanggal: ${item.tanggal}
-Jenis: ${item.jenis}
-• Me: ${item.me} KG
-• Amir: ${item.amir} KG
-• Rodiyah: ${item.rodiyah} KG
-*Total: ${item.totalKg} KG*
-Ket: ${item.keterangan || "-"}`;
+      const teks = `*CATATAN PENGAMBILAN LIMBAH OMPRENG*\nTanggal: ${item.tanggal}\nJenis: ${item.jenis}\n• Me: ${item.me} KG\n• Amir: ${item.amir} KG\n• Rodiyah: ${item.rodiyah} KG\n*Total: ${item.totalKg} KG*\nKet: ${item.keterangan || "-"}`;
       prosesKirimWA(teks, "Catatan limbah siap dikirim.", true);
     }
 
@@ -1096,12 +1221,7 @@ Ket: ${item.keterangan || "-"}`;
         document.getElementById("bayarLimbahRef").value = "";
         await muatSemuaData();
 
-        const teks = `*BUKTI PEMBAYARAN LIMBAH OMPRENG*
-Tanggal: ${payload.tanggal}
-Pengambil: *${payload.pengambil}*
-Nominal: *${rp(payload.nominal)}*
-Metode: ${payload.metode}
-Periode: ${payload.periode || "-"}`;
+        const teks = `*BUKTI PEMBAYARAN LIMBAH OMPRENG*\nTanggal: ${payload.tanggal}\nPengambil: *${payload.pengambil}*\nNominal: *${rp(payload.nominal)}*\nMetode: ${payload.metode}\nPeriode: ${payload.periode || "-"}`;
         prosesKirimWA(teks, `Pembayaran limbah ${payload.pengambil} tersimpan.`);
       } finally {
         btn.disabled = false;
@@ -1111,12 +1231,7 @@ Periode: ${payload.periode || "-"}`;
 
     function kirimWABayarLimbah(idx) {
       const item = appData.limbah.pembayaranList[idx];
-      const teks = `*BUKTI PEMBAYARAN LIMBAH OMPRENG*
-Tanggal: ${item.tanggal}
-Pengambil: *${item.pengambil}*
-Nominal: *${rp(item.nominal)}*
-Metode: ${item.metode}
-Periode: ${item.periode || "-"}`;
+      const teks = `*BUKTI PEMBAYARAN LIMBAH OMPRENG*\nTanggal: ${item.tanggal}\nPengambil: *${item.pengambil}*\nNominal: *${rp(item.nominal)}*\nMetode: ${item.metode}\nPeriode: ${item.periode || "-"}`;
       prosesKirimWA(teks, "Bukti bayar limbah siap dikirim.", true);
     }
 
@@ -1134,17 +1249,9 @@ Periode: ${item.periode || "-"}`;
 
     function kirimWARekapLimbah() {
       const l = appData.limbah;
-      let teks = `*REKAP LIMBAH & TAGIHAN OMPRENG*
-Periode: ${l.filter.mulai} s/d ${l.filter.akhir}
-Tarif: ${rp(l.filter.tarif)}/KG
-
-`;
+      let teks = `*REKAP LIMBAH & TAGIHAN OMPRENG*\nPeriode: ${l.filter.mulai} s/d ${l.filter.akhir}\nTarif: ${rp(l.filter.tarif)}/KG\n\n`;
       (l.rekap || []).forEach(r => {
-        teks += `*${r.pengambil}* (${r.totalKg} KG)
-Total Tagihan: ${rp(r.totalTagihan)} | Bayar: ${rp(r.pembayaranPeriode)}
-Sisa Tagihan: *${rp(r.sisaTagihan)}* (${r.status})
-
-`;
+        teks += `*${r.pengambil}* (${r.totalKg} KG)\nTotal Tagihan: ${rp(r.totalTagihan)} | Bayar: ${rp(r.pembayaranPeriode)}\nSisa Tagihan: *${rp(r.sisaTagihan)}* (${r.status})\n\n`;
       });
       prosesKirimWA(teks, "Rekap tagihan limbah siap dikirim.", true);
     }
@@ -1225,12 +1332,7 @@ Sisa Tagihan: *${rp(r.sisaTagihan)}* (${r.status})
         const rekapOrang = (appData.hutang.rekap || []).find(x => x.nama === payload.nama);
         const sisa = rekapOrang ? rekapOrang.sisaHutang : 0;
         const label = jenisHutangTerpilih === "bon" ? "BON / HUTANG BARU" : "PELUNASAN HUTANG";
-        const teks = `*CATATAN ${label} OMPRENG*
-Tanggal: ${payload.tanggal}
-Nama: *${payload.nama}*
-Nominal: *${rp(nom)}*
-Keterangan: ${payload.keterangan || "-"}
-*Sisa Hutang Saat Ini: ${rp(sisa)}*`;
+        const teks = `*CATATAN ${label} OMPRENG*\nTanggal: ${payload.tanggal}\nNama: *${payload.nama}*\nNominal: *${rp(nom)}*\nKeterangan: ${payload.keterangan || "-"}\n*Sisa Hutang Saat Ini: ${rp(sisa)}*`;
         prosesKirimWA(teks, `Catatan hutang ${payload.nama} tersimpan.`);
       } finally {
         btn.disabled = false;
@@ -1243,27 +1345,17 @@ Keterangan: ${payload.keterangan || "-"}
       const nom = h.bon > 0 ? h.bon : h.pelunasan;
       const rekapOrang = (appData.hutang.rekap || []).find(x => x.nama === h.nama);
       const sisa = rekapOrang ? rekapOrang.sisaHutang : 0;
-      const teks = `*BUKTI ${h.jenis.toUpperCase()} OMPRENG*
-Tanggal: ${h.tanggal}
-Nama: *${h.nama}*
-Nominal: *${rp(nom)}*
-Ket: ${h.keterangan || "-"}
-*Sisa Hutang Terkini: ${rp(sisa)}*`;
+      const teks = `*BUKTI ${h.jenis.toUpperCase()} OMPRENG*\nTanggal: ${h.tanggal}\nNama: *${h.nama}*\nNominal: *${rp(nom)}*\nKet: ${h.keterangan || "-"}\n*Sisa Hutang Terkini: ${rp(sisa)}*`;
       prosesKirimWA(teks, "Bukti hutang siap dikirim.", true);
     }
 
     function kirimWARekapHutang() {
-      let teks = `*REKAP HUTANG RELAWAN OMPRENG*
-Tanggal: ${todayISO()}
-
-`;
+      let teks = `*REKAP HUTANG RELAWAN OMPRENG*\nTanggal: ${todayISO()}\n\n`;
       (appData.hutang.rekap || []).forEach(r => {
         if (r.nama === "TOTAL") {
-          teks += `
-*TOTAL SISA HUTANG: ${rp(r.sisaHutang)}*`;
+          teks += `\n*TOTAL SISA HUTANG: ${rp(r.sisaHutang)}*`;
         } else if (r.sisaHutang > 0) {
-          teks += `• ${r.nama}: *${rp(r.sisaHutang)}* (${r.status})
-`;
+          teks += `• ${r.nama}: *${rp(r.sisaHutang)}* (${r.status})\n`;
         }
       });
       prosesKirimWA(teks, "Rekap sisa hutang siap dikirim.", true);
@@ -1310,13 +1402,7 @@ Tanggal: ${todayISO()}
         document.getElementById("keluarCatatan").value = "";
         await muatSemuaData();
 
-        const teks = `*PENGELUARAN TAMBAHAN OMPRENG*
-Tanggal: ${payload.tanggal}
-Kategori: ${payload.kategori}
-Nominal: *${rp(payload.nominal)}*
-Metode: ${payload.metode}
-Penerima: ${payload.penerima || "-"}
-Catatan: ${payload.catatan || "-"}`;
+        const teks = `*PENGELUARAN TAMBAHAN OMPRENG*\nTanggal: ${payload.tanggal}\nKategori: ${payload.kategori}\nNominal: *${rp(payload.nominal)}*\nMetode: ${payload.metode}\nPenerima: ${payload.penerima || "-"}\nCatatan: ${payload.catatan || "-"}`;
         prosesKirimWA(teks, `Pengeluaran ${rp(payload.nominal)} tersimpan.`);
       } finally {
         btn.disabled = false;
@@ -1326,18 +1412,12 @@ Catatan: ${payload.catatan || "-"}`;
 
     function kirimWAPengeluaran(idx) {
       const p = appData.pengeluaran[idx];
-      const teks = `*PENGELUARAN TAMBAHAN OMPRENG*
-Tanggal: ${p.tanggal}
-Kategori: ${p.kategori}
-Nominal: *${rp(p.nominal)}*
-Metode: ${p.metode}
-Penerima: ${p.penerima || "-"}
-Catatan: ${p.catatan || "-"}`;
+      const teks = `*PENGELUARAN TAMBAHAN OMPRENG*\nTanggal: ${p.tanggal}\nKategori: ${p.kategori}\nNominal: *${rp(p.nominal)}*\nMetode: ${p.metode}\nPenerima: ${p.penerima || "-"}\nCatatan: ${p.catatan || "-"}`;
       prosesKirimWA(teks, "Bukti pengeluaran siap dikirim.", true);
     }
 
     initDates();
-    renderFormRelawan(DEFAULT_RELAWAN);
+    renderFormRelawan([], "Hadir");
     muatSemuaData();
   </script>
 </body>
