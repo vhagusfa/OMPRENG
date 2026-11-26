@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ompreng">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='112' font-size='84' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='bold'%3EO%3C/text%3E%3C/svg%3E">
+  <title>Ompreng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bottom-nav {
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-100">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900">Ompreng</h1>
+        </div>
+        <p id="syncStatus" class="text-xs text-slate-500 mt-0.5">Menghubungkan data...</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleAutoWA()" id="btnAutoWA" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 active:scale-95 transition">
+          <span id="dotAutoWA" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Auto WA: ON</span>
+        </button>
+        <button type="button" onclick="muatSemuaData()" id="btnRefresh" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-700 active:scale-95 transition" title="Muat Ulang">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER NOTIFIKASI WA SETELAH SIMPAN -->
+  <div id="waToast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-lg mx-auto bg-slate-900 text-white p-4 rounded-2xl shadow-xl border border-slate-700">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Tersimpan ke Spreadsheet</p>
+        <p id="waToastDesc" class="text-sm text-slate-200 mt-0.5">Laporan siap dikirim ke WhatsApp.</p>
+      </div>
+      <button onclick="tutupWaToast()" class="text-slate-400 hover:text-white text-sm px-1">Tutup</button>
+    </div>
+    <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition">
+      <span>Buka & Kirim WhatsApp Sekarang</span>
+    </a>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-lg mx-auto px-4 pt-4">
+
+    <!-- ==================== TAB 1: SALDO TERPADU ==================== -->
+    <section id="tab-saldo" class="tab-panel space-y-4">
+      <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <p class="text-xs uppercase tracking-wider text-slate-400">Sisa Saldo Sekarang</p>
+          <button onclick="kirimWASaldo()" class="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold active:scale-95">
+            Kirim WA
+          </button>
+        </div>
+        <h2 id="saldoSekarang" class="text-3xl font-bold mt-1 mb-4">Rp 0</h2>
+        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800 text-xs">
+          <div>
+            <p class="text-slate-400">Total Kas Masuk</p>
+            <p id="totalKasMasuk" class="text-sm font-semibold text-emerald-400 mt-0.5">Rp 0</p>
+          </div>
+          <div>
+            <p class="text-slate-400">Total Kas Keluar</p>
+            <p id="totalKasKeluar" class="text-sm font-semibold text-rose-400 mt-0.5">Rp 0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Cepat Hutang & Limbah -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 shadow-sm">
+          <p class="text-xs text-slate-500">Total Sisa Hutang</p>
+          <p id="cardSisaHutang" class="text-base font-bold text-amber-600 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 shadow-sm">
+          <p class="text-xs text-slate-500">Sisa Tagihan Limbah</p>
+          <p id="cardSisaLimbah" class="text-base font-bold text-blue-600 mt-1">Rp 0</p>
+        </div>
+      </div>
+
+      <!-- Rincian Komponen Saldo Terpadu -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Rincian Saldo Terpadu</h3>
+        <div id="listKomponenSaldo" class="space-y-2.5 text-sm"></div>
+      </div>
+
+      <!-- Pengaturan Saldo Awal -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-1">Pengaturan Saldo Awal</h3>
+        <p class="text-xs text-slate-500 mb-4">Isi satu kali sebelum memulai pencatatan transaksi baru.</p>
+        <form id="formSaldoAwal" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Saldo Awal Kas (Rp)</label>
+            <input type="number" id="inputSaldoAwalKas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Awal Me (Rp)</label>
+              <input type="number" id="inputAwalMe" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Awal Amir (Rp)</label>
+              <input type="number" id="inputAwalAmir" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Awal Rodiyah</label>
+              <input type="number" id="inputAwalRodiyah" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+            Simpan Pengaturan Saldo Awal
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ABSENSI & GAJI ==================== -->
+    <section id="tab-absensi" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 rounded-2xl">
+        <button type="button" onclick="switchSub('absensi', 'input')" id="sub-absensi-input" class="py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm">Input Absensi</button>
+        <button type="button" onclick="switchSub('absensi', 'gaji')" id="sub-absensi-gaji" class="py-2 text-xs font-bold rounded-xl text-slate-600">Rekap Gaji (10 Hari)</button>
+      </div>
+
+      <!-- Sub-tab Input Absensi -->
+      <div id="panel-absensi-input" class="space-y-4">
+        <form id="formAbsensi" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Absensi Harian Relawan</h3>
+            <span id="badgeHariKe" class="text-xs font-semibold px-2.5 py-1 bg-slate-100 rounded-full text-slate-600">0 / 10 Hari</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Kerja</label>
+              <input type="date" id="absTanggal" required onchange="cekTanggalAbsensi()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Anggaran Harian (Rp)</label>
+              <input type="number" id="absAnggaran" required placeholder="Contoh: 300000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-semibold text-slate-500">Daftar Kehadiran (10 Relawan)</span>
+            <button type="button" onclick="setSemuaHadir()" class="text-xs font-semibold text-emerald-600">Tandai Semua Hadir</button>
+          </div>
+
+          <div id="daftarInputRelawan" class="space-y-2"></div>
+
+          <button type="submit" id="btnSimpanAbsensi" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm shadow-sm active:scale-98 transition">
+            Simpan Absensi Harian
+          </button>
+        </form>
+
+        <!-- Riwayat Hari Kerja Terinput -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Riwayat Absensi Periode Ini</h3>
+          <div id="riwayatAbsensiList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Sub-tab Rekap Gaji -->
+      <div id="panel-absensi-gaji" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Periode & Ringkasan Gaji</h3>
+            <button onclick="kirimWARekapGaji()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="inputPeriodeGaji" placeholder="Contoh: 1 - 10 Nov 2026" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+            <button type="button" onclick="simpanPeriodeGaji()" class="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-xl">Simpan</button>
+          </div>
+          <div id="ringkasanGajiBox" class="pt-2 space-y-1.5 text-xs border-t border-slate-100"></div>
+        </div>
+
+        <div id="daftarRekapGaji" class="space-y-2.5"></div>
+
+        <div class="bg-rose-50 rounded-3xl p-4 border border-rose-200">
+          <p class="text-xs font-bold text-rose-800">Mulai Periode 10 Hari Kerja Baru</p>
+          <p class="text-xs text-rose-600 mt-0.5 mb-3">Pastikan rekap gaji periode ini sudah dikirim/dicatat sebelum mengosongkan tabel absensi.</p>
+          <button type="button" onclick="resetPeriodeAbsensi()" class="w-full py-2.5 bg-rose-600 text-white text-xs font-bold rounded-xl">
+            Reset Absensi & Mulai Periode Baru
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LIMBAH ==================== -->
+    <section id="tab-limbah" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-200/80 rounded-2xl">
+        <button type="button" onclick="switchSub('limbah', 'input')" id="sub-limbah-input" class="py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm">Input Harian</button>
+        <button type="button" onclick="switchSub('limbah', 'bayar')" id="sub-limbah-bayar" class="py-2 text-xs font-bold rounded-xl text-slate-600">Pembayaran</button>
+        <button type="button" onclick="switchSub('limbah', 'rekap')" id="sub-limbah-rekap" class="py-2 text-xs font-bold rounded-xl text-slate-600">Rekap Periode</button>
+      </div>
+
+      <!-- Sub-tab Input Harian Limbah -->
+      <div id="panel-limbah-input" class="space-y-4">
+        <form id="formInputLimbah" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900">Catat Pengambilan Limbah</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
+              <input type="date" id="limbahTanggal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Limbah</label>
+              <select id="limbahJenis" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="Nasi">Nasi</option>
+                <option value="Kentang">Kentang</option>
+                <option value="Roti">Roti</option>
+                <option value="Lontong">Lontong</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Me (KG)</label>
+              <input type="number" step="0.1" id="limbahMe" placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Amir (KG)</label>
+              <input type="number" step="0.1" id="limbahAmir" placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Rodiyah (KG)</label>
+              <input type="number" step="0.1" id="limbahRodiyah" placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan</label>
+            <input type="text" id="limbahKet" placeholder="Catatan tambahan (opsional)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+          </div>
+
+          <button type="submit" id="btnSimpanLimbah" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+            Simpan Pengambilan Limbah
+          </button>
+        </form>
+
+        <div class="space-y-2.5" id="riwayatInputLimbah"></div>
+      </div>
+
+      <!-- Sub-tab Pembayaran Limbah -->
+      <div id="panel-limbah-bayar" class="hidden space-y-4">
+        <form id="formBayarLimbah" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900">Terima Pembayaran Limbah</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Bayar</label>
+              <input type="date" id="bayarLimbahTgl" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nama Pengambil</label>
+              <select id="bayarLimbahNama" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+                <option value="Me">Me</option>
+                <option value="Amir">Amir</option>
+                <option value="Rodiyah">Rodiyah</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nominal Bayar (Rp)</label>
+              <input type="number" id="bayarLimbahNominal" required placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Metode</label>
+              <select id="bayarLimbahMetode" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="Tunai">Tunai</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="QRIS">QRIS</option>
+                <option value="E-Wallet">E-Wallet</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Periode / Ket.</label>
+              <input type="text" id="bayarLimbahPeriode" placeholder="Contoh: Minggu 1" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Bukti / Ref.</label>
+              <input type="text" id="bayarLimbahRef" placeholder="Opsional" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+          </div>
+
+          <button type="submit" id="btnBayarLimbah" class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+            Simpan Pembayaran Limbah
+          </button>
+        </form>
+
+        <div class="space-y-2.5" id="riwayatBayarLimbah"></div>
+      </div>
+
+      <!-- Sub-tab Rekap Limbah Periode -->
+      <div id="panel-limbah-rekap" class="hidden space-y-4">
+        <form id="formFilterLimbah" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Filter Periode & Tarif</h3>
+            <button type="button" onclick="kirimWARekapLimbah()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Mulai</label>
+              <input type="date" id="filterLimbahMulai" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Akhir</label>
+              <input type="date" id="filterLimbahAkhir" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Tarif Limbah per KG (Rp)</label>
+            <input type="number" id="filterLimbahTarif" required placeholder="Contoh: 1500" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-slate-900 text-white font-semibold rounded-xl text-sm">
+            Hitung Rekap Periode
+          </button>
+        </form>
+
+        <div id="hasilRekapLimbah" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HUTANG RELAWAN ==================== -->
+    <section id="tab-hutang" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 rounded-2xl">
+        <button type="button" onclick="switchSub('hutang', 'input')" id="sub-hutang-input" class="py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm">Catat Bon / Lunas</button>
+        <button type="button" onclick="switchSub('hutang', 'rekap')" id="sub-hutang-rekap" class="py-2 text-xs font-bold rounded-xl text-slate-600">Rekap Hutang</button>
+      </div>
+
+      <!-- Sub-tab Catat Hutang -->
+      <div id="panel-hutang-input" class="space-y-4">
+        <form id="formHutang" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900">Catatan Bon & Pelunasan</h3>
+
+          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+            <button type="button" id="btnJenisBon" onclick="pilihJenisHutang('bon')" class="py-2 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm">Bon / Hutang Baru</button>
+            <button type="button" id="btnJenisLunas" onclick="pilihJenisHutang('lunas')" class="py-2 text-xs font-bold rounded-lg text-slate-500">Pelunasan Hutang</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
+              <input type="date" id="hutangTanggal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Nama</label>
+              <select id="hutangNama" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+                <option value="Dian Dwi Bintang">Dian Dwi Bintang</option>
+                <option value="Alfin Dimas Efendi">Alfin Dimas Efendi</option>
+                <option value="Punta Dewa">Punta Dewa</option>
+                <option value="Imelda Elisa">Imelda Elisa</option>
+                <option value="Emi Herlinawati">Emi Herlinawati</option>
+                <option value="Ratna Lia">Ratna Lia</option>
+                <option value="Temon">Temon</option>
+                <option value="Mentu">Mentu</option>
+                <option value="Simen">Simen</option>
+                <option value="Komeng">Komeng</option>
+                <option value="Dava">Dava</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp)</label>
+            <input type="number" id="hutangNominal" required placeholder="Contoh: 50000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan</label>
+            <input type="text" id="hutangKet" placeholder="Contoh: Kasbon harian / potong gaji" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+          </div>
+
+          <button type="submit" id="btnSimpanHutang" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+            Simpan Catatan Hutang
+          </button>
+        </form>
+
+        <div id="riwayatHutangList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Sub-tab Rekap Hutang -->
+      <div id="panel-hutang-rekap" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold text-slate-900">Rekap Sisa Hutang (11 Nama)</h3>
+          <button onclick="kirimWARekapHutang()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
+        </div>
+        <div id="daftarRekapHutang" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PENGELUARAN TAMBAHAN ==================== -->
+    <section id="tab-keluar" class="tab-panel hidden space-y-4">
+      <form id="formPengeluaran" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
+        <h3 class="text-sm font-bold text-slate-900">Catat Pengeluaran Tambahan</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
+            <input type="date" id="keluarTanggal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Kategori</label>
+            <select id="keluarKategori" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="Operasional">Operasional</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Makan">Makan</option>
+              <option value="Peralatan">Peralatan</option>
+              <option value="Perawatan">Perawatan</option>
+              <option value="Tagihan">Tagihan</option>
+              <option value="Pribadi">Pribadi</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp)</label>
+            <input type="number" id="keluarNominal" required placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Metode</label>
+            <select id="keluarMetode" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="Tunai">Tunai</option>
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="QRIS">QRIS</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Penerima / Toko</label>
+          <input type="text" id="keluarPenerima" placeholder="Contoh: Toko Sabun / SPBU" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Catatan</label>
+          <input type="text" id="keluarCatatan" placeholder="Keterangan pembelian (opsional)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+        </div>
+
+        <button type="submit" id="btnSimpanKeluar" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+          Simpan Pengeluaran
+        </button>
+      </form>
+
+      <div id="riwayatPengeluaranList" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH (5 MENU UTAMA) -->
+  <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-2">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 text-center">
+      <button type="button" onclick="switchTab('saldo')" id="nav-saldo" class="nav-btn flex flex-col items-center py-1 text-slate-900 font-bold">
+        <span class="text-xs">Saldo</span>
+      </button>
+      <button type="button" onclick="switchTab('absensi')" id="nav-absensi" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
+        <span class="text-xs">Absensi</span>
+      </button>
+      <button type="button" onclick="switchTab('limbah')" id="nav-limbah" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
+        <span class="text-xs">Limbah</span>
+      </button>
+      <button type="button" onclick="switchTab('hutang')" id="nav-hutang" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
+        <span class="text-xs">Hutang</span>
+      </button>
+      <button type="button" onclick="switchTab('keluar')" id="nav-keluar" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
+        <span class="text-xs">Keluar</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwS8UQZqK6Ozkn4vZ6h-MnBpgz4efqYHiZmn2uIzkIhPHB18lfaQ3lzkZTDkyHWYak/exec";
+
+    let appData = null;
+    let autoWA = true;
+    let jenisHutangTerpilih = "bon";
+
+    const DEFAULT_RELAWAN = [
+      "Alfin Dimas Efendi", "Dian Dwi Bintang", "Emi Herlinawati",
+      "Imelda Elisa", "Punta Dewa", "Raditte Senja Raga",
+      "Ratna Lia", "Tamma Azifah", "Apriantanta Fariza Putra", "Noval Dio"
+    ];
+
+    function todayISO() {
+      const now = new Date();
+      return new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().split("T")[0];
+    }
+
+    function rp(angka) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0
+      }).format(Number(angka) || 0);
+    }
+
+    function initDates() {
+      const t = todayISO();
+      ["absTanggal", "limbahTanggal", "bayarLimbahTgl", "hutangTanggal", "keluarTanggal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = t;
+      });
+    }
+
+    function toggleAutoWA() {
+      autoWA = !autoWA;
+      const btn = document.getElementById("btnAutoWA");
+      const dot = document.getElementById("dotAutoWA");
+      if (autoWA) {
+        btn.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 active:scale-95 transition";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        btn.querySelector("span:last-child").innerText = "Auto WA: ON";
+      } else {
+        btn.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200 flex items-center gap-1.5 active:scale-95 transition";
+        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        btn.querySelector("span:last-child").innerText = "Auto WA: OFF";
+      }
+    }
+
+    function buildWaUrl(pesan) {
+      return "https://api.whatsapp.com/send?text=" + encodeURIComponent(pesan);
+    }
+
+    function prosesKirimWA(pesan, ringkasanJudul, paksaBuka = false) {
+      const url = buildWaUrl(pesan);
+      const toast = document.getElementById("waToast");
+      document.getElementById("waToastDesc").innerText = ringkasanJudul;
+      document.getElementById("waToastLink").href = url;
+      toast.classList.remove("hidden");
+
+      if (autoWA || paksaBuka) {
+        window.location.href = url;
+      }
+    }
+
+    function tutupWaToast() {
+      document.getElementById("waToast").classList.add("hidden");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.className = "nav-btn flex flex-col items-center py-1 text-slate-400 font-medium";
+      });
+      document.getElementById("nav-" + tabName).className = "nav-btn flex flex-col items-center py-1 text-slate-900 font-bold";
+    }
+
+    function switchSub(group, subName) {
+      const map = {
+        absensi: ["input", "gaji"],
+        limbah: ["input", "bayar", "rekap"],
+        hutang: ["input", "rekap"]
+      };
+      map[group].forEach(s => {
+        document.getElementById(`panel-${group}-${s}`).classList.add("hidden");
+        document.getElementById(`sub-${group}-${s}`).className = "py-2 text-xs font-bold rounded-xl text-slate-600";
+      });
+      document.getElementById(`panel-${group}-${subName}`).classList.remove("hidden");
+      document.getElementById(`sub-${group}-${subName}`).className = "py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm";
+    }
+
+    async function postAction(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.status === "error") {
+        alert(json.message || "Terjadi kesalahan pada server.");
+        throw new Error(json.message);
+      }
+      return json;
+    }
+
+    async function muatSemuaData() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.innerText = "Menyinkronkan...";
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const json = await res.json();
+        if (json.status === "success") {
+          appData = json;
+          renderSemua();
+          const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+          statusEl.innerText = "Tersinkron • " + jam;
+        }
+      } catch (err) {
+        statusEl.innerText = "Gagal menyinkronkan data";
+      }
+    }
+
+    function renderSemua() {
+      if (!appData) return;
+      renderSaldo();
+      renderAbsensi();
+      renderGaji();
+      renderLimbah();
+      renderHutang();
+      renderPengeluaran();
+    }
+
+    // ==================== RENDER 1: SALDO TERPADU ====================
+    function renderSaldo() {
+      const rows = appData.saldoTerpadu.rows || [];
+      const sisaRow = rows.find(r => String(r.komponen).toUpperCase().includes("SISA SALDO")) || rows[rows.length - 1];
+      if (sisaRow) {
+        document.getElementById("saldoSekarang").innerText = rp(sisaRow.netto);
+        document.getElementById("totalKasMasuk").innerText = rp(sisaRow.masuk);
+        document.getElementById("totalKasKeluar").innerText = rp(sisaRow.keluar);
+      }
+
+      const listEl = document.getElementById("listKomponenSaldo");
+      listEl.innerHTML = "";
+      rows.slice(0, -1).forEach(r => {
+        const nilaiTampil = r.masuk > 0 ? `+${rp(r.masuk)}` : (r.keluar > 0 ? `-${rp(r.keluar)}` : rp(0));
+        const warna = r.masuk > 0 ? "text-emerald-600" : (r.keluar > 0 ? "text-rose-600" : "text-slate-700");
+        listEl.innerHTML += `
+          <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+            <div>
+              <p class="font-semibold text-slate-800">${r.komponen}</p>
+              <p class="text-xs text-slate-400">${r.catatan || ""}</p>
+            </div>
+            <span class="font-bold ${warna}">${nilaiTampil}</span>
+          </div>
+        `;
+      });
+
+      const rekapH = appData.hutang.rekap || [];
+      const totH = rekapH.find(x => x.nama === "TOTAL");
+      document.getElementById("cardSisaHutang").innerText = rp(totH ? totH.sisaHutang : 0);
+
+      const rekapL = appData.limbah.rekap || [];
+      const totL = rekapL.find(x => x.pengambil === "TOTAL");
+      document.getElementById("cardSisaLimbah").innerText = rp(totL ? totL.sisaTagihan : 0);
+
+      document.getElementById("inputSaldoAwalKas").value = appData.saldoTerpadu.saldoAwalKas || 0;
+      const sa = appData.limbah.saldoAwal || {};
+      document.getElementById("inputAwalMe").value = sa.Me || 0;
+      document.getElementById("inputAwalAmir").value = sa.Amir || 0;
+      document.getElementById("inputAwalRodiyah").value = sa.Rodiyah || 0;
+    }
+
+    document.getElementById("formSaldoAwal").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      await postAction({
+        action: "setSaldoAwal",
+        saldoAwalKas: document.getElementById("inputSaldoAwalKas").value,
+        saldoLimbah: {
+          Me: document.getElementById("inputAwalMe").value,
+          Amir: document.getElementById("inputAwalAmir").value,
+          Rodiyah: document.getElementById("inputAwalRodiyah").value
+        }
+      });
+      await muatSemuaData();
+      alert("Pengaturan saldo awal berhasil diperbarui.");
+    });
+
+    function kirimWASaldo() {
+      if (!appData) return;
+      const rows = appData.saldoTerpadu.rows || [];
+      let teks = `*LAPORAN SALDO TERPADU OMPRENG*
+Tanggal: ${todayISO()}
+
+`;
+      rows.forEach(r => {
+        if (String(r.komponen).toUpperCase().includes("SISA SALDO")) {
+          teks += `
+*${r.komponen}: ${rp(r.netto)}*`;
+        } else {
+          const val = r.masuk > 0 ? `+${rp(r.masuk)}` : (r.keluar > 0 ? `-${rp(r.keluar)}` : rp(0));
+          teks += `• ${r.komponen}: ${val}
+`;
+        }
+      });
+      prosesKirimWA(teks, "Laporan Saldo Terpadu siap dikirim.", true);
+    }
+
+    // ==================== RENDER 2: ABSENSI & GAJI ====================
+    function renderFormRelawan(names, existingStatuses = []) {
+      const container = document.getElementById("daftarInputRelawan");
+      container.innerHTML = "";
+      names.forEach((nama, idx) => {
+        const val = existingStatuses[idx] || "Hadir";
+        container.innerHTML += `
+          <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
+            <span class="text-xs font-semibold text-slate-800 pr-2">${idx + 1}. ${nama}</span>
+            <select data-relawan-idx="${idx}" class="abs-status-select px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800">
+              <option value="Hadir" ${val === "Hadir" ? "selected" : ""}>Hadir</option>
+              <option value="Terlambat" ${val === "Terlambat" ? "selected" : ""}>Terlambat</option>
+              <option value="Izin" ${val === "Izin" ? "selected" : ""}>Izin</option>
+              <option value="Sakit" ${val === "Sakit" ? "selected" : ""}>Sakit</option>
+            </select>
+          </div>
+        `;
+      });
+    }
+
+    function setSemuaHadir() {
+      document.querySelectorAll(".abs-status-select").forEach(sel => sel.value = "Hadir");
+    }
+
+    function cekTanggalAbsensi() {
+      if (!appData) return;
+      const tgl = document.getElementById("absTanggal").value;
+      const found = (appData.absensi.list || []).find(item => item.tanggal === tgl);
+      const names = appData.absensi.relawanNames || DEFAULT_RELAWAN;
+      if (found) {
+        document.getElementById("absAnggaran").value = found.anggaranHarian || "";
+        renderFormRelawan(names, found.status);
+      } else {
+        renderFormRelawan(names);
+      }
+    }
+
+    function renderAbsensi() {
+      const names = appData.absensi.relawanNames || DEFAULT_RELAWAN;
+      const list = appData.absensi.list || [];
+      document.getElementById("badgeHariKe").innerText = `${list.length} / 10 Hari`;
+      cekTanggalAbsensi();
+
+      const wadah = document.getElementById("riwayatAbsensiList");
+      wadah.innerHTML = "";
+      if (list.length === 0) {
+        wadah.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada data absensi pada periode ini.</p>`;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        wadah.innerHTML += `
+          <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/70 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${item.tanggal} (${item.hari || ""})</p>
+              <p class="text-xs text-slate-500 mt-0.5">Hadir: ${item.hadirTotal} org • Gaji/org: ${rp(item.gajiPerOrang)}</p>
+              <p class="text-xs text-slate-400">Anggaran: ${rp(item.anggaranHarian)}</p>
+            </div>
+            <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">
+              WA
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function kirimWAAbsensiIdx(idx) {
+      const item = appData.absensi.list[idx];
+      const names = appData.absensi.relawanNames || DEFAULT_RELAWAN;
+      let teks = `*ABSENSI HARIAN OMPRENG*
+Tanggal: ${item.tanggal}
+Hadir: ${item.hadirTotal} Relawan
+Anggaran: ${rp(item.anggaranHarian)}
+Gaji/Orang: ${rp(item.gajiPerOrang)}
+
+*Detail Kehadiran:*
+`;
+      names.forEach((nm, i) => {
+        teks += `${i + 1}. ${nm}: ${item.status[i] || "-"}
+`;
+      });
+      prosesKirimWA(teks, `Absensi ${item.tanggal} siap dikirim.`, true);
+    }
+
+    document.getElementById("formAbsensi").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpanAbsensi");
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      const tanggal = document.getElementById("absTanggal").value;
+      const anggaranHarian = Number(document.getElementById("absAnggaran").value) || 0;
+      const statuses = Array.from(document.querySelectorAll(".abs-status-select")).map(s => s.value);
+      const names = (appData && appData.absensi.relawanNames) ? appData.absensi.relawanNames : DEFAULT_RELAWAN;
+
+      try {
+        await postAction({ action: "saveAbsensi", tanggal, statuses, anggaranHarian });
+        await muatSemuaData();
+
+        const hadirCount = statuses.filter(s => s === "Hadir" || s === "Terlambat").length;
+        const perOrang = hadirCount > 0 ? Math.round(anggaranHarian / hadirCount) : 0;
+        let teks = `*ABSENSI HARIAN OMPRENG*
+Tanggal: ${tanggal}
+Hadir: ${hadirCount} Relawan
+Anggaran: ${rp(anggaranHarian)}
+Estimasi Gaji/Orang: ${rp(perOrang)}
+
+`;
+        names.forEach((nm, i) => {
+          teks += `${i + 1}. ${nm}: ${statuses[i]}
+`;
+        });
+        prosesKirimWA(teks, `Absensi tanggal ${tanggal} tersimpan.`);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Simpan Absensi Harian";
+      }
+    });
+
+    function renderGaji() {
+      const rg = appData.rekapGaji;
+      document.getElementById("inputPeriodeGaji").value = rg.periode || "";
+
+      const ringBox = document.getElementById("ringkasanGajiBox");
+      ringBox.innerHTML = "";
+      (rg.ringkasan || []).forEach(r => {
+        if (r.label) {
+          ringBox.innerHTML += `
+            <div class="flex justify-between">
+              <span class="text-slate-500">${r.label}</span>
+              <span class="font-bold text-slate-800">${rp(r.nilai)}</span>
+            </div>
+          `;
+        }
+      });
+
+      const wadah = document.getElementById("daftarRekapGaji");
+      wadah.innerHTML = "";
+      (rg.list || []).forEach((g, idx) => {
+        const isSudah = g.statusTransfer === "Sudah";
+        wadah.innerHTML += `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/70 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-bold text-slate-900">${g.no}. ${g.nama}</p>
+                <p class="text-xs text-slate-500">${g.status} • Hadir: <b>${g.hariHadir} hari</b></p>
+              </div>
+              <button type="button" onclick="kirimWASlipGaji(${idx})" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">
+                Slip WA
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-2.5 bg-slate-50 rounded-xl text-xs">
+              <div>
+                <span class="text-slate-400">Gaji Dibayar:</span>
+                <p class="font-bold text-slate-900 text-sm">${rp(g.gajiDibayar)}</p>
+              </div>
+              <div>
+                <span class="text-slate-400">Selisih / Transfer:</span>
+                <p class="font-bold text-blue-600 text-sm">${rp(g.transfer)}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div>
+                <label class="block text-[11px] text-slate-500">Uang Masuk</label>
+                <input type="number" id="gajiMasuk-${idx}" value="${g.uangMasuk || 0}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500">Koreksi</label>
+                <input type="number" id="gajiKoreksi-${idx}" value="${g.koreksi || 0}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500">Status</label>
+                <select id="gajiStatus-${idx}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold ${isSudah ? 'text-emerald-600' : 'text-amber-600'}">
+                  <option value="Belum" ${!isSudah ? "selected" : ""}>Belum</option>
+                  <option value="Sudah" ${isSudah ? "selected" : ""}>Sudah</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" onclick="simpanBarisGaji(${idx})" class="w-full py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl">
+              Simpan Perubahan Gaji
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    async function simpanPeriodeGaji() {
+      const periode = document.getElementById("inputPeriodeGaji").value;
+      await postAction({ action: "updateGaji", periode });
+      await muatSemuaData();
+      alert("Periode gaji disimpan.");
+    }
+
+    async function simpanBarisGaji(idx) {
+      const g = appData.rekapGaji.list[idx];
+      await postAction({
+        action: "updateGaji",
+        row: g.row,
+        uangMasuk: document.getElementById(`gajiMasuk-${idx}`).value,
+        koreksi: document.getElementById(`gajiKoreksi-${idx}`).value,
+        statusTransfer: document.getElementById(`gajiStatus-${idx}`).value
+      });
+      await muatSemuaData();
+      alert(`Data gaji ${g.nama} diperbarui.`);
+    }
+
+    function kirimWASlipGaji(idx) {
+      const g = appData.rekapGaji.list[idx];
+      const periode = appData.rekapGaji.periode || "-";
+      const teks = `*SLIP GAJI RELAWAN OMPRENG*
+Periode: ${periode}
+Nama: *${g.nama}*
+Status: ${g.status}
+Total Hadir: ${g.hariHadir} hari
+Gaji Dibayar: *${rp(g.gajiDibayar)}*
+Status Transfer: ${g.statusTransfer}`;
+      prosesKirimWA(teks, `Slip gaji ${g.nama} siap dikirim.`, true);
+    }
+
+    function kirimWARekapGaji() {
+      const rg = appData.rekapGaji;
+      let teks = `*REKAP GAJI RELAWAN OMPRENG*
+Periode: ${rg.periode || "-"}
+
+`;
+      (rg.list || []).forEach(g => {
+        teks += `${g.no}. ${g.nama} (${g.hariHadir} hr): *${rp(g.gajiDibayar)}* [${g.statusTransfer}]
+`;
+      });
+      prosesKirimWA(teks, "Rekap Gaji 10 Relawan siap dikirim.", true);
+    }
+
+    async function resetPeriodeAbsensi() {
+      if (!confirm("Yakin ingin mengosongkan tabel absensi 10 hari untuk memulai periode baru?")) return;
+      const periodeBaru = prompt("Masukkan nama periode baru (contoh: 11 - 20 Nov 2026):", "");
+      await postAction({ action: "resetAbsensi", periodeBaru: periodeBaru || "" });
+      await muatSemuaData();
+      alert("Tabel absensi berhasil di-reset untuk periode baru.");
+    }
+
+    // ==================== RENDER 3: LIMBAH ====================
+    function renderLimbah() {
+      const l = appData.limbah;
+
+      const wInput = document.getElementById("riwayatInputLimbah");
+      wInput.innerHTML = "";
+      (l.inputList || []).slice(0, 20).forEach((item, idx) => {
+        wInput.innerHTML += `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${item.tanggal} • ${item.jenis} (${item.totalKg} KG)</p>
+              <p class="text-xs text-slate-500 mt-0.5">Me: ${item.me} kg | Amir: ${item.amir} kg | Rodiyah: ${item.rodiyah} kg</p>
+              ${item.keterangan ? `<p class="text-[11px] text-slate-400 mt-0.5">${item.keterangan}</p>` : ""}
+            </div>
+            <button type="button" onclick="kirimWAInputLimbah(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+          </div>
+        `;
+      });
+
+      const wBayar = document.getElementById("riwayatBayarLimbah");
+      wBayar.innerHTML = "";
+      (l.pembayaranList || []).slice(0, 20).forEach((item, idx) => {
+        wBayar.innerHTML += `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${item.pengambil} • ${rp(item.nominal)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${item.tanggal} • ${item.metode} ${item.periode ? `(${item.periode})` : ""}</p>
+            </div>
+            <button type="button" onclick="kirimWABayarLimbah(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+          </div>
+        `;
+      });
+
+      if (l.filter.mulai) document.getElementById("filterLimbahMulai").value = l.filter.mulai;
+      if (l.filter.akhir) document.getElementById("filterLimbahAkhir").value = l.filter.akhir;
+      if (l.filter.tarif) document.getElementById("filterLimbahTarif").value = l.filter.tarif;
+
+      const wRekap = document.getElementById("hasilRekapLimbah");
+      wRekap.innerHTML = "";
+      (l.rekap || []).forEach(r => {
+        const isTotal = r.pengambil === "TOTAL";
+        wRekap.innerHTML += `
+          <div class="${isTotal ? 'bg-slate-900 text-white' : 'bg-white text-slate-800 border border-slate-200/70'} p-4 rounded-2xl shadow-sm space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-bold">${r.pengambil} (${r.totalKg} KG)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${isTotal ? 'bg-slate-800 text-emerald-400' : 'bg-slate-100 text-slate-700'} font-semibold">${r.status}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 text-xs pt-1 opacity-90">
+              <span>Tagihan Periode: ${rp(r.tagihanPeriode)}</span>
+              <span>Saldo Awal: ${rp(r.saldoAwal)}</span>
+              <span>Total Tagihan: <b>${rp(r.totalTagihan)}</b></span>
+              <span>Sudah Bayar: ${rp(r.pembayaranPeriode)}</span>
+            </div>
+            <div class="pt-1 border-t ${isTotal ? 'border-slate-800' : 'border-slate-100'} flex justify-between text-xs font-bold">
+              <span>Sisa Tagihan:</span>
+              <span class="${isTotal ? 'text-amber-400' : 'text-rose-600'}">${rp(r.sisaTagihan)}</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById("formInputLimbah").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpanLimbah");
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      const payload = {
+        action: "addLimbah",
+        tanggal: document.getElementById("limbahTanggal").value,
+        jenis: document.getElementById("limbahJenis").value,
+        me: Number(document.getElementById("limbahMe").value) || 0,
+        amir: Number(document.getElementById("limbahAmir").value) || 0,
+        rodiyah: Number(document.getElementById("limbahRodiyah").value) || 0,
+        keterangan: document.getElementById("limbahKet").value
+      };
+
+      try {
+        await postAction(payload);
+        document.getElementById("limbahMe").value = "";
+        document.getElementById("limbahAmir").value = "";
+        document.getElementById("limbahRodiyah").value = "";
+        document.getElementById("limbahKet").value = "";
+        await muatSemuaData();
+
+        const tot = payload.me + payload.amir + payload.rodiyah;
+        const teks = `*CATATAN PENGAMBILAN LIMBAH OMPRENG*
+Tanggal: ${payload.tanggal}
+Jenis: ${payload.jenis}
+• Me: ${payload.me} KG
+• Amir: ${payload.amir} KG
+• Rodiyah: ${payload.rodiyah} KG
+*Total: ${tot} KG*
+Ket: ${payload.keterangan || "-"}`;
+        prosesKirimWA(teks, `Limbah ${tot} KG tersimpan.`);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Simpan Pengambilan Limbah";
+      }
+    });
+
+    function kirimWAInputLimbah(idx) {
+      const item = appData.limbah.inputList[idx];
+      const teks = `*CATATAN PENGAMBILAN LIMBAH OMPRENG*
+Tanggal: ${item.tanggal}
+Jenis: ${item.jenis}
+• Me: ${item.me} KG
+• Amir: ${item.amir} KG
+• Rodiyah: ${item.rodiyah} KG
+*Total: ${item.totalKg} KG*
+Ket: ${item.keterangan || "-"}`;
+      prosesKirimWA(teks, "Catatan limbah siap dikirim.", true);
+    }
+
+    document.getElementById("formBayarLimbah").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnBayarLimbah");
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      const payload = {
+        action: "addPembayaranLimbah",
+        tanggal: document.getElementById("bayarLimbahTgl").value,
+        pengambil: document.getElementById("bayarLimbahNama").value,
+        nominal: Number(document.getElementById("bayarLimbahNominal").value) || 0,
+        metode: document.getElementById("bayarLimbahMetode").value,
+        periode: document.getElementById("bayarLimbahPeriode").value,
+        referensi: document.getElementById("bayarLimbahRef").value,
+        catatan: ""
+      };
+
+      try {
+        await postAction(payload);
+        document.getElementById("bayarLimbahNominal").value = "";
+        document.getElementById("bayarLimbahPeriode").value = "";
+        document.getElementById("bayarLimbahRef").value = "";
+        await muatSemuaData();
+
+        const teks = `*BUKTI PEMBAYARAN LIMBAH OMPRENG*
+Tanggal: ${payload.tanggal}
+Pengambil: *${payload.pengambil}*
+Nominal: *${rp(payload.nominal)}*
+Metode: ${payload.metode}
+Periode: ${payload.periode || "-"}`;
+        prosesKirimWA(teks, `Pembayaran limbah ${payload.pengambil} tersimpan.`);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Simpan Pembayaran Limbah";
+      }
+    });
+
+    function kirimWABayarLimbah(idx) {
+      const item = appData.limbah.pembayaranList[idx];
+      const teks = `*BUKTI PEMBAYARAN LIMBAH OMPRENG*
+Tanggal: ${item.tanggal}
+Pengambil: *${item.pengambil}*
+Nominal: *${rp(item.nominal)}*
+Metode: ${item.metode}
+Periode: ${item.periode || "-"}`;
+      prosesKirimWA(teks, "Bukti bayar limbah siap dikirim.", true);
+    }
+
+    document.getElementById("formFilterLimbah").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      await postAction({
+        action: "setFilterLimbah",
+        mulai: document.getElementById("filterLimbahMulai").value,
+        akhir: document.getElementById("filterLimbahAkhir").value,
+        tarif: document.getElementById("filterLimbahTarif").value
+      });
+      await muatSemuaData();
+      alert("Rekap limbah periode diperbarui.");
+    });
+
+    function kirimWARekapLimbah() {
+      const l = appData.limbah;
+      let teks = `*REKAP LIMBAH & TAGIHAN OMPRENG*
+Periode: ${l.filter.mulai} s/d ${l.filter.akhir}
+Tarif: ${rp(l.filter.tarif)}/KG
+
+`;
+      (l.rekap || []).forEach(r => {
+        teks += `*${r.pengambil}* (${r.totalKg} KG)
+Total Tagihan: ${rp(r.totalTagihan)} | Bayar: ${rp(r.pembayaranPeriode)}
+Sisa Tagihan: *${rp(r.sisaTagihan)}* (${r.status})
+
+`;
+      });
+      prosesKirimWA(teks, "Rekap tagihan limbah siap dikirim.", true);
+    }
+
+    // ==================== RENDER 4: HUTANG ====================
+    function pilihJenisHutang(jenis) {
+      jenisHutangTerpilih = jenis;
+      const bBon = document.getElementById("btnJenisBon");
+      const bLunas = document.getElementById("btnJenisLunas");
+      if (jenis === "bon") {
+        bBon.className = "py-2 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm";
+        bLunas.className = "py-2 text-xs font-bold rounded-lg text-slate-500";
+      } else {
+        bLunas.className = "py-2 text-xs font-bold rounded-lg bg-white text-emerald-600 shadow-sm";
+        bBon.className = "py-2 text-xs font-bold rounded-lg text-slate-500";
+      }
+    }
+
+    function renderHutang() {
+      const wList = document.getElementById("riwayatHutangList");
+      wList.innerHTML = "";
+      (appData.hutang.list || []).slice(0, 20).forEach((h, idx) => {
+        const isBon = h.bon > 0;
+        const nom = isBon ? h.bon : h.pelunasan;
+        wList.innerHTML += `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${h.nama}</p>
+              <p class="text-xs ${isBon ? 'text-rose-600' : 'text-emerald-600'} font-semibold mt-0.5">${h.jenis}: ${rp(nom)}</p>
+              <p class="text-[11px] text-slate-400">${h.tanggal} ${h.keterangan ? "• " + h.keterangan : ""}</p>
+            </div>
+            <button type="button" onclick="kirimWAItemHutang(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+          </div>
+        `;
+      });
+
+      const wRekap = document.getElementById("daftarRekapHutang");
+      wRekap.innerHTML = "";
+      (appData.hutang.rekap || []).forEach(r => {
+        const isTotal = r.nama === "TOTAL";
+        wRekap.innerHTML += `
+          <div class="${isTotal ? 'bg-slate-900 text-white' : 'bg-white text-slate-800 border border-slate-200/70'} p-3.5 rounded-2xl shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold">${r.nama}</p>
+              <p class="text-xs opacity-75 mt-0.5">Bon: ${rp(r.totalBon)} • Lunas: ${rp(r.totalPelunasan)}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs opacity-75">Sisa Hutang</p>
+              <p class="text-sm font-bold ${isTotal ? 'text-amber-400' : (r.sisaHutang > 0 ? 'text-rose-600' : 'text-emerald-600')}">${rp(r.sisaHutang)}</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById("formHutang").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpanHutang");
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      const nom = Number(document.getElementById("hutangNominal").value) || 0;
+      const payload = {
+        action: "addHutang",
+        tanggal: document.getElementById("hutangTanggal").value,
+        nama: document.getElementById("hutangNama").value,
+        keterangan: document.getElementById("hutangKet").value,
+        bon: jenisHutangTerpilih === "bon" ? nom : 0,
+        pelunasan: jenisHutangTerpilih === "lunas" ? nom : 0
+      };
+
+      try {
+        await postAction(payload);
+        document.getElementById("hutangNominal").value = "";
+        document.getElementById("hutangKet").value = "";
+        await muatSemuaData();
+
+        const rekapOrang = (appData.hutang.rekap || []).find(x => x.nama === payload.nama);
+        const sisa = rekapOrang ? rekapOrang.sisaHutang : 0;
+        const label = jenisHutangTerpilih === "bon" ? "BON / HUTANG BARU" : "PELUNASAN HUTANG";
+        const teks = `*CATATAN ${label} OMPRENG*
+Tanggal: ${payload.tanggal}
+Nama: *${payload.nama}*
+Nominal: *${rp(nom)}*
+Keterangan: ${payload.keterangan || "-"}
+*Sisa Hutang Saat Ini: ${rp(sisa)}*`;
+        prosesKirimWA(teks, `Catatan hutang ${payload.nama} tersimpan.`);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Simpan Catatan Hutang";
+      }
+    });
+
+    function kirimWAItemHutang(idx) {
+      const h = appData.hutang.list[idx];
+      const nom = h.bon > 0 ? h.bon : h.pelunasan;
+      const rekapOrang = (appData.hutang.rekap || []).find(x => x.nama === h.nama);
+      const sisa = rekapOrang ? rekapOrang.sisaHutang : 0;
+      const teks = `*BUKTI ${h.jenis.toUpperCase()} OMPRENG*
+Tanggal: ${h.tanggal}
+Nama: *${h.nama}*
+Nominal: *${rp(nom)}*
+Ket: ${h.keterangan || "-"}
+*Sisa Hutang Terkini: ${rp(sisa)}*`;
+      prosesKirimWA(teks, "Bukti hutang siap dikirim.", true);
+    }
+
+    function kirimWARekapHutang() {
+      let teks = `*REKAP HUTANG RELAWAN OMPRENG*
+Tanggal: ${todayISO()}
+
+`;
+      (appData.hutang.rekap || []).forEach(r => {
+        if (r.nama === "TOTAL") {
+          teks += `
+*TOTAL SISA HUTANG: ${rp(r.sisaHutang)}*`;
+        } else if (r.sisaHutang > 0) {
+          teks += `• ${r.nama}: *${rp(r.sisaHutang)}* (${r.status})
+`;
+        }
+      });
+      prosesKirimWA(teks, "Rekap sisa hutang siap dikirim.", true);
+    }
+
+    // ==================== RENDER 5: PENGELUARAN TAMBAHAN ====================
+    function renderPengeluaran() {
+      const wList = document.getElementById("riwayatPengeluaranList");
+      wList.innerHTML = "";
+      (appData.pengeluaran || []).slice(0, 25).forEach((p, idx) => {
+        wList.innerHTML += `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${p.kategori} • ${rp(p.nominal)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${p.tanggal} • ${p.metode} ${p.penerima ? "• " + p.penerima : ""}</p>
+              ${p.catatan ? `<p class="text-[11px] text-slate-400">${p.catatan}</p>` : ""}
+            </div>
+            <button type="button" onclick="kirimWAPengeluaran(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById("formPengeluaran").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpanKeluar");
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      const payload = {
+        action: "addPengeluaran",
+        tanggal: document.getElementById("keluarTanggal").value,
+        kategori: document.getElementById("keluarKategori").value,
+        nominal: Number(document.getElementById("keluarNominal").value) || 0,
+        metode: document.getElementById("keluarMetode").value,
+        penerima: document.getElementById("keluarPenerima").value,
+        catatan: document.getElementById("keluarCatatan").value
+      };
+
+      try {
+        await postAction(payload);
+        document.getElementById("keluarNominal").value = "";
+        document.getElementById("keluarPenerima").value = "";
+        document.getElementById("keluarCatatan").value = "";
+        await muatSemuaData();
+
+        const teks = `*PENGELUARAN TAMBAHAN OMPRENG*
+Tanggal: ${payload.tanggal}
+Kategori: ${payload.kategori}
+Nominal: *${rp(payload.nominal)}*
+Metode: ${payload.metode}
+Penerima: ${payload.penerima || "-"}
+Catatan: ${payload.catatan || "-"}`;
+        prosesKirimWA(teks, `Pengeluaran ${rp(payload.nominal)} tersimpan.`);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Simpan Pengeluaran";
+      }
+    });
+
+    function kirimWAPengeluaran(idx) {
+      const p = appData.pengeluaran[idx];
+      const teks = `*PENGELUARAN TAMBAHAN OMPRENG*
+Tanggal: ${p.tanggal}
+Kategori: ${p.kategori}
+Nominal: *${rp(p.nominal)}*
+Metode: ${p.metode}
+Penerima: ${p.penerima || "-"}
+Catatan: ${p.catatan || "-"}`;
+      prosesKirimWA(teks, "Bukti pengeluaran siap dikirim.", true);
+    }
+
+    initDates();
+    renderFormRelawan(DEFAULT_RELAWAN);
+    muatSemuaData();
+  </script>
+</body>
+</html>
