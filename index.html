@@ -6,49 +6,262 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Ompreng">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='112' font-size='84' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='bold'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23131218'/%3E%3Ctext x='90' y='114' font-size='84' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='bold'%3EO%3C/text%3E%3C/svg%3E">
   <title>Ompreng</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS with Class-Based Dark Mode -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- jsPDF CDN untuk pembuatan dokumen PDF F4 (1 Halaman) langsung di browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Inisialisasi Tema Awal sebelum render agar tidak berkedip -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('ompreng_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
-    .bottom-nav {
-      padding-bottom: calc(10px + env(safe-area-inset-bottom));
-    }
+
     input, select, textarea {
       font-size: 16px !important;
     }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
+
+    /* Animasi Transisi Halaman Tab */
+    @keyframes tabEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-animate {
+      animation: tabEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-card-in {
+      animation: cardPopIn 0.2s ease-out forwards;
+    }
+
+    /* ===================================================================
+       FLOATING PILL BOTTOM NAVIGATION DENGAN ANIMASI EXPANDING WHITE PILL
+       =================================================================== */
+    .floating-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .floating-nav-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background-color: #131218;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 9999px;
+      padding: 7px;
+      box-shadow: 0 14px 34px rgba(15, 14, 23, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14);
+      max-width: 440px;
+      width: auto;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html.dark .floating-nav-pill {
+      background-color: #191b24;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-pill-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      color: #9ca3af;
+      background-color: transparent;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        background-color 0.32s cubic-bezier(0.34, 1.4, 0.64, 1),
+        color 0.25s ease,
+        padding 0.36s cubic-bezier(0.34, 1.4, 0.64, 1),
+        transform 0.18s ease,
+        box-shadow 0.32s ease;
+    }
+
+    .nav-pill-btn:hover:not(.is-active) {
+      color: #e5e7eb;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-pill-btn:active {
+      transform: scale(0.93);
+    }
+
+    .nav-pill-btn.is-active {
+      background-color: #ffffff;
+      color: #111827;
+      padding: 0 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .nav-pill-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.25s ease;
+    }
+
+    .nav-pill-btn.is-active .nav-pill-icon {
+      transform: scale(1.08);
+      stroke-width: 2.3;
+    }
+
+    .nav-pill-label {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-left: 0;
+      transform: translateX(-6px);
+      transition:
+        max-width 0.36s cubic-bezier(0.34, 1.35, 0.64, 1),
+        opacity 0.24s ease,
+        margin-left 0.32s cubic-bezier(0.34, 1.35, 0.64, 1),
+        transform 0.32s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    .nav-pill-btn.is-active .nav-pill-label {
+      max-width: 84px;
+      opacity: 1;
+      margin-left: 7px;
+      transform: translateX(0);
+    }
+
+    /* Simulasi Kertas F4 (215 x 330 mm) pada Modal Pratinjau */
+    .f4-sheet-preview {
+      width: 100%;
+      max-width: 812px;
+      aspect-ratio: 215 / 330;
+      background: #ffffff;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .f4-margin-guide {
+      position: absolute;
+      top: 1.515%;
+      bottom: 1.515%;
+      left: 2.326%;
+      right: 2.326%;
+      border: 1.5px dashed rgba(16, 185, 129, 0.6);
+      pointer-events: none;
+      z-index: 10;
+    }
   </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-emerald-100">
+<body class="bg-[#f4f5f7] dark:bg-[#0b0d11] text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-100 dark:selection:bg-emerald-900/50">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 py-3">
-    <div class="max-w-lg mx-auto flex items-center justify-between">
-      <div>
+  <!-- ===================================================================== -->
+  <!-- HEADER                                                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#f4f5f7]/85 dark:bg-[#0b0d11]/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 px-4 py-3 transition-colors">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900">Ompreng</h1>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Ompreng</h1>
         </div>
-        <p id="syncStatus" class="text-xs text-slate-500 mt-0.5">Menghubungkan data...</p>
+        <p id="syncStatus" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Menghubungkan data...</p>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="toggleAutoWA()" id="btnAutoWA" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 active:scale-95 transition">
-          <span id="dotAutoWA" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Tombol Toggle Auto WA -->
+        <button type="button" onclick="toggleAutoWA()" id="btnAutoWA" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center gap-1.5 active:scale-95 transition">
+          <span id="dotAutoWA" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>Auto WA: ON</span>
         </button>
-        <button type="button" onclick="muatSemuaData()" id="btnRefresh" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-700 active:scale-95 transition" title="Muat Ulang">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+
+        <!-- Tombol Dark Mode / Light Mode -->
+        <button type="button" onclick="toggleTheme()" id="btnThemeToggle" class="w-9 h-9 bg-white dark:bg-[#171a23] hover:bg-slate-100 dark:hover:bg-[#1f2330] rounded-full text-slate-700 dark:text-amber-300 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center shadow-2xs active:scale-90 transition" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+          <!-- Ikon Bulan (tampil saat Light Mode) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <!-- Ikon Matahari (tampil saat Dark Mode) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+
+        <!-- Tombol Muat Ulang -->
+        <button type="button" onclick="muatSemuaData()" id="btnRefresh" class="w-9 h-9 bg-white dark:bg-[#171a23] hover:bg-slate-100 dark:hover:bg-[#1f2330] rounded-full text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center shadow-2xs active:scale-90 transition" title="Muat Ulang" aria-label="Muat Ulang">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
           </svg>
         </button>
       </div>
@@ -56,91 +269,158 @@
   </header>
 
   <!-- BANNER NOTIFIKASI WA SETELAH SIMPAN -->
-  <div id="waToast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-lg mx-auto bg-slate-900 text-white p-4 rounded-2xl shadow-xl border border-slate-700">
+  <div id="waToast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-lg mx-auto bg-[#131218] dark:bg-[#1b1e29] text-white p-4 rounded-3xl shadow-2xl border border-slate-700/80">
     <div class="flex items-start justify-between gap-3">
       <div>
         <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Tersimpan ke Spreadsheet</p>
         <p id="waToastDesc" class="text-sm text-slate-200 mt-0.5">Laporan siap dikirim ke WhatsApp.</p>
       </div>
-      <button onclick="tutupWaToast()" class="text-slate-400 hover:text-white text-sm px-1">Tutup</button>
+      <button onclick="tutupWaToast()" class="text-slate-400 hover:text-white text-xs font-semibold px-2 py-1 rounded-lg bg-white/5">Tutup</button>
     </div>
     <div class="mt-3 grid grid-cols-2 gap-2">
-      <button type="button" onclick="salinPesanWATerakhir()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl border border-slate-600 transition">
+      <button type="button" onclick="salinPesanWATerakhir()" class="py-2.5 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-2xl border border-white/10 transition">
         Salin Teks WA
       </button>
-      <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-xl flex items-center justify-center transition">
+      <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-2xl flex items-center justify-center transition">
         <span>Kirim ke WhatsApp</span>
       </a>
     </div>
   </div>
 
-  <!-- KONTEN UTAMA -->
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA                                                          -->
+  <!-- ===================================================================== -->
   <main class="max-w-lg mx-auto px-4 pt-4">
 
     <!-- ==================== TAB 1: SALDO TERPADU ==================== -->
-    <section id="tab-saldo" class="tab-panel space-y-4">
-      <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-lg">
+    <section id="tab-saldo" class="tab-panel tab-animate space-y-4">
+      <!-- Dark Hero Balance Card (Terinspirasi Desain Fintech Modern) -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-[#1d1e24] via-[#131418] to-[#0b0c0e] dark:from-[#1b1f2a] dark:via-[#12151d] dark:to-[#0c0e14] text-white rounded-[28px] p-5 shadow-xl border border-white/10">
+        <!-- Cahaya halus dekoratif -->
+        <div class="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full bg-emerald-500/10 blur-2xl"></div>
+
         <div class="flex items-center justify-between">
-          <p class="text-xs uppercase tracking-wider text-slate-400">Sisa Saldo Sekarang</p>
-          <button onclick="kirimWASaldo()" class="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold active:scale-95">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Kas Terpadu Ompreng
+          </span>
+          <button onclick="kirimWASaldo()" class="px-3 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold active:scale-95 transition">
             Kirim WA
           </button>
         </div>
-        <h2 id="saldoSekarang" class="text-3xl font-bold mt-1 mb-4">Rp 0</h2>
-        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800 text-xs">
-          <div>
-            <p class="text-slate-400">Total Kas Masuk</p>
-            <p id="totalKasMasuk" class="text-sm font-semibold text-emerald-400 mt-0.5">Rp 0</p>
+
+        <div class="mt-4 mb-5 text-center">
+          <p class="text-xs font-medium text-slate-400">Sisa Saldo Sekarang</p>
+          <h2 id="saldoSekarang" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1 tabular-nums">Rp 0</h2>
+        </div>
+
+        <!-- 4 Tombol Aksi Cepat Bulat Putih (Gaya Fintech Card) -->
+        <div class="grid grid-cols-4 gap-2 pb-4">
+          <button type="button" onclick="quickJump('limbah', 'input')" class="flex flex-col items-center gap-1.5 group">
+            <span class="w-11 h-11 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-md group-active:scale-90 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium text-slate-300">Limbah</span>
+          </button>
+
+          <button type="button" onclick="quickJump('absensi', 'input')" class="flex flex-col items-center gap-1.5 group">
+            <span class="w-11 h-11 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-md group-active:scale-90 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium text-slate-300">Absensi</span>
+          </button>
+
+          <button type="button" onclick="quickJump('hutang', 'input')" class="flex flex-col items-center gap-1.5 group">
+            <span class="w-11 h-11 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-md group-active:scale-90 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium text-slate-300">Hutang</span>
+          </button>
+
+          <button type="button" onclick="quickJump('limbah', 'pdf')" class="flex flex-col items-center gap-1.5 group">
+            <span class="w-11 h-11 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-md group-active:scale-90 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium text-slate-300">PDF F4</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-3.5 border-t border-white/10 text-xs">
+          <div class="bg-white/5 rounded-2xl px-3 py-2">
+            <p class="text-[11px] text-slate-400">Total Kas Masuk</p>
+            <p id="totalKasMasuk" class="text-sm font-bold text-emerald-400 mt-0.5 tabular-nums">Rp 0</p>
           </div>
-          <div>
-            <p class="text-slate-400">Total Kas Keluar</p>
-            <p id="totalKasKeluar" class="text-sm font-semibold text-rose-400 mt-0.5">Rp 0</p>
+          <div class="bg-white/5 rounded-2xl px-3 py-2">
+            <p class="text-[11px] text-slate-400">Total Kas Keluar</p>
+            <p id="totalKasKeluar" class="text-sm font-bold text-rose-400 mt-0.5 tabular-nums">Rp 0</p>
           </div>
         </div>
       </div>
 
-      <!-- Ringkasan Cepat Hutang & Limbah -->
+      <!-- Ringkasan Cepat Hutang & Limbah (Kartu Bersih dengan Ikon Pastel) -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 shadow-sm">
-          <p class="text-xs text-slate-500">Total Sisa Hutang</p>
-          <p id="cardSisaHutang" class="text-base font-bold text-amber-600 mt-1">Rp 0</p>
+        <div onclick="quickJump('hutang', 'rekap')" class="cursor-pointer bg-white dark:bg-[#151820] p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800/90 shadow-2xs active:scale-98 transition">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Total Sisa Hutang</p>
+          <p id="cardSisaHutang" class="text-base font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Rp 0</p>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 shadow-sm">
-          <p class="text-xs text-slate-500">Sisa Tagihan Limbah</p>
-          <p id="cardSisaLimbah" class="text-base font-bold text-blue-600 mt-1">Rp 0</p>
+
+        <div onclick="quickJump('limbah', 'rekap')" class="cursor-pointer bg-white dark:bg-[#151820] p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800/90 shadow-2xs active:scale-98 transition">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sisa Tagihan Limbah</p>
+          <p id="cardSisaLimbah" class="text-base font-extrabold text-blue-600 dark:text-blue-400 mt-0.5 tabular-nums">Rp 0</p>
         </div>
       </div>
 
       <!-- Rincian Komponen Saldo Terpadu -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm">
-        <h3 class="text-sm font-bold text-slate-900 mb-3">Rincian Saldo Terpadu</h3>
+      <div class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Rincian Saldo Terpadu</h3>
+          <span class="text-[11px] font-medium text-slate-400">Arus Kas</span>
+        </div>
         <div id="listKomponenSaldo" class="space-y-2.5 text-sm"></div>
       </div>
 
       <!-- Pengaturan Saldo Awal -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm">
-        <h3 class="text-sm font-bold text-slate-900 mb-1">Pengaturan Saldo Awal</h3>
-        <p class="text-xs text-slate-500 mb-4">Isi satu kali sebelum memulai pencatatan transaksi baru.</p>
+      <div class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Pengaturan Saldo Awal</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Isi satu kali sebelum memulai pencatatan transaksi baru.</p>
         <form id="formSaldoAwal" class="space-y-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Saldo Awal Kas (Rp)</label>
-            <input type="number" id="inputSaldoAwalKas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Saldo Awal Kas (Rp)</label>
+            <input type="number" id="inputSaldoAwalKas" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Awal Me (Rp)</label>
-              <input type="number" id="inputAwalMe" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Awal Me (Rp)</label>
+              <input type="number" id="inputAwalMe" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-sm text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Awal Amir (Rp)</label>
-              <input type="number" id="inputAwalAmir" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Awal Amir (Rp)</label>
+              <input type="number" id="inputAwalAmir" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-sm text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Awal Rodiyah</label>
-              <input type="number" id="inputAwalRodiyah" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Awal Rodiyah</label>
+              <input type="number" id="inputAwalRodiyah" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-sm text-slate-900 dark:text-white">
             </div>
           </div>
-          <button type="submit" class="w-full py-2.5 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+          <button type="submit" class="w-full py-3 bg-[#131218] dark:bg-emerald-600 hover:opacity-95 text-white font-semibold rounded-2xl text-sm active:scale-98 transition">
             Simpan Pengaturan Saldo Awal
           </button>
         </form>
@@ -149,106 +429,107 @@
 
     <!-- ==================== TAB 2: ABSENSI & GAJI ==================== -->
     <section id="tab-absensi" class="tab-panel hidden space-y-4">
-      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 rounded-2xl">
-        <button type="button" onclick="switchSub('absensi', 'input')" id="sub-absensi-input" class="py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm">Input Absensi</button>
-        <button type="button" onclick="switchSub('absensi', 'gaji')" id="sub-absensi-gaji" class="py-2 text-xs font-bold rounded-xl text-slate-600">Rekap Gaji (10 Hari)</button>
+      <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/80 dark:bg-[#151820] border border-transparent dark:border-slate-800 rounded-2xl">
+        <button type="button" onclick="switchSub('absensi', 'input')" id="sub-absensi-input" class="py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#222734] text-slate-900 dark:text-white shadow-2xs transition">Input Absensi</button>
+        <button type="button" onclick="switchSub('absensi', 'gaji')" id="sub-absensi-gaji" class="py-2 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 transition">Rekap Gaji (10 Hari)</button>
       </div>
 
       <!-- Sub-tab Input Absensi -->
       <div id="panel-absensi-input" class="space-y-4">
-        <form id="formAbsensi" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-4">
+        <form id="formAbsensi" class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Absensi Harian Team Dishwasher</h3>
-            <span id="badgeHariKe" class="text-xs font-semibold px-2.5 py-1 bg-slate-100 rounded-full text-slate-600">0 / 10 Hari</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Absensi Harian Team Dishwasher</h3>
+            <span id="badgeHariKe" class="text-xs font-semibold px-2.5 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-600 dark:text-slate-300">0 / 10 Hari</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Kerja</label>
-              <input type="date" id="absTanggal" required onchange="cekTanggalAbsensi()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal Kerja</label>
+              <input type="date" id="absTanggal" required onchange="cekTanggalAbsensi()" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Jam Masuk</label>
-              <input type="text" id="absJamMasuk" value="13.00 WIB" required placeholder="Contoh: 13.00 WIB" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Jam Masuk</label>
+              <input type="text" id="absJamMasuk" value="13.00 WIB" required placeholder="Contoh: 13.00 WIB" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
           </div>
 
-          <div class="px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
-            <span id="infoHariIndonesia" class="font-semibold text-slate-800">-</span>
-            <span class="text-slate-500">Senin–Kamis 13.00 • Jum'at 14.00</span>
+          <div class="px-3.5 py-2.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200/80 dark:border-slate-800 rounded-2xl flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300">
+            <span id="infoHariIndonesia" class="font-semibold text-slate-800 dark:text-white">-</span>
+            <span class="text-slate-500 dark:text-slate-400">Senin–Kamis 13.00 • Jum'at 14.00</span>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Anggaran Harian (Rp)</label>
-            <input type="number" id="absAnggaran" required placeholder="Contoh: 300000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Anggaran Harian (Rp)</label>
+            <input type="number" id="absAnggaran" required placeholder="Contoh: 300000" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
           </div>
 
           <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-semibold text-slate-500">Daftar Kehadiran (11 Anggota)</span>
-            <button type="button" onclick="setSemuaHadir()" class="text-xs font-semibold text-emerald-600">Tandai Semua Hadir</button>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Daftar Kehadiran (11 Anggota)</span>
+            <button type="button" onclick="setSemuaHadir()" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Tandai Semua Hadir</button>
           </div>
 
           <div id="daftarInputRelawan" class="space-y-2"></div>
 
-          <button type="submit" id="btnSimpanAbsensi" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm shadow-sm active:scale-98 transition">
+          <button type="submit" id="btnSimpanAbsensi" class="w-full py-3.5 bg-[#131218] dark:bg-emerald-600 text-white font-semibold rounded-2xl text-sm shadow-sm active:scale-98 transition">
             Simpan Absensi Harian
           </button>
         </form>
 
         <!-- Riwayat Hari Kerja Terinput -->
-        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">Riwayat Absensi Periode Ini</h3>
+        <div class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Riwayat Absensi Periode Ini</h3>
           <div id="riwayatAbsensiList" class="space-y-2.5"></div>
         </div>
       </div>
 
       <!-- Sub-tab Rekap Gaji -->
       <div id="panel-absensi-gaji" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3">
+        <div class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Periode & Ringkasan Gaji</h3>
-            <button onclick="kirimWARekapGaji()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Periode & Ringkasan Gaji</h3>
+            <button onclick="kirimWARekapGaji()" class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
           </div>
-          <p class="text-[11px] text-slate-500">Perhitungan gaji mencakup 10 anggota (Dava Gusfahendra tidak diikutsertakan dalam perhitungan gaji).</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Perhitungan gaji mencakup 10 anggota (Dava Gusfahendra tidak diikutsertakan dalam perhitungan gaji).</p>
           <div class="flex gap-2">
-            <input type="text" id="inputPeriodeGaji" placeholder="Contoh: 1 - 10 Nov 2026" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-            <button type="button" onclick="simpanPeriodeGaji()" class="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-xl">Simpan</button>
+            <input type="text" id="inputPeriodeGaji" placeholder="Contoh: 1 - 10 Nov 2026" class="flex-1 px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-sm text-slate-900 dark:text-white">
+            <button type="button" onclick="simpanPeriodeGaji()" class="px-4 py-2 bg-[#131218] dark:bg-emerald-600 text-white text-xs font-semibold rounded-2xl">Simpan</button>
           </div>
-          <div id="ringkasanGajiBox" class="pt-2 space-y-1.5 text-xs border-t border-slate-100"></div>
+          <div id="ringkasanGajiBox" class="pt-2 space-y-1.5 text-xs border-t border-slate-100 dark:border-slate-800"></div>
         </div>
 
         <div id="daftarRekapGaji" class="space-y-2.5"></div>
 
-        <div class="bg-rose-50 rounded-3xl p-4 border border-rose-200">
-          <p class="text-xs font-bold text-rose-800">Mulai Periode 10 Hari Kerja Baru</p>
-          <p class="text-xs text-rose-600 mt-0.5 mb-3">Pastikan rekap gaji periode ini sudah dikirim/dicatat sebelum mengosongkan tabel absensi.</p>
-          <button type="button" onclick="resetPeriodeAbsensi()" class="w-full py-2.5 bg-rose-600 text-white text-xs font-bold rounded-xl">
+        <div class="bg-rose-50 dark:bg-rose-950/30 rounded-[26px] p-4 border border-rose-200 dark:border-rose-900/60">
+          <p class="text-xs font-bold text-rose-800 dark:text-rose-300">Mulai Periode 10 Hari Kerja Baru</p>
+          <p class="text-xs text-rose-600 dark:text-rose-400 mt-0.5 mb-3">Pastikan rekap gaji periode ini sudah dikirim/dicatat sebelum mengosongkan tabel absensi.</p>
+          <button type="button" onclick="resetPeriodeAbsensi()" class="w-full py-2.5 bg-rose-600 text-white text-xs font-bold rounded-2xl">
             Reset Absensi & Mulai Periode Baru
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: LIMBAH ==================== -->
+    <!-- ==================== TAB 3: LIMBAH (4 SUB-TAB TERMASUK LAPORAN PDF F4) ==================== -->
     <section id="tab-limbah" class="tab-panel hidden space-y-4">
-      <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-200/80 rounded-2xl">
-        <button type="button" onclick="switchSub('limbah', 'input')" id="sub-limbah-input" class="py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm">Input Harian</button>
-        <button type="button" onclick="switchSub('limbah', 'bayar')" id="sub-limbah-bayar" class="py-2 text-xs font-bold rounded-xl text-slate-600">Pembayaran</button>
-        <button type="button" onclick="switchSub('limbah', 'rekap')" id="sub-limbah-rekap" class="py-2 text-xs font-bold rounded-xl text-slate-600">Rekap Periode</button>
+      <div class="grid grid-cols-4 gap-1 p-1.5 bg-slate-200/80 dark:bg-[#151820] border border-transparent dark:border-slate-800 rounded-2xl">
+        <button type="button" onclick="switchSub('limbah', 'input')" id="sub-limbah-input" class="py-2 px-1 text-[11px] font-bold rounded-xl bg-white dark:bg-[#222734] text-slate-900 dark:text-white shadow-2xs transition">Input Harian</button>
+        <button type="button" onclick="switchSub('limbah', 'bayar')" id="sub-limbah-bayar" class="py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-slate-400 transition">Pembayaran</button>
+        <button type="button" onclick="switchSub('limbah', 'rekap')" id="sub-limbah-rekap" class="py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-slate-400 transition">Rekap</button>
+        <button type="button" onclick="switchSub('limbah', 'pdf')" id="sub-limbah-pdf" class="py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-slate-400 transition">Laporan PDF</button>
       </div>
 
-      <!-- Sub-tab Input Harian Limbah -->
+      <!-- Sub-tab 3A: Input Harian Limbah -->
       <div id="panel-limbah-input" class="space-y-4">
-        <form id="formInputLimbah" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
-          <h3 class="text-sm font-bold text-slate-900">Catat Pengambilan Limbah</h3>
+        <form id="formInputLimbah" class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Catat Pengambilan Limbah</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
-              <input type="date" id="limbahTanggal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal</label>
+              <input type="date" id="limbahTanggal" required class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Limbah</label>
-              <select id="limbahJenis" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Jenis Limbah</label>
+              <select id="limbahJenis" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
                 <option value="Nasi">Nasi</option>
                 <option value="Kentang">Kentang</option>
                 <option value="Roti">Roti</option>
@@ -260,25 +541,25 @@
 
           <div class="grid grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Me (KG)</label>
-              <input type="number" step="0.1" id="limbahMe" placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Me (KG)</label>
+              <input type="number" step="0.1" id="limbahMe" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Amir (KG)</label>
-              <input type="number" step="0.1" id="limbahAmir" placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Amir (KG)</label>
+              <input type="number" step="0.1" id="limbahAmir" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Rodiyah (KG)</label>
-              <input type="number" step="0.1" id="limbahRodiyah" placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Rodiyah (KG)</label>
+              <input type="number" step="0.1" id="limbahRodiyah" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan</label>
-            <input type="text" id="limbahKet" placeholder="Catatan tambahan (opsional)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Keterangan</label>
+            <input type="text" id="limbahKet" placeholder="Catatan tambahan (opsional)" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
           </div>
 
-          <button type="submit" id="btnSimpanLimbah" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+          <button type="submit" id="btnSimpanLimbah" class="w-full py-3.5 bg-[#131218] dark:bg-emerald-600 text-white font-semibold rounded-2xl text-sm active:scale-98 transition">
             Simpan Pengambilan Limbah
           </button>
         </form>
@@ -286,18 +567,18 @@
         <div class="space-y-2.5" id="riwayatInputLimbah"></div>
       </div>
 
-      <!-- Sub-tab Pembayaran Limbah -->
+      <!-- Sub-tab 3B: Pembayaran Limbah -->
       <div id="panel-limbah-bayar" class="hidden space-y-4">
-        <form id="formBayarLimbah" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
-          <h3 class="text-sm font-bold text-slate-900">Terima Pembayaran Limbah</h3>
+        <form id="formBayarLimbah" class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Terima Pembayaran Limbah</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Bayar</label>
-              <input type="date" id="bayarLimbahTgl" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal Bayar</label>
+              <input type="date" id="bayarLimbahTgl" required class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Nama Pengambil</label>
-              <select id="bayarLimbahNama" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nama Pengambil</label>
+              <select id="bayarLimbahNama" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
                 <option value="Me">Me</option>
                 <option value="Amir">Amir</option>
                 <option value="Rodiyah">Rodiyah</option>
@@ -307,12 +588,12 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Nominal Bayar (Rp)</label>
-              <input type="number" id="bayarLimbahNominal" required placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nominal Bayar (Rp)</label>
+              <input type="number" id="bayarLimbahNominal" required placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Metode</label>
-              <select id="bayarLimbahMetode" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Metode</label>
+              <select id="bayarLimbahMetode" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
                 <option value="Tunai">Tunai</option>
                 <option value="Transfer Bank">Transfer Bank</option>
                 <option value="QRIS">QRIS</option>
@@ -324,16 +605,16 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Periode / Ket.</label>
-              <input type="text" id="bayarLimbahPeriode" placeholder="Contoh: Minggu 1" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Periode / Ket.</label>
+              <input type="text" id="bayarLimbahPeriode" placeholder="Contoh: Minggu 1" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Bukti / Ref.</label>
-              <input type="text" id="bayarLimbahRef" placeholder="Opsional" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Bukti / Ref.</label>
+              <input type="text" id="bayarLimbahRef" placeholder="Opsional" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
           </div>
 
-          <button type="submit" id="btnBayarLimbah" class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+          <button type="submit" id="btnBayarLimbah" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl text-sm active:scale-98 transition">
             Simpan Pembayaran Limbah
           </button>
         </form>
@@ -341,61 +622,176 @@
         <div class="space-y-2.5" id="riwayatBayarLimbah"></div>
       </div>
 
-      <!-- Sub-tab Rekap Limbah Periode -->
+      <!-- Sub-tab 3C: Rekap Limbah Periode -->
       <div id="panel-limbah-rekap" class="hidden space-y-4">
-        <form id="formFilterLimbah" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3">
+        <form id="formFilterLimbah" class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Filter Periode & Tarif</h3>
-            <button type="button" onclick="kirimWARekapLimbah()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Filter Periode & Tarif</h3>
+            <button type="button" onclick="kirimWARekapLimbah()" class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Mulai</label>
-              <input type="date" id="filterLimbahMulai" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal Mulai</label>
+              <input type="date" id="filterLimbahMulai" required class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Akhir</label>
-              <input type="date" id="filterLimbahAkhir" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal Akhir</label>
+              <input type="date" id="filterLimbahAkhir" required class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Tarif Limbah per KG (Rp)</label>
-            <input type="number" id="filterLimbahTarif" required placeholder="Contoh: 1500" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tarif Limbah per KG (Rp)</label>
+            <input type="number" id="filterLimbahTarif" required placeholder="Contoh: 1500" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
           </div>
-          <button type="submit" class="w-full py-2.5 bg-slate-900 text-white font-semibold rounded-xl text-sm">
+          <button type="submit" class="w-full py-3 bg-[#131218] dark:bg-emerald-600 text-white font-semibold rounded-2xl text-sm">
             Hitung Rekap Periode
           </button>
         </form>
 
         <div id="hasilRekapLimbah" class="space-y-2.5"></div>
       </div>
-    </section>
 
-    <!-- ==================== TAB 4: HUTANG RELAWAN ==================== -->
-    <section id="tab-hutang" class="tab-panel hidden space-y-4">
-      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 rounded-2xl">
-        <button type="button" onclick="switchSub('hutang', 'input')" id="sub-hutang-input" class="py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm">Catat Bon / Lunas</button>
-        <button type="button" onclick="switchSub('hutang', 'rekap')" id="sub-hutang-rekap" class="py-2 text-xs font-bold rounded-xl text-slate-600">Rekap Hutang</button>
-      </div>
+      <!-- Sub-tab 3D: Generator Laporan PDF F4 (1 Halaman Penuh) -->
+      <div id="panel-limbah-pdf" class="hidden space-y-4">
+        <!-- Banner Status & Kapasitas F4 -->
+        <div class="bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/90 dark:border-emerald-800/70 rounded-[24px] p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-emerald-950 dark:text-emerald-200">Laporan Dokumentasi F4 (1 Halaman)</p>
+            <p class="text-[11px] text-emerald-800 dark:text-emerald-300/80 mt-0.5">215 × 330 mm • Margin 0,5 cm • Total Kg diisi manual</p>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span id="badge-total-photos" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">0 Foto</span>
+            <span id="badge-fit-estimate" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">1 Halaman F4</span>
+          </div>
+        </div>
 
-      <!-- Sub-tab Catat Hutang -->
-      <div id="panel-hutang-input" class="space-y-4">
-        <form id="formHutang" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
-          <h3 class="text-sm font-bold text-slate-900">Catatan Bon & Pelunasan</h3>
+        <!-- Kop Laporan Fleksibel -->
+        <div class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Kop Laporan PDF</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tersimpan otomatis di perangkat</p>
+            </div>
+            <button type="button" onclick="openResetPdfModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 active:scale-95 transition">
+              Reset Form
+            </button>
+          </div>
 
-          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
-            <button type="button" id="btnJenisBon" onclick="pilihJenisHutang('bon')" class="py-2 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm">Bon / Hutang Baru</button>
-            <button type="button" id="btnJenisLunas" onclick="pilihJenisHutang('lunas')" class="py-2 text-xs font-bold rounded-lg text-slate-500">Pelunasan Hutang</button>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Judul Laporan</label>
+            <input type="text" id="input-report-title" value="LAPORAN PENCATATAN LIMBAH HARIAN" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
+          </div>
+
+          <!-- Periode Otomatis 2 Minggu / Manual -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="text-xs font-medium text-slate-600 dark:text-slate-300">Periode Laporan</label>
+              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-[#1d212c] p-0.5 border border-slate-200 dark:border-slate-700">
+                <button type="button" id="btn-period-auto" onclick="setPeriodMode('auto2w')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white">2 Minggu</button>
+                <button type="button" id="btn-period-manual" onclick="setPeriodMode('manual')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300">Manual</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <span class="block text-[11px] text-slate-400 mb-1">Mulai</span>
+                <input type="date" id="input-period-start" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-400 mb-1">Akhir <span id="period-auto-hint" class="text-emerald-600 dark:text-emerald-400">(+13 hr)</span></span>
+                <input type="date" id="input-period-end" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white disabled:opacity-60">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-medium text-slate-600 dark:text-slate-300">Tanggal Laporan</label>
+              <button type="button" onclick="setReportDateToday()" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Hari Ini</button>
+            </div>
+            <input type="date" id="input-report-date" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
-              <input type="date" id="hutangTanggal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Divisi</label>
+              <input type="text" id="input-division" value="Dishwasher" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Nama</label>
-              <select id="hutangNama" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Petugas / PJ</label>
+              <input type="text" id="input-officer-name" value="Dava Gusfahendra" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengaturan Tata Letak Kolom & Kunci 1 Halaman F4 -->
+        <div class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tata Letak Foto PDF</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="btn-cols-3" onclick="setColumnMode(3)" class="p-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 text-left">
+              <span class="block text-xs font-bold text-slate-900 dark:text-white">3 Kolom</span>
+              <span class="block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Default 1 Hal</span>
+            </button>
+            <button type="button" id="btn-cols-2" onclick="setColumnMode(2)" class="p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-left">
+              <span class="block text-xs font-bold text-slate-900 dark:text-white">2 Kolom</span>
+              <span class="block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Sedang</span>
+            </button>
+            <button type="button" id="btn-cols-1" onclick="setColumnMode(1)" class="p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-left">
+              <span class="block text-xs font-bold text-slate-900 dark:text-white">1 Kolom</span>
+              <span class="block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Besar</span>
+            </button>
+          </div>
+
+          <div onclick="toggleAutoFitOnePage()" id="switch-autofit-container" role="switch" aria-checked="true" tabindex="0" class="cursor-pointer rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30 p-3.5 flex items-center justify-between gap-3 select-none transition">
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Kunci 1 Halaman F4 (Auto-Fit)</p>
+              <p id="autofit-desc" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Otomatis menyesuaikan skala tinggi agar seluruh foto muat tepat 1 lembar F4.</p>
+            </div>
+            <div id="toggle-pill-bg" class="w-11 h-6 rounded-full bg-emerald-600 p-0.5 shrink-0 flex items-center transition-colors">
+              <div id="toggle-pill-dot" class="w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5 transition-transform"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Kartu Kategori Limbah Mandiri (Isian Manual Kg + Unggah Banyak Foto) -->
+        <div id="categories-container" class="space-y-4"></div>
+
+        <!-- Tombol Aksi Pratinjau & Unduh PDF F4 -->
+        <div class="bg-white dark:bg-[#151820] rounded-[26px] p-4 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs grid grid-cols-5 gap-2.5">
+          <button type="button" onclick="openPreviewModal()" class="col-span-2 py-3.5 px-3 rounded-2xl text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 active:scale-98 transition">
+            Pratinjau F4
+          </button>
+          <button type="button" onclick="generateAndDownloadPDF()" class="col-span-3 py-3.5 px-4 rounded-2xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/20 active:scale-98 transition">
+            Unduh PDF F4 (1 Halaman)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HUTANG RELAWAN ==================== -->
+    <section id="tab-hutang" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/80 dark:bg-[#151820] border border-transparent dark:border-slate-800 rounded-2xl">
+        <button type="button" onclick="switchSub('hutang', 'input')" id="sub-hutang-input" class="py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#222734] text-slate-900 dark:text-white shadow-2xs transition">Catat Bon / Lunas</button>
+        <button type="button" onclick="switchSub('hutang', 'rekap')" id="sub-hutang-rekap" class="py-2 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 transition">Rekap Hutang</button>
+      </div>
+
+      <!-- Sub-tab Catat Hutang -->
+      <div id="panel-hutang-input" class="space-y-4">
+        <form id="formHutang" class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3.5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Catatan Bon & Pelunasan</h3>
+
+          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#1d212c] rounded-2xl">
+            <button type="button" id="btnJenisBon" onclick="pilihJenisHutang('bon')" class="py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#282e3d] text-rose-600 dark:text-rose-400 shadow-2xs">Bon / Hutang Baru</button>
+            <button type="button" id="btnJenisLunas" onclick="pilihJenisHutang('lunas')" class="py-2 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400">Pelunasan Hutang</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal</label>
+              <input type="date" id="hutangTanggal" required class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nama</label>
+              <select id="hutangNama" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
                 <option value="Dian Dwi Bintang">Dian Dwi Bintang</option>
                 <option value="Alfin Dimas Efendi">Alfin Dimas Efendi</option>
                 <option value="Punta Dewa">Punta Dewa</option>
@@ -412,16 +808,16 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp)</label>
-            <input type="number" id="hutangNominal" required placeholder="Contoh: 50000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nominal (Rp)</label>
+            <input type="number" id="hutangNominal" required placeholder="Contoh: 50000" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-bold text-slate-900 dark:text-white">
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan</label>
-            <input type="text" id="hutangKet" placeholder="Contoh: Kasbon harian / potong gaji" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Keterangan</label>
+            <input type="text" id="hutangKet" placeholder="Contoh: Kasbon harian / potong gaji" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
           </div>
 
-          <button type="submit" id="btnSimpanHutang" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+          <button type="submit" id="btnSimpanHutang" class="w-full py-3.5 bg-[#131218] dark:bg-emerald-600 text-white font-semibold rounded-2xl text-sm active:scale-98 transition">
             Simpan Catatan Hutang
           </button>
         </form>
@@ -432,8 +828,8 @@
       <!-- Sub-tab Rekap Hutang -->
       <div id="panel-hutang-rekap" class="hidden space-y-3">
         <div class="flex items-center justify-between px-1">
-          <h3 class="text-sm font-bold text-slate-900">Rekap Sisa Hutang (11 Nama)</h3>
-          <button onclick="kirimWARekapHutang()" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Rekap Sisa Hutang (11 Nama)</h3>
+          <button onclick="kirimWARekapHutang()" class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-full text-xs font-semibold">Kirim Rekap WA</button>
         </div>
         <div id="daftarRekapHutang" class="space-y-2.5"></div>
       </div>
@@ -441,16 +837,16 @@
 
     <!-- ==================== TAB 5: PENGELUARAN TAMBAHAN ==================== -->
     <section id="tab-keluar" class="tab-panel hidden space-y-4">
-      <form id="formPengeluaran" class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm space-y-3.5">
-        <h3 class="text-sm font-bold text-slate-900">Catat Pengeluaran Tambahan</h3>
+      <form id="formPengeluaran" class="bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3.5">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Catat Pengeluaran Tambahan</h3>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
-            <input type="date" id="keluarTanggal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal</label>
+            <input type="date" id="keluarTanggal" required class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Kategori</label>
-            <select id="keluarKategori" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Kategori</label>
+            <select id="keluarKategori" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
               <option value="Operasional">Operasional</option>
               <option value="Transportasi">Transportasi</option>
               <option value="Makan">Makan</option>
@@ -465,12 +861,12 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp)</label>
-            <input type="number" id="keluarNominal" required placeholder="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nominal (Rp)</label>
+            <input type="number" id="keluarNominal" required placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-bold text-slate-900 dark:text-white">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Metode</label>
-            <select id="keluarMetode" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Metode</label>
+            <select id="keluarMetode" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
               <option value="Tunai">Tunai</option>
               <option value="Transfer Bank">Transfer Bank</option>
               <option value="QRIS">QRIS</option>
@@ -481,16 +877,16 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Penerima / Toko</label>
-          <input type="text" id="keluarPenerima" placeholder="Contoh: Toko Sabun / SPBU" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Penerima / Toko</label>
+          <input type="text" id="keluarPenerima" placeholder="Contoh: Toko Sabun / SPBU" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Catatan</label>
-          <input type="text" id="keluarCatatan" placeholder="Keterangan pembelian (opsional)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Catatan</label>
+          <input type="text" id="keluarCatatan" placeholder="Keterangan pembelian (opsional)" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-900 dark:text-white">
         </div>
 
-        <button type="submit" id="btnSimpanKeluar" class="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl text-sm active:scale-98 transition">
+        <button type="submit" id="btnSimpanKeluar" class="w-full py-3.5 bg-[#131218] dark:bg-emerald-600 text-white font-semibold rounded-2xl text-sm active:scale-98 transition">
           Simpan Pengeluaran
         </button>
       </form>
@@ -500,26 +896,111 @@
 
   </main>
 
-  <!-- NAVIGASI BAWAH (5 MENU UTAMA) -->
-  <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-2">
-    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 text-center">
-      <button type="button" onclick="switchTab('saldo')" id="nav-saldo" class="nav-btn flex flex-col items-center py-1 text-slate-900 font-bold">
-        <span class="text-xs">Saldo</span>
+  <!-- ===================================================================== -->
+  <!-- FLOATING PILL BOTTOM NAVIGATION DENGAN ANIMASI EXPANDING WHITE PILL   -->
+  <!-- ===================================================================== -->
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav-pill" aria-label="Menu Navigasi Utama">
+      <!-- 1. Saldo -->
+      <button type="button" onclick="switchTab('saldo')" id="nav-saldo" class="nav-pill-btn is-active" aria-label="Saldo">
+        <svg class="nav-pill-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"></path>
+        </svg>
+        <span class="nav-pill-label">Saldo</span>
       </button>
-      <button type="button" onclick="switchTab('absensi')" id="nav-absensi" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
-        <span class="text-xs">Absensi</span>
+
+      <!-- 2. Absensi -->
+      <button type="button" onclick="switchTab('absensi')" id="nav-absensi" class="nav-pill-btn" aria-label="Absensi">
+        <svg class="nav-pill-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+        </svg>
+        <span class="nav-pill-label">Absensi</span>
       </button>
-      <button type="button" onclick="switchTab('limbah')" id="nav-limbah" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
-        <span class="text-xs">Limbah</span>
+
+      <!-- 3. Limbah -->
+      <button type="button" onclick="switchTab('limbah')" id="nav-limbah" class="nav-pill-btn" aria-label="Limbah">
+        <svg class="nav-pill-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+        </svg>
+        <span class="nav-pill-label">Limbah</span>
       </button>
-      <button type="button" onclick="switchTab('hutang')" id="nav-hutang" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
-        <span class="text-xs">Hutang</span>
+
+      <!-- 4. Hutang -->
+      <button type="button" onclick="switchTab('hutang')" id="nav-hutang" class="nav-pill-btn" aria-label="Hutang">
+        <svg class="nav-pill-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path>
+        </svg>
+        <span class="nav-pill-label">Hutang</span>
       </button>
-      <button type="button" onclick="switchTab('keluar')" id="nav-keluar" class="nav-btn flex flex-col items-center py-1 text-slate-400 font-medium">
-        <span class="text-xs">Keluar</span>
+
+      <!-- 5. Keluar -->
+      <button type="button" onclick="switchTab('keluar')" id="nav-keluar" class="nav-pill-btn" aria-label="Keluar">
+        <svg class="nav-pill-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+        </svg>
+        <span class="nav-pill-label">Keluar</span>
       </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PRATINJAU KERTAS F4 (215 x 330 mm) DENGAN MARGIN GUIDES 0,5 CM   -->
+  <!-- ===================================================================== -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true">
+    <div class="bg-slate-200 dark:bg-[#151820] w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl border border-slate-300 dark:border-slate-700 flex flex-col overflow-hidden">
+      <div class="bg-white dark:bg-[#1a1e29] px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">Pratinjau Kertas F4 (215 × 330 mm)</h3>
+          <p id="preview-status-subtitle" class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold truncate">1 Halaman F4 • 3 Kolom • Siap Cetak</p>
+        </div>
+        <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 sm:p-5 flex flex-col items-center gap-3">
+        <div class="w-full max-w-[812px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px]">
+          <span>Garis Putus-Putus = Margin 0,5 cm</span>
+          <span id="preview-guide-right" class="text-emerald-300 font-bold">1 Halaman F4</span>
+        </div>
+        <div id="preview-sheets-wrapper" class="w-full flex flex-col items-center gap-5"></div>
+      </div>
+
+      <div class="bg-white dark:bg-[#1a1e29] px-4 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
+        <button type="button" onclick="closePreviewModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Kembali Edit</button>
+        <button type="button" onclick="closePreviewModal(); generateAndDownloadPDF();" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">Unduh PDF F4 Sekarang</button>
+      </div>
     </div>
-  </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI RESET FORM PDF                                       -->
+  <!-- ===================================================================== -->
+  <div id="reset-pdf-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-[#151820] w-full max-w-sm rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 animate-card-in">
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Reset Form Laporan PDF?</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+          Semua nama kategori, total kilogram manual, dan foto yang diunggah akan dihapus untuk membuat laporan baru.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeResetPdfModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Batal</button>
+        <button type="button" onclick="confirmResetPdfForm()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOADING OVERLAY PDF                                                   -->
+  <!-- ===================================================================== -->
+  <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#151820] rounded-3xl px-5 py-4 shadow-xl border border-slate-200 dark:border-slate-800 flex items-center gap-3.5 max-w-xs w-full">
+      <div class="w-7 h-7 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin shrink-0"></div>
+      <div>
+        <p id="loading-title" class="text-sm font-bold text-slate-900 dark:text-white">Memproses...</p>
+        <p id="loading-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mohon tunggu sebentar</p>
+      </div>
+    </div>
+  </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxir9Titd8lN36bPSqdtj9tJcQpaOCImfKpveDMqzWM1d6Bq9KPzQirT3xA19dJspOXIg/exec";
@@ -529,8 +1010,70 @@
     let jenisHutangTerpilih = "bon";
     let pesanWATerakhir = "";
 
-    // Susunan 11 anggota untuk pesan WA (9 Relawan Terdata + 2 Relawan Tidak Terdata)
-    // sheetIdx: 0..9 menunjuk kolom C..L pada sheet Absensi; null untuk Dava Gusfahendra (tidak masuk perhitungan gaji)
+    // ==================== DARK MODE / LIGHT MODE ====================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle("dark");
+      try {
+        localStorage.setItem("ompreng_theme", isDark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    // ==================== NAVIGASI FLOATING PILL + ANIMASI ====================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(el => {
+        el.classList.add("hidden");
+        el.classList.remove("tab-animate");
+      });
+
+      const targetPanel = document.getElementById("tab-" + tabName);
+      if (targetPanel) {
+        targetPanel.classList.remove("hidden");
+        void targetPanel.offsetWidth; // trigger reflow untuk animasi masuk
+        targetPanel.classList.add("tab-animate");
+      }
+
+      document.querySelectorAll(".nav-pill-btn").forEach(btn => {
+        btn.classList.remove("is-active");
+      });
+      const activeBtn = document.getElementById("nav-" + tabName);
+      if (activeBtn) {
+        activeBtn.classList.add("is-active");
+      }
+    }
+
+    function switchSub(group, subName) {
+      const map = {
+        absensi: ["input", "gaji"],
+        limbah: ["input", "bayar", "rekap", "pdf"],
+        hutang: ["input", "rekap"]
+      };
+      map[group].forEach(s => {
+        const panel = document.getElementById(`panel-${group}-${s}`);
+        const btn = document.getElementById(`sub-${group}-${s}`);
+        if (panel) panel.classList.add("hidden");
+        if (btn) {
+          btn.className = group === "limbah"
+            ? "py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-slate-400 transition"
+            : "py-2 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 transition";
+        }
+      });
+      const activePanel = document.getElementById(`panel-${group}-${subName}`);
+      const activeBtn = document.getElementById(`sub-${group}-${subName}`);
+      if (activePanel) activePanel.classList.remove("hidden");
+      if (activeBtn) {
+        activeBtn.className = group === "limbah"
+          ? "py-2 px-1 text-[11px] font-bold rounded-xl bg-white dark:bg-[#222734] text-slate-900 dark:text-white shadow-2xs transition"
+          : "py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#222734] text-slate-900 dark:text-white shadow-2xs transition";
+      }
+    }
+
+    function quickJump(tabName, subName) {
+      switchTab(tabName);
+      if (subName) switchSub(tabName, subName);
+    }
+
+    // ==================== SUSUNAN ANGGOTA ABSENSI ====================
     const ANGGOTA_TERDATA_WA = [
       { label: "Alfin Dimas Efendi", sheetIdx: 0 },
       { label: "Dava Gusfahendra", sheetIdx: null },
@@ -573,13 +1116,10 @@
       return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     }
 
-    // Ketentuan hari kerja: SENIN-KAMIS masuk 13.00 WIB, JUM'AT masuk 14.00 WIB
     function getDefaultJamMasuk(isoDate) {
       const dt = parseLocalDate(isoDate);
       if (!dt) return "13.00 WIB";
-      const day = dt.getDay(); // 0=Minggu, 1=Senin, ..., 5=Jumat, 6=Sabtu
-      if (day === 5) return "14.00 WIB";
-      return "13.00 WIB";
+      return dt.getDay() === 5 ? "14.00 WIB" : "13.00 WIB";
     }
 
     function formatHariTanggalID(isoDate) {
@@ -652,12 +1192,12 @@
       const btn = document.getElementById("btnAutoWA");
       const dot = document.getElementById("dotAutoWA");
       if (autoWA) {
-        btn.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 active:scale-95 transition";
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        btn.className = "px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center gap-1.5 active:scale-95 transition";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
         btn.querySelector("span:last-child").innerText = "Auto WA: ON";
       } else {
-        btn.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200 flex items-center gap-1.5 active:scale-95 transition";
-        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        btn.className = "px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300/70 dark:border-slate-700 flex items-center gap-1.5 active:scale-95 transition";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400";
         btn.querySelector("span:last-child").innerText = "Auto WA: OFF";
       }
     }
@@ -697,30 +1237,6 @@
 
     function tutupWaToast() {
       document.getElementById("waToast").classList.add("hidden");
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
-
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.className = "nav-btn flex flex-col items-center py-1 text-slate-400 font-medium";
-      });
-      document.getElementById("nav-" + tabName).className = "nav-btn flex flex-col items-center py-1 text-slate-900 font-bold";
-    }
-
-    function switchSub(group, subName) {
-      const map = {
-        absensi: ["input", "gaji"],
-        limbah: ["input", "bayar", "rekap"],
-        hutang: ["input", "rekap"]
-      };
-      map[group].forEach(s => {
-        document.getElementById(`panel-${group}-${s}`).classList.add("hidden");
-        document.getElementById(`sub-${group}-${s}`).className = "py-2 text-xs font-bold rounded-xl text-slate-600";
-      });
-      document.getElementById(`panel-${group}-${subName}`).classList.remove("hidden");
-      document.getElementById(`sub-${group}-${subName}`).className = "py-2 text-xs font-bold rounded-xl bg-white text-slate-900 shadow-sm";
     }
 
     async function postAction(payload) {
@@ -778,14 +1294,24 @@
       listEl.innerHTML = "";
       rows.slice(0, -1).forEach(r => {
         const nilaiTampil = r.masuk > 0 ? `+${rp(r.masuk)}` : (r.keluar > 0 ? `-${rp(r.keluar)}` : rp(0));
-        const warna = r.masuk > 0 ? "text-emerald-600" : (r.keluar > 0 ? "text-rose-600" : "text-slate-700");
+        const warna = r.masuk > 0
+          ? "text-emerald-600 dark:text-emerald-400"
+          : (r.keluar > 0 ? "text-rose-600 dark:text-rose-400" : "text-slate-700 dark:text-slate-300");
+        const badgeBg = r.masuk > 0
+          ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400"
+          : (r.keluar > 0 ? "bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300");
+        const simbol = r.masuk > 0 ? "↓" : (r.keluar > 0 ? "↑" : "•");
+
         listEl.innerHTML += `
-          <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
-            <div>
-              <p class="font-semibold text-slate-800">${r.komponen}</p>
-              <p class="text-xs text-slate-400">${r.catatan || ""}</p>
+          <div class="flex items-center justify-between py-2.5 border-b border-slate-100 dark:border-slate-800/80 last:border-0 gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-9 h-9 rounded-2xl ${badgeBg} flex items-center justify-center font-bold text-sm shrink-0">${simbol}</span>
+              <div class="min-w-0">
+                <p class="font-semibold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate">${r.komponen}</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500 truncate">${r.catatan || ""}</p>
+              </div>
             </div>
-            <span class="font-bold ${warna}">${nilaiTampil}</span>
+            <span class="font-bold text-xs sm:text-sm tabular-nums shrink-0 ${warna}">${nilaiTampil}</span>
           </div>
         `;
       });
@@ -838,7 +1364,7 @@
     // ==================== RENDER 2: ABSENSI & GAJI ====================
     function buatSelectStatusHTML(attrName, attrVal, selectedVal) {
       return `
-        <select ${attrName}="${attrVal}" class="abs-status-select px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800">
+        <select ${attrName}="${attrVal}" class="abs-status-select px-2.5 py-1.5 bg-white dark:bg-[#151820] border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100">
           <option value="Hadir" ${selectedVal === "Hadir" ? "selected" : ""}>Hadir ✅</option>
           <option value="Terlambat" ${selectedVal === "Terlambat" ? "selected" : ""}>Terlambat ⏰</option>
           <option value="Izin" ${selectedVal === "Izin" ? "selected" : ""}>Izin 📝</option>
@@ -856,12 +1382,12 @@
         const attrName = org.sheetIdx === null ? "data-dava-status" : "data-sheet-idx";
         const attrVal = org.sheetIdx === null ? "1" : org.sheetIdx;
         const badgeDava = org.sheetIdx === null
-          ? `<span class="block text-[10px] font-normal text-amber-600">Tidak masuk perhitungan gaji</span>`
+          ? `<span class="block text-[10px] font-normal text-amber-600 dark:text-amber-400">Tidak masuk perhitungan gaji</span>`
           : "";
         html += `
-          <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
+          <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-[#1d212c] rounded-2xl border border-slate-200/80 dark:border-slate-800">
             <div class="pr-2">
-              <span class="text-xs font-semibold text-slate-800">${idx + 1}. ${org.label}</span>
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">${idx + 1}. ${org.label}</span>
               ${badgeDava}
             </div>
             ${buatSelectStatusHTML(attrName, attrVal, val)}
@@ -874,8 +1400,8 @@
       ANGGOTA_TIDAK_TERDATA_WA.forEach((org, idx) => {
         const val = existingSheetStatuses[org.sheetIdx] || "Hadir";
         html += `
-          <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
-            <span class="text-xs font-semibold text-slate-800 pr-2">${idx + 1}. ${org.label}</span>
+          <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-[#1d212c] rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 pr-2">${idx + 1}. ${org.label}</span>
             ${buatSelectStatusHTML("data-sheet-idx", org.sheetIdx, val)}
           </div>
         `;
@@ -927,13 +1453,13 @@
         const meta = getMetaAbsensiMap()[item.tanggal] || {};
         const jamTampil = meta.jamMasuk || getDefaultJamMasuk(item.tanggal);
         wadah.innerHTML += `
-          <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/70 flex items-center justify-between">
+          <div class="p-3.5 bg-slate-50 dark:bg-[#1d212c] rounded-2xl border border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${formatHariTanggalID(item.tanggal)}</p>
-              <p class="text-xs text-slate-500 mt-0.5">Masuk ${jamTampil} • Hadir Gaji: ${item.hadirTotal} org • ${rp(item.gajiPerOrang)}/org</p>
-              <p class="text-xs text-slate-400">Anggaran: ${rp(item.anggaranHarian)}</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${formatHariTanggalID(item.tanggal)}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masuk ${jamTampil} • Hadir Gaji: ${item.hadirTotal} org • ${rp(item.gajiPerOrang)}/org</p>
+              <p class="text-xs text-slate-400 dark:text-slate-500">Anggaran: ${rp(item.anggaranHarian)}</p>
             </div>
-            <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">
+            <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-semibold">
               WA
             </button>
           </div>
@@ -960,7 +1486,6 @@
       const jamMasuk = (document.getElementById("absJamMasuk").value || "").trim() || getDefaultJamMasuk(tanggal);
       const anggaranHarian = Number(document.getElementById("absAnggaran").value) || 0;
 
-      // Kumpulkan 10 status sesuai urutan kolom C..L pada sheet Absensi (Dava tidak dikirim ke Sheets agar rumus gaji tidak bergeser)
       const sheetStatuses = new Array(10).fill("Hadir");
       document.querySelectorAll("select[data-sheet-idx]").forEach(sel => {
         const i = Number(sel.getAttribute("data-sheet-idx"));
@@ -993,8 +1518,8 @@
         if (r.label) {
           ringBox.innerHTML += `
             <div class="flex justify-between">
-              <span class="text-slate-500">${r.label}</span>
-              <span class="font-bold text-slate-800">${rp(r.nilai)}</span>
+              <span class="text-slate-500 dark:text-slate-400">${r.label}</span>
+              <span class="font-bold text-slate-800 dark:text-white">${rp(r.nilai)}</span>
             </div>
           `;
         }
@@ -1005,46 +1530,46 @@
       (rg.list || []).forEach((g, idx) => {
         const isSudah = g.statusTransfer === "Sudah";
         wadah.innerHTML += `
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/70 shadow-sm space-y-2.5">
+          <div class="bg-white dark:bg-[#151820] p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-2.5">
             <div class="flex items-start justify-between">
               <div>
-                <p class="text-sm font-bold text-slate-900">${g.no}. ${g.nama}</p>
-                <p class="text-xs text-slate-500">${g.status} • Hadir: <b>${g.hariHadir} hari</b></p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">${g.no}. ${g.nama}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${g.status} • Hadir: <b>${g.hariHadir} hari</b></p>
               </div>
-              <button type="button" onclick="kirimWASlipGaji(${idx})" class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">
+              <button type="button" onclick="kirimWASlipGaji(${idx})" class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-semibold">
                 Slip WA
               </button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 p-2.5 bg-slate-50 rounded-xl text-xs">
+            <div class="grid grid-cols-2 gap-2 p-2.5 bg-slate-50 dark:bg-[#1d212c] rounded-2xl text-xs">
               <div>
                 <span class="text-slate-400">Gaji Dibayar:</span>
-                <p class="font-bold text-slate-900 text-sm">${rp(g.gajiDibayar)}</p>
+                <p class="font-bold text-slate-900 dark:text-white text-sm">${rp(g.gajiDibayar)}</p>
               </div>
               <div>
                 <span class="text-slate-400">Selisih / Transfer:</span>
-                <p class="font-bold text-blue-600 text-sm">${rp(g.transfer)}</p>
+                <p class="font-bold text-blue-600 dark:text-blue-400 text-sm">${rp(g.transfer)}</p>
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-1">
               <div>
-                <label class="block text-[11px] text-slate-500">Uang Masuk</label>
-                <input type="number" id="gajiMasuk-${idx}" value="${g.uangMasuk || 0}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400">Uang Masuk</label>
+                <input type="number" id="gajiMasuk-${idx}" value="${g.uangMasuk || 0}" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-500">Koreksi</label>
-                <input type="number" id="gajiKoreksi-${idx}" value="${g.koreksi || 0}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400">Koreksi</label>
+                <input type="number" id="gajiKoreksi-${idx}" value="${g.koreksi || 0}" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-500">Status</label>
-                <select id="gajiStatus-${idx}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold ${isSudah ? 'text-emerald-600' : 'text-amber-600'}">
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400">Status</label>
+                <select id="gajiStatus-${idx}" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold ${isSudah ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
                   <option value="Belum" ${!isSudah ? "selected" : ""}>Belum</option>
                   <option value="Sudah" ${isSudah ? "selected" : ""}>Sudah</option>
                 </select>
               </div>
             </div>
-            <button type="button" onclick="simpanBarisGaji(${idx})" class="w-full py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl">
+            <button type="button" onclick="simpanBarisGaji(${idx})" class="w-full py-2 bg-slate-100 dark:bg-[#1d212c] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl">
               Simpan Perubahan Gaji
             </button>
           </div>
@@ -1104,13 +1629,13 @@
       wInput.innerHTML = "";
       (l.inputList || []).slice(0, 20).forEach((item, idx) => {
         wInput.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+          <div class="bg-white dark:bg-[#151820] p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-2xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${item.tanggal} • ${item.jenis} (${item.totalKg} KG)</p>
-              <p class="text-xs text-slate-500 mt-0.5">Me: ${item.me} kg | Amir: ${item.amir} kg | Rodiyah: ${item.rodiyah} kg</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${item.tanggal} • ${item.jenis} (${item.totalKg} KG)</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Me: ${item.me} kg | Amir: ${item.amir} kg | Rodiyah: ${item.rodiyah} kg</p>
               ${item.keterangan ? `<p class="text-[11px] text-slate-400 mt-0.5">${item.keterangan}</p>` : ""}
             </div>
-            <button type="button" onclick="kirimWAInputLimbah(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+            <button type="button" onclick="kirimWAInputLimbah(${idx})" class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-semibold">WA</button>
           </div>
         `;
       });
@@ -1119,12 +1644,12 @@
       wBayar.innerHTML = "";
       (l.pembayaranList || []).slice(0, 20).forEach((item, idx) => {
         wBayar.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+          <div class="bg-white dark:bg-[#151820] p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-2xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${item.pengambil} • ${rp(item.nominal)}</p>
-              <p class="text-xs text-slate-500 mt-0.5">${item.tanggal} • ${item.metode} ${item.periode ? `(${item.periode})` : ""}</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${item.pengambil} • ${rp(item.nominal)}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.tanggal} • ${item.metode} ${item.periode ? `(${item.periode})` : ""}</p>
             </div>
-            <button type="button" onclick="kirimWABayarLimbah(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+            <button type="button" onclick="kirimWABayarLimbah(${idx})" class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-semibold">WA</button>
           </div>
         `;
       });
@@ -1138,10 +1663,10 @@
       (l.rekap || []).forEach(r => {
         const isTotal = r.pengambil === "TOTAL";
         wRekap.innerHTML += `
-          <div class="${isTotal ? 'bg-slate-900 text-white' : 'bg-white text-slate-800 border border-slate-200/70'} p-4 rounded-2xl shadow-sm space-y-1.5">
+          <div class="${isTotal ? 'bg-[#131218] dark:bg-[#1e2330] text-white' : 'bg-white dark:bg-[#151820] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800/90'} p-4 rounded-2xl shadow-2xs space-y-1.5">
             <div class="flex justify-between items-center">
               <span class="text-sm font-bold">${r.pengambil} (${r.totalKg} KG)</span>
-              <span class="text-xs px-2 py-0.5 rounded-full ${isTotal ? 'bg-slate-800 text-emerald-400' : 'bg-slate-100 text-slate-700'} font-semibold">${r.status}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${isTotal ? 'bg-white/10 text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'} font-semibold">${r.status}</span>
             </div>
             <div class="grid grid-cols-2 gap-1 text-xs pt-1 opacity-90">
               <span>Tagihan Periode: ${rp(r.tagihanPeriode)}</span>
@@ -1149,9 +1674,9 @@
               <span>Total Tagihan: <b>${rp(r.totalTagihan)}</b></span>
               <span>Sudah Bayar: ${rp(r.pembayaranPeriode)}</span>
             </div>
-            <div class="pt-1 border-t ${isTotal ? 'border-slate-800' : 'border-slate-100'} flex justify-between text-xs font-bold">
+            <div class="pt-1 border-t ${isTotal ? 'border-white/10' : 'border-slate-100 dark:border-slate-800'} flex justify-between text-xs font-bold">
               <span>Sisa Tagihan:</span>
-              <span class="${isTotal ? 'text-amber-400' : 'text-rose-600'}">${rp(r.sisaTagihan)}</span>
+              <span class="${isTotal ? 'text-amber-400' : 'text-rose-600 dark:text-rose-400'}">${rp(r.sisaTagihan)}</span>
             </div>
           </div>
         `;
@@ -1262,11 +1787,11 @@
       const bBon = document.getElementById("btnJenisBon");
       const bLunas = document.getElementById("btnJenisLunas");
       if (jenis === "bon") {
-        bBon.className = "py-2 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm";
-        bLunas.className = "py-2 text-xs font-bold rounded-lg text-slate-500";
+        bBon.className = "py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#282e3d] text-rose-600 dark:text-rose-400 shadow-2xs";
+        bLunas.className = "py-2 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400";
       } else {
-        bLunas.className = "py-2 text-xs font-bold rounded-lg bg-white text-emerald-600 shadow-sm";
-        bBon.className = "py-2 text-xs font-bold rounded-lg text-slate-500";
+        bLunas.className = "py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#282e3d] text-emerald-600 dark:text-emerald-400 shadow-2xs";
+        bBon.className = "py-2 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400";
       }
     }
 
@@ -1277,13 +1802,13 @@
         const isBon = h.bon > 0;
         const nom = isBon ? h.bon : h.pelunasan;
         wList.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+          <div class="bg-white dark:bg-[#151820] p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-2xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${h.nama}</p>
-              <p class="text-xs ${isBon ? 'text-rose-600' : 'text-emerald-600'} font-semibold mt-0.5">${h.jenis}: ${rp(nom)}</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${h.nama}</p>
+              <p class="text-xs ${isBon ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'} font-semibold mt-0.5">${h.jenis}: ${rp(nom)}</p>
               <p class="text-[11px] text-slate-400">${h.tanggal} ${h.keterangan ? "• " + h.keterangan : ""}</p>
             </div>
-            <button type="button" onclick="kirimWAItemHutang(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+            <button type="button" onclick="kirimWAItemHutang(${idx})" class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-semibold">WA</button>
           </div>
         `;
       });
@@ -1293,14 +1818,14 @@
       (appData.hutang.rekap || []).forEach(r => {
         const isTotal = r.nama === "TOTAL";
         wRekap.innerHTML += `
-          <div class="${isTotal ? 'bg-slate-900 text-white' : 'bg-white text-slate-800 border border-slate-200/70'} p-3.5 rounded-2xl shadow-sm flex items-center justify-between">
+          <div class="${isTotal ? 'bg-[#131218] dark:bg-[#1e2330] text-white' : 'bg-white dark:bg-[#151820] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800/90'} p-3.5 rounded-2xl shadow-2xs flex items-center justify-between">
             <div>
               <p class="text-sm font-bold">${r.nama}</p>
               <p class="text-xs opacity-75 mt-0.5">Bon: ${rp(r.totalBon)} • Lunas: ${rp(r.totalPelunasan)}</p>
             </div>
             <div class="text-right">
               <p class="text-xs opacity-75">Sisa Hutang</p>
-              <p class="text-sm font-bold ${isTotal ? 'text-amber-400' : (r.sisaHutang > 0 ? 'text-rose-600' : 'text-emerald-600')}">${rp(r.sisaHutang)}</p>
+              <p class="text-sm font-bold ${isTotal ? 'text-amber-400' : (r.sisaHutang > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400')}">${rp(r.sisaHutang)}</p>
             </div>
           </div>
         `;
@@ -1367,13 +1892,13 @@
       wList.innerHTML = "";
       (appData.pengeluaran || []).slice(0, 25).forEach((p, idx) => {
         wList.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/70 shadow-sm flex items-center justify-between">
+          <div class="bg-white dark:bg-[#151820] p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-2xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${p.kategori} • ${rp(p.nominal)}</p>
-              <p class="text-xs text-slate-500 mt-0.5">${p.tanggal} • ${p.metode} ${p.penerima ? "• " + p.penerima : ""}</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${p.kategori} • ${rp(p.nominal)}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.tanggal} • ${p.metode} ${p.penerima ? "• " + p.penerima : ""}</p>
               ${p.catatan ? `<p class="text-[11px] text-slate-400">${p.catatan}</p>` : ""}
             </div>
-            <button type="button" onclick="kirimWAPengeluaran(${idx})" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">WA</button>
+            <button type="button" onclick="kirimWAPengeluaran(${idx})" class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-semibold">WA</button>
           </div>
         `;
       });
@@ -1416,8 +1941,948 @@
       prosesKirimWA(teks, "Bukti pengeluaran siap dikirim.", true);
     }
 
+    // =========================================================================
+    // 6. FITUR LAPORAN PDF LIMBAH HARIAN F4 (1 HALAMAN PENUH • MANUAL KG)
+    // =========================================================================
+    const F4_PAGE_W = 215;
+    const F4_PAGE_H = 330;
+    const F4_MARGIN = 5;
+    const F4_CONTENT_W = F4_PAGE_W - F4_MARGIN * 2;
+    const F4_CONTENT_H = F4_PAGE_H - F4_MARGIN * 2;
+    const F4_FOOTER_RESERVE = 4.5;
+    const F4_USABLE_H = F4_CONTENT_H - F4_FOOTER_RESERVE;
+    const PDF_STORAGE_KEY = "pencatat_limbah_f4_1page_v2";
+
+    function addDaysToYYYYMMDD(dateStr, daysToAdd) {
+      if (!dateStr) return todayISO();
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      d.setDate(d.getDate() + daysToAdd);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatIndonesianDatePDF(dateStr, includeDayName = true) {
+      if (!dateStr) return "-";
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      const year = parseInt(parts[0], 10);
+      const monthIndex = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      const dateObj = new Date(year, monthIndex, day);
+      const namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const namaBulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const formatted = `${day} ${namaBulan[monthIndex]} ${year}`;
+      return includeDayName ? `${namaHari[dateObj.getDay()]}, ${formatted}` : formatted;
+    }
+
+    function formatPeriodDisplayPDF(startStr, endStr) {
+      if (!startStr && !endStr) return "-";
+      return `${formatIndonesianDatePDF(startStr, false)} - ${formatIndonesianDatePDF(endStr, false)}`;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    const DEFAULT_PDF_CATEGORIES = [
+      { id: 1, name: "", total: "", photos: [], placeholderName: "Contoh: Nasi", placeholderTotal: "Contoh: 67,52 Kg" },
+      { id: 2, name: "", total: "", photos: [], placeholderName: "Contoh: Sayur", placeholderTotal: "Contoh: 4,96 Kg" },
+      { id: 3, name: "", total: "", photos: [], placeholderName: "Contoh: Tempe orek & Ayam", placeholderTotal: "Contoh: 25,46 Kg" }
+    ];
+
+    function createInitialPdfState() {
+      const today = todayISO();
+      return {
+        header: {
+          title: "LAPORAN PENCATATAN LIMBAH HARIAN",
+          periodMode: "auto2w",
+          periodStart: today,
+          periodEnd: addDaysToYYYYMMDD(today, 13),
+          date: today,
+          division: "Dishwasher",
+          officer: "Dava Gusfahendra"
+        },
+        layout: {
+          columns: 3,
+          autoFitOnePage: true
+        },
+        categories: JSON.parse(JSON.stringify(DEFAULT_PDF_CATEGORIES))
+      };
+    }
+
+    let pdfState = createInitialPdfState();
+
+    function savePdfTextStateToLocal() {
+      try {
+        const payload = {
+          header: pdfState.header,
+          layout: pdfState.layout,
+          categories: pdfState.categories.map(cat => ({ id: cat.id, name: cat.name, total: cat.total }))
+        };
+        localStorage.setItem(PDF_STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadPdfTextStateFromLocal() {
+      try {
+        const raw = localStorage.getItem(PDF_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.header) {
+          pdfState.header.title = parsed.header.title || "LAPORAN PENCATATAN LIMBAH HARIAN";
+          pdfState.header.periodMode = parsed.header.periodMode || "auto2w";
+          pdfState.header.periodStart = parsed.header.periodStart || todayISO();
+          pdfState.header.periodEnd = parsed.header.periodMode === "auto2w"
+            ? addDaysToYYYYMMDD(pdfState.header.periodStart, 13)
+            : (parsed.header.periodEnd || addDaysToYYYYMMDD(pdfState.header.periodStart, 13));
+          pdfState.header.date = parsed.header.date || todayISO();
+          pdfState.header.division = parsed.header.division !== undefined ? parsed.header.division : "Dishwasher";
+          pdfState.header.officer = parsed.header.officer !== undefined ? parsed.header.officer : "Dava Gusfahendra";
+        }
+        if (parsed.layout) {
+          pdfState.layout.columns = [1, 2, 3].includes(parsed.layout.columns) ? parsed.layout.columns : 3;
+          pdfState.layout.autoFitOnePage = parsed.layout.autoFitOnePage !== undefined ? Boolean(parsed.layout.autoFitOnePage) : true;
+        }
+        if (Array.isArray(parsed.categories)) {
+          parsed.categories.forEach((savedCat, idx) => {
+            if (pdfState.categories[idx]) {
+              pdfState.categories[idx].name = savedCat.name || "";
+              pdfState.categories[idx].total = savedCat.total || "";
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function setLoadingPdf(isLoading, title = "Memproses...", subtitle = "Mohon tunggu sebentar") {
+      const overlay = document.getElementById("loading-overlay");
+      if (isLoading) {
+        document.getElementById("loading-title").textContent = title;
+        document.getElementById("loading-subtitle").textContent = subtitle;
+        overlay.classList.remove("hidden");
+      } else {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    async function optimizeImageFile(file) {
+      return new Promise(async (resolve, reject) => {
+        try {
+          let sourceWidth = 0;
+          let sourceHeight = 0;
+          let drawSource = null;
+          let bitmap = null;
+
+          if ("createImageBitmap" in window) {
+            try {
+              bitmap = await createImageBitmap(file);
+              sourceWidth = bitmap.width;
+              sourceHeight = bitmap.height;
+              drawSource = bitmap;
+            } catch (err) {
+              bitmap = null;
+            }
+          }
+
+          if (!drawSource) {
+            const dataUrl = await new Promise((res, rej) => {
+              const reader = new FileReader();
+              reader.onload = e => res(e.target.result);
+              reader.onerror = rej;
+              reader.readAsDataURL(file);
+            });
+            const img = await new Promise((res, rej) => {
+              const image = new Image();
+              image.onload = () => res(image);
+              image.onerror = rej;
+              image.src = dataUrl;
+            });
+            sourceWidth = img.naturalWidth || img.width;
+            sourceHeight = img.naturalHeight || img.height;
+            drawSource = img;
+          }
+
+          const MAX_DIM = 1400;
+          const scale = Math.max(sourceWidth, sourceHeight) > MAX_DIM ? MAX_DIM / Math.max(sourceWidth, sourceHeight) : 1;
+          const targetW = Math.max(1, Math.round(sourceWidth * scale));
+          const targetH = Math.max(1, Math.round(sourceHeight * scale));
+
+          const rawCanvas = document.createElement("canvas");
+          rawCanvas.width = targetW;
+          rawCanvas.height = targetH;
+          const rawCtx = rawCanvas.getContext("2d");
+          rawCtx.fillStyle = "#FFFFFF";
+          rawCtx.fillRect(0, 0, targetW, targetH);
+          rawCtx.drawImage(drawSource, 0, 0, targetW, targetH);
+
+          const TARGET_RATIO = 4 / 3;
+          const PDF_CANVAS_W = 1120;
+          const PDF_CANVAS_H = 840;
+
+          const pdfCanvas = document.createElement("canvas");
+          pdfCanvas.width = PDF_CANVAS_W;
+          pdfCanvas.height = PDF_CANVAS_H;
+          const pdfCtx = pdfCanvas.getContext("2d");
+          pdfCtx.fillStyle = "#F8FAFC";
+          pdfCtx.fillRect(0, 0, PDF_CANVAS_W, PDF_CANVAS_H);
+
+          const srcRatio = targetW / targetH;
+          const ratioDiff = Math.abs(srcRatio - TARGET_RATIO);
+
+          if (ratioDiff <= 0.12) {
+            pdfCtx.drawImage(rawCanvas, 0, 0, PDF_CANVAS_W, PDF_CANVAS_H);
+          } else {
+            let drawW = PDF_CANVAS_W;
+            let drawH = PDF_CANVAS_H;
+            let offsetX = 0;
+            let offsetY = 0;
+            if (srcRatio > TARGET_RATIO) {
+              drawH = Math.round(PDF_CANVAS_W / srcRatio);
+              offsetY = Math.round((PDF_CANVAS_H - drawH) / 2);
+            } else {
+              drawW = Math.round(PDF_CANVAS_H * srcRatio);
+              offsetX = Math.round((PDF_CANVAS_W - drawW) / 2);
+            }
+            pdfCtx.drawImage(rawCanvas, offsetX, offsetY, drawW, drawH);
+          }
+
+          const pdfFrameDataUrl = pdfCanvas.toDataURL("image/jpeg", 0.85);
+          if (bitmap && typeof bitmap.close === "function") bitmap.close();
+
+          resolve({
+            id: `photo_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+            pdfFrameDataUrl,
+            name: file.name || "foto_limbah.jpg"
+          });
+        } catch (error) {
+          reject(error);
+        }
+      });
+    }
+
+    function computeF4LayoutPlan() {
+      const preferredCols = pdfState.layout.columns;
+      const autoFit = pdfState.layout.autoFitOnePage;
+      const totalPhotos = pdfState.categories.reduce((sum, c) => sum + c.photos.length, 0);
+
+      const HEADER_BLOCK_H = 21.5;
+      const SUMMARY_BLOCK_H = 27.5;
+      const TOP_USED_H = HEADER_BLOCK_H + SUMMARY_BLOCK_H;
+      const AVAILABLE_CAT_H = F4_USABLE_H - TOP_USED_H;
+
+      const CAT_HEADER_H = 6.2;
+      const CAT_HEADER_GAP = 1.6;
+      const CAT_SECTION_GAP = 2.6;
+      const CAPTION_H = 4.0;
+      const EMPTY_BOX_H = 7.5;
+
+      function simulateForCols(cols) {
+        const colGap = cols === 4 ? 2.5 : (cols === 3 ? 3.0 : (cols === 2 ? 4.0 : 0));
+        const rowGap = cols >= 3 ? 2.2 : 3.0;
+        const cardW = (F4_CONTENT_W - (cols - 1) * colGap) / cols;
+        const fullImgH = cardW * (3 / 4);
+
+        let totalRowCount = 0;
+        let fixedCategoriesH = 0;
+
+        pdfState.categories.forEach((cat, idx) => {
+          const isLast = idx === pdfState.categories.length - 1;
+          fixedCategoriesH += CAT_HEADER_H + CAT_HEADER_GAP;
+          if (cat.photos.length === 0) {
+            fixedCategoriesH += EMPTY_BOX_H;
+          } else {
+            const rows = Math.ceil(cat.photos.length / cols);
+            totalRowCount += rows;
+            fixedCategoriesH += (rows - 1) * rowGap + rows * CAPTION_H;
+          }
+          if (!isLast) fixedCategoriesH += CAT_SECTION_GAP;
+        });
+
+        const rawTotalImgH = totalRowCount * fullImgH;
+        const rawTotalPageH = TOP_USED_H + fixedCategoriesH + rawTotalImgH;
+
+        let finalImgH = fullImgH;
+        let scaleFactor = 1.0;
+
+        if (autoFit && totalRowCount > 0 && rawTotalPageH > F4_USABLE_H) {
+          const remainingForImages = Math.max(totalRowCount * 16, AVAILABLE_CAT_H - fixedCategoriesH);
+          finalImgH = Math.min(fullImgH, remainingForImages / totalRowCount);
+          scaleFactor = finalImgH / fullImgH;
+        }
+
+        const innerImgW = Math.min(cardW, finalImgH * (4 / 3));
+        const cardH = finalImgH + CAPTION_H;
+        const finalTotalPageH = TOP_USED_H + fixedCategoriesH + totalRowCount * finalImgH;
+
+        return {
+          cols, colGap, rowGap, cardW, cardH, imgH: finalImgH, innerImgW,
+          captionH: CAPTION_H, scaleFactor, totalRowCount,
+          catHeaderH: CAT_HEADER_H, catHeaderGap: CAT_HEADER_GAP,
+          catSectionGap: CAT_SECTION_GAP, emptyBoxH: EMPTY_BOX_H,
+          estimatedTotalH: finalTotalPageH,
+          estimatedPages: autoFit ? 1 : Math.max(1, Math.ceil(finalTotalPageH / F4_USABLE_H))
+        };
+      }
+
+      let bestPlan = simulateForCols(preferredCols);
+      if (autoFit && preferredCols === 3 && bestPlan.scaleFactor < 0.86) {
+        const plan4Cols = simulateForCols(4);
+        if (plan4Cols.imgH > bestPlan.imgH) bestPlan = plan4Cols;
+      }
+
+      bestPlan.totalPhotos = totalPhotos;
+      bestPlan.autoFit = autoFit;
+      return bestPlan;
+    }
+
+    function updatePdfStatusBadges() {
+      const plan = computeF4LayoutPlan();
+      const badgePhotos = document.getElementById("badge-total-photos");
+      if (badgePhotos) badgePhotos.textContent = `${plan.totalPhotos} Foto`;
+      const badgeEstimate = document.getElementById("badge-fit-estimate");
+      if (badgeEstimate) {
+        badgeEstimate.textContent = plan.estimatedPages === 1
+          ? `1 Halaman F4 • ${plan.cols} Kolom`
+          : `${plan.estimatedPages} Halaman F4`;
+      }
+    }
+
+    function syncPdfHeaderInputsToState() {
+      pdfState.header.title = document.getElementById("input-report-title").value.trim() || "LAPORAN PENCATATAN LIMBAH HARIAN";
+      pdfState.header.periodStart = document.getElementById("input-period-start").value || todayISO();
+      if (pdfState.header.periodMode === "auto2w") {
+        pdfState.header.periodEnd = addDaysToYYYYMMDD(pdfState.header.periodStart, 13);
+        document.getElementById("input-period-end").value = pdfState.header.periodEnd;
+      } else {
+        pdfState.header.periodEnd = document.getElementById("input-period-end").value || pdfState.header.periodStart;
+      }
+      pdfState.header.date = document.getElementById("input-report-date").value || todayISO();
+      pdfState.header.division = document.getElementById("input-division").value.trim();
+      pdfState.header.officer = document.getElementById("input-officer-name").value.trim();
+      savePdfTextStateToLocal();
+    }
+
+    function setPeriodMode(mode) {
+      pdfState.header.periodMode = mode;
+      const btnAuto = document.getElementById("btn-period-auto");
+      const btnManual = document.getElementById("btn-period-manual");
+      const inputEnd = document.getElementById("input-period-end");
+      const hint = document.getElementById("period-auto-hint");
+
+      if (mode === "auto2w") {
+        btnAuto.className = "px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white";
+        btnManual.className = "px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300";
+        inputEnd.disabled = true;
+        hint.classList.remove("hidden");
+        pdfState.header.periodEnd = addDaysToYYYYMMDD(pdfState.header.periodStart, 13);
+        inputEnd.value = pdfState.header.periodEnd;
+      } else {
+        btnManual.className = "px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white";
+        btnAuto.className = "px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300";
+        inputEnd.disabled = false;
+        hint.classList.add("hidden");
+      }
+      savePdfTextStateToLocal();
+    }
+
+    function setReportDateToday() {
+      const today = todayISO();
+      pdfState.header.date = today;
+      document.getElementById("input-report-date").value = today;
+      savePdfTextStateToLocal();
+    }
+
+    function setColumnMode(cols) {
+      pdfState.layout.columns = cols;
+      savePdfTextStateToLocal();
+      refreshPdfLayoutUI();
+      updatePdfStatusBadges();
+    }
+
+    function toggleAutoFitOnePage() {
+      pdfState.layout.autoFitOnePage = !pdfState.layout.autoFitOnePage;
+      savePdfTextStateToLocal();
+      refreshPdfLayoutUI();
+      updatePdfStatusBadges();
+    }
+
+    function refreshPdfLayoutUI() {
+      [3, 2, 1].forEach(c => {
+        const btn = document.getElementById(`btn-cols-${c}`);
+        if (!btn) return;
+        if (pdfState.layout.columns === c) {
+          btn.className = "p-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 text-left transition";
+        } else {
+          btn.className = "p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-left transition";
+        }
+      });
+
+      const container = document.getElementById("switch-autofit-container");
+      const pillBg = document.getElementById("toggle-pill-bg");
+      const pillDot = document.getElementById("toggle-pill-dot");
+      const desc = document.getElementById("autofit-desc");
+
+      if (pdfState.layout.autoFitOnePage) {
+        container.setAttribute("aria-checked", "true");
+        container.className = "cursor-pointer rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30 p-3.5 flex items-center justify-between gap-3 select-none transition";
+        pillBg.className = "w-11 h-6 rounded-full bg-emerald-600 p-0.5 shrink-0 flex items-center transition-colors";
+        pillDot.className = "w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5 transition-transform";
+        desc.textContent = "Otomatis menyesuaikan skala tinggi agar seluruh foto muat tepat 1 lembar F4.";
+      } else {
+        container.setAttribute("aria-checked", "false");
+        container.className = "cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1d212c] p-3.5 flex items-center justify-between gap-3 select-none transition";
+        pillBg.className = "w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-600 p-0.5 shrink-0 flex items-center transition-colors";
+        pillDot.className = "w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-0 transition-transform";
+        desc.textContent = "Nonaktif: Foto dicetak ukuran penuh (dapat berlanjut ke halaman 2).";
+      }
+    }
+
+    function renderPdfCategories() {
+      const container = document.getElementById("categories-container");
+      if (!container) return;
+      container.innerHTML = "";
+
+      pdfState.categories.forEach((cat, index) => {
+        const catNumber = index + 1;
+        const photoCount = cat.photos.length;
+
+        let photosGridHTML = "";
+        if (photoCount > 0) {
+          const cards = cat.photos.map((photo, pIdx) => `
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 animate-card-in">
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img src="${photo.pdfFrameDataUrl}" alt="Foto ${pIdx + 1}" class="w-full h-full object-contain" loading="lazy">
+              </div>
+              <div class="px-2 py-1 bg-white dark:bg-[#1d212c] border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Foto ${pIdx + 1}</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="movePdfPhoto(${index}, ${pIdx}, -1)" ${pIdx === 0 ? "disabled" : ""} class="w-6 h-6 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 disabled:opacity-30 text-xs font-bold">‹</button>
+                  <button type="button" onclick="movePdfPhoto(${index}, ${pIdx}, 1)" ${pIdx === photoCount - 1 ? "disabled" : ""} class="w-6 h-6 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 disabled:opacity-30 text-xs font-bold">›</button>
+                </div>
+              </div>
+              <button type="button" onclick="removePdfPhoto(${index}, '${photo.id}')" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow">✕</button>
+            </div>
+          `).join("");
+
+          photosGridHTML = `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2">
+              ${cards}
+            </div>
+          `;
+        }
+
+        const section = document.createElement("div");
+        section.className = "bg-white dark:bg-[#151820] rounded-[26px] p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-2xs space-y-3";
+        section.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">${catNumber}</span>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">Kategori Limbah ${catNumber}</h4>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${photoCount > 0 ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300" : "bg-slate-100 dark:bg-slate-800 text-slate-500"}">${photoCount} Foto</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-7">
+              <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Nama Kategori</label>
+              <input type="text" value="${escapeHTML(cat.name)}" placeholder="${escapeHTML(cat.placeholderName)}" oninput="handlePdfCategoryInput(${index}, 'name', this.value)" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl text-sm text-slate-900 dark:text-white">
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Total Limbah (Manual)</label>
+              <input type="text" value="${escapeHTML(cat.total)}" placeholder="${escapeHTML(cat.placeholderTotal)}" oninput="handlePdfCategoryInput(${index}, 'total', this.value)" class="w-full px-3 py-2 bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl text-sm font-semibold text-emerald-900 dark:text-emerald-200">
+            </div>
+          </div>
+
+          <div>
+            <input type="file" id="pdf-file-input-${cat.id}" accept="image/*" multiple class="hidden" onchange="handlePdfPhotoUpload(${index}, this)">
+            <button type="button" onclick="document.getElementById('pdf-file-input-${cat.id}').click()" class="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 bg-slate-50/70 dark:bg-[#1d212c] text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+              ${photoCount > 0 ? "+ Tambah Foto Lagi (Galeri / Kamera)" : "+ Unggah Foto atau Ambil dari Kamera"}
+            </button>
+            ${photosGridHTML}
+          </div>
+        `;
+        container.appendChild(section);
+      });
+
+      updatePdfStatusBadges();
+    }
+
+    function handlePdfCategoryInput(catIndex, field, value) {
+      pdfState.categories[catIndex][field] = value;
+      savePdfTextStateToLocal();
+    }
+
+    async function handlePdfPhotoUpload(catIndex, inputElement) {
+      const files = Array.from(inputElement.files || []);
+      if (files.length === 0) return;
+      inputElement.value = "";
+
+      setLoadingPdf(true, `Mengoptimalkan ${files.length} Foto...`, "Menjaga angka timbangan & stempel waktu");
+      try {
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) continue;
+          try {
+            const optimized = await optimizeImageFile(file);
+            pdfState.categories[catIndex].photos.push(optimized);
+          } catch (err) {}
+        }
+      } finally {
+        setLoadingPdf(false);
+        renderPdfCategories();
+      }
+    }
+
+    function movePdfPhoto(catIndex, photoIndex, direction) {
+      const list = pdfState.categories[catIndex].photos;
+      const targetIndex = photoIndex + direction;
+      if (targetIndex < 0 || targetIndex >= list.length) return;
+      const temp = list[photoIndex];
+      list[photoIndex] = list[targetIndex];
+      list[targetIndex] = temp;
+      renderPdfCategories();
+    }
+
+    function removePdfPhoto(catIndex, photoId) {
+      pdfState.categories[catIndex].photos = pdfState.categories[catIndex].photos.filter(p => p.id !== photoId);
+      renderPdfCategories();
+    }
+
+    function openPreviewModal() {
+      syncPdfHeaderInputsToState();
+      const plan = computeF4LayoutPlan();
+      const statusText = `${plan.estimatedPages} Halaman F4 • ${plan.cols} Kolom • Siap Cetak`;
+      document.getElementById("preview-status-subtitle").textContent = statusText;
+      document.getElementById("preview-guide-right").textContent = statusText;
+
+      const formattedDate = formatIndonesianDatePDF(pdfState.header.date, true);
+      const formattedPeriod = formatPeriodDisplayPDF(pdfState.header.periodStart, pdfState.header.periodEnd);
+
+      const summaryRowsHTML = pdfState.categories.map((cat, idx) => {
+        const catName = cat.name.trim() || `Kategori ${idx + 1}`;
+        const catTotal = cat.total.trim() || "-";
+        return `
+          <tr class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"}">
+            <td class="border border-slate-300 px-2 py-1 text-center font-medium">${idx + 1}</td>
+            <td class="border border-slate-300 px-2.5 py-1 font-medium text-slate-800">${escapeHTML(catName)}</td>
+            <td class="border border-slate-300 px-2.5 py-1 font-bold text-emerald-800">${escapeHTML(catTotal)}</td>
+            <td class="border border-slate-300 px-2 py-1 text-center text-slate-600">${cat.photos.length} Foto</td>
+          </tr>
+        `;
+      }).join("");
+
+      const aspectRatioBox = (plan.cardW / plan.imgH).toFixed(4);
+      const categoryBlocksHTML = pdfState.categories.map((cat, idx) => {
+        const catName = cat.name.trim() || `Kategori ${idx + 1}`;
+        let bodyHTML = "";
+        if (cat.photos.length === 0) {
+          bodyHTML = `<div class="border border-dashed border-slate-300 rounded py-2 px-3 text-center text-[10px] italic text-slate-400">Tidak ada dokumentasi foto untuk kategori ini.</div>`;
+        } else {
+          const cardsHTML = cat.photos.map((photo, pIdx) => `
+            <div class="border border-slate-300 rounded-xs overflow-hidden bg-white flex flex-col">
+              <div style="aspect-ratio: ${aspectRatioBox};" class="w-full bg-slate-50 flex items-center justify-center overflow-hidden">
+                <img src="${photo.pdfFrameDataUrl}" alt="Foto ${pIdx + 1}" class="w-full h-full object-contain">
+              </div>
+              <div class="py-0.5 bg-slate-50 border-t border-slate-200 text-[9px] font-bold text-slate-600 text-center leading-tight">Foto ${pIdx + 1}</div>
+            </div>
+          `).join("");
+          bodyHTML = `<div style="display: grid; grid-template-columns: repeat(${plan.cols}, minmax(0, 1fr)); gap: 6px;">${cardsHTML}</div>`;
+        }
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between bg-slate-100 border-l-[3px] border-emerald-600 border-y border-r border-slate-300 px-2.5 py-1 rounded-r-xs">
+              <span class="text-[11px] font-bold text-slate-900">${idx + 1}. ${escapeHTML(catName)}</span>
+              <span class="text-[9px] font-semibold text-slate-500">${cat.photos.length} Foto</span>
+            </div>
+            ${bodyHTML}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("preview-sheets-wrapper").innerHTML = `
+        <div class="${plan.autoFit ? "f4-sheet-preview" : "w-full max-w-[812px] bg-white relative"} shadow-xl border border-slate-300 overflow-hidden">
+          <div class="f4-margin-guide"></div>
+          <div style="padding: 1.515% 2.326%;" class="w-full h-full flex flex-col justify-between text-slate-900">
+            <div class="space-y-2">
+              <div class="h-1 w-full bg-emerald-600 rounded-full"></div>
+              <div class="text-center">
+                <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 uppercase leading-tight">${escapeHTML(pdfState.header.title)}</h2>
+                <p class="text-[9px] text-slate-500">Dokumen Pencatatan & Dokumentasi Pengelolaan Limbah Harian</p>
+              </div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 bg-slate-50 border border-slate-300 rounded px-2.5 py-1.5 text-[10px]">
+                <div><span class="text-slate-500">Periode:</span> <strong class="text-slate-900">${escapeHTML(formattedPeriod)}</strong></div>
+                <div><span class="text-slate-500">Tanggal:</span> <strong class="text-slate-900">${escapeHTML(formattedDate)}</strong></div>
+                <div><span class="text-slate-500">Divisi:</span> <strong class="text-slate-900">${escapeHTML(pdfState.header.division || "-")}</strong></div>
+                <div><span class="text-slate-500">Petugas / PJ:</span> <strong class="text-slate-900">${escapeHTML(pdfState.header.officer || "-")}</strong></div>
+              </div>
+              <div>
+                <p class="text-[9px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">Ringkasan Pencatatan Limbah</p>
+                <table class="w-full border-collapse text-[10px]">
+                  <thead>
+                    <tr class="bg-emerald-800 text-white">
+                      <th class="border border-emerald-800 px-2 py-1 w-9 text-center">No.</th>
+                      <th class="border border-emerald-800 px-2.5 py-1 text-left">Kategori Limbah</th>
+                      <th class="border border-emerald-800 px-2.5 py-1 text-left">Total Limbah</th>
+                      <th class="border border-emerald-800 px-2 py-1 w-24 text-center">Dokumentasi</th>
+                    </tr>
+                  </thead>
+                  <tbody>${summaryRowsHTML}</tbody>
+                </table>
+              </div>
+              <div class="space-y-2 pt-0.5">${categoryBlocksHTML}</div>
+            </div>
+            <div class="pt-1 border-t border-slate-200 flex items-center justify-between text-[8.5px] text-slate-400">
+              <span>Laporan Pencatatan Limbah Harian • F4 (215 × 330 mm)</span>
+              <span>Halaman 1 dari ${plan.estimatedPages}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("preview-modal").classList.remove("hidden");
+    }
+
+    function closePreviewModal() {
+      document.getElementById("preview-modal").classList.add("hidden");
+    }
+
+    async function generateAndDownloadPDF() {
+      syncPdfHeaderInputsToState();
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Pustaka PDF sedang dimuat, silakan coba beberapa detik lagi.");
+        return;
+      }
+
+      const plan = computeF4LayoutPlan();
+      setLoadingPdf(true, "Menyusun PDF F4...", "Mengatur tata letak 215 × 330 mm");
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: [F4_PAGE_W, F4_PAGE_H],
+          compress: true
+        });
+
+        const C_EMERALD_PRIMARY = [5, 150, 105];
+        const C_EMERALD_DARK = [6, 95, 70];
+        const C_SLATE_DARK = [15, 23, 42];
+        const C_SLATE_MUTED = [71, 85, 105];
+        const C_SLATE_BG = [248, 250, 252];
+        const C_SLATE_HEADER = [241, 245, 249];
+        const C_BORDER = [203, 213, 225];
+
+        let curY = F4_MARGIN;
+
+        doc.setFillColor(...C_EMERALD_PRIMARY);
+        doc.roundedRect(F4_MARGIN, curY, F4_CONTENT_W, 1.5, 0.7, 0.7, "F");
+        curY += 5.2;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12.5);
+        doc.setTextColor(...C_SLATE_DARK);
+        const titleLine = doc.splitTextToSize(pdfState.header.title.toUpperCase(), F4_CONTENT_W)[0];
+        doc.text(titleLine, F4_PAGE_W / 2, curY, { align: "center" });
+        curY += 3.8;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(...C_SLATE_MUTED);
+        doc.text("Dokumen Pencatatan & Dokumentasi Pengelolaan Limbah Harian", F4_PAGE_W / 2, curY, { align: "center" });
+        curY += 2.5;
+
+        const metaH = 10.5;
+        doc.setFillColor(...C_SLATE_BG);
+        doc.setDrawColor(...C_BORDER);
+        doc.setLineWidth(0.25);
+        doc.roundedRect(F4_MARGIN, curY, F4_CONTENT_W, metaH, 1.2, 1.2, "FD");
+
+        const formattedPeriod = formatPeriodDisplayPDF(pdfState.header.periodStart, pdfState.header.periodEnd);
+        const formattedDate = formatIndonesianDatePDF(pdfState.header.date, true);
+        const rightColX = F4_MARGIN + 106;
+
+        doc.setFontSize(8);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(...C_SLATE_MUTED);
+        doc.text("Periode        :", F4_MARGIN + 3, curY + 4.1);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(...C_SLATE_DARK);
+        doc.text(doc.splitTextToSize(formattedPeriod, 78)[0], F4_MARGIN + 23, curY + 4.1);
+
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(...C_SLATE_MUTED);
+        doc.text("Tanggal          :", rightColX, curY + 4.1);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(...C_SLATE_DARK);
+        doc.text(doc.splitTextToSize(formattedDate, 72)[0], rightColX + 23, curY + 4.1);
+
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(...C_SLATE_MUTED);
+        doc.text("Divisi           :", F4_MARGIN + 3, curY + 8.3);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(...C_SLATE_DARK);
+        doc.text(doc.splitTextToSize(pdfState.header.division || "-", 78)[0], F4_MARGIN + 23, curY + 8.3);
+
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(...C_SLATE_MUTED);
+        doc.text("Petugas / PJ  :", rightColX, curY + 8.3);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(...C_SLATE_DARK);
+        doc.text(doc.splitTextToSize(pdfState.header.officer || "-", 72)[0], rightColX + 23, curY + 8.3);
+
+        curY += metaH + 3.2;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(...C_SLATE_MUTED);
+        doc.text("RINGKASAN PENCATATAN LIMBAH", F4_MARGIN, curY);
+        curY += 1.6;
+
+        const colWidths = [11, 108, 56, 30];
+        const headRowH = 5.4;
+        const bodyRowH = 5.0;
+
+        doc.setFillColor(...C_EMERALD_DARK);
+        doc.setDrawColor(...C_EMERALD_DARK);
+        doc.rect(F4_MARGIN, curY, F4_CONTENT_W, headRowH, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8);
+        doc.setTextColor(255, 255, 255);
+        doc.text("No.", F4_MARGIN + colWidths[0] / 2, curY + 3.7, { align: "center" });
+        doc.text("Kategori Limbah", F4_MARGIN + colWidths[0] + 2.5, curY + 3.7);
+        doc.text("Total Limbah", F4_MARGIN + colWidths[0] + colWidths[1] + 2.5, curY + 3.7);
+        doc.text("Dokumentasi", F4_MARGIN + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] / 2, curY + 3.7, { align: "center" });
+
+        curY += headRowH;
+
+        pdfState.categories.forEach((cat, idx) => {
+          const catName = cat.name.trim() || `Kategori ${idx + 1}`;
+          const catTotal = cat.total.trim() || "-";
+
+          doc.setFillColor(...(idx % 2 === 1 ? C_SLATE_BG : [255, 255, 255]));
+          doc.setDrawColor(...C_BORDER);
+          doc.setLineWidth(0.2);
+          doc.rect(F4_MARGIN, curY, F4_CONTENT_W, bodyRowH, "FD");
+
+          let xLine = F4_MARGIN;
+          for (let c = 0; c < colWidths.length - 1; c++) {
+            xLine += colWidths[c];
+            doc.line(xLine, curY, xLine, curY + bodyRowH);
+          }
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(...C_SLATE_DARK);
+          doc.text(String(idx + 1), F4_MARGIN + colWidths[0] / 2, curY + 3.5, { align: "center" });
+          doc.text(doc.splitTextToSize(catName, colWidths[1] - 5)[0], F4_MARGIN + colWidths[0] + 2.5, curY + 3.5);
+
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(...C_EMERALD_DARK);
+          doc.text(doc.splitTextToSize(catTotal, colWidths[2] - 5)[0], F4_MARGIN + colWidths[0] + colWidths[1] + 2.5, curY + 3.5);
+
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(...C_SLATE_MUTED);
+          doc.text(`${cat.photos.length} Foto`, F4_MARGIN + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] / 2, curY + 3.5, { align: "center" });
+
+          curY += bodyRowH;
+        });
+
+        curY += 3.5;
+
+        const PAGE_BOTTOM_LIMIT = F4_PAGE_H - F4_MARGIN - F4_FOOTER_RESERVE;
+
+        pdfState.categories.forEach((cat, idx) => {
+          const catName = cat.name.trim() || `Kategori ${idx + 1}`;
+          const hasPhotos = cat.photos.length > 0;
+
+          if (!plan.autoFit) {
+            const minSpace = hasPhotos ? plan.catHeaderH + plan.catHeaderGap + plan.cardH : plan.catHeaderH + plan.emptyBoxH;
+            if (curY + minSpace > PAGE_BOTTOM_LIMIT) {
+              doc.addPage([F4_PAGE_W, F4_PAGE_H], "portrait");
+              curY = F4_MARGIN;
+            }
+          }
+
+          doc.setFillColor(...C_SLATE_HEADER);
+          doc.setDrawColor(...C_BORDER);
+          doc.setLineWidth(0.22);
+          doc.roundedRect(F4_MARGIN, curY, F4_CONTENT_W, plan.catHeaderH, 1, 1, "FD");
+
+          doc.setFillColor(...C_EMERALD_PRIMARY);
+          doc.rect(F4_MARGIN, curY, 2.0, plan.catHeaderH, "F");
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.setTextColor(...C_SLATE_DARK);
+          doc.text(doc.splitTextToSize(`${idx + 1}. ${catName}`, F4_CONTENT_W - 28)[0], F4_MARGIN + 4.2, curY + 4.2);
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.5);
+          doc.setTextColor(...C_SLATE_MUTED);
+          doc.text(`${cat.photos.length} Foto`, F4_MARGIN + F4_CONTENT_W - 3, curY + 4.2, { align: "right" });
+
+          curY += plan.catHeaderH + plan.catHeaderGap;
+
+          if (!hasPhotos) {
+            doc.setFillColor(...C_SLATE_BG);
+            doc.setDrawColor(...C_BORDER);
+            doc.setLineWidth(0.2);
+            doc.roundedRect(F4_MARGIN, curY, F4_CONTENT_W, plan.emptyBoxH, 1, 1, "FD");
+            doc.setFont("helvetica", "italic");
+            doc.setFontSize(7.5);
+            doc.setTextColor(...C_SLATE_MUTED);
+            doc.text("Tidak ada dokumentasi foto yang dilampirkan pada kategori ini.", F4_PAGE_W / 2, curY + 4.7, { align: "center" });
+            curY += plan.emptyBoxH + plan.catSectionGap;
+            return;
+          }
+
+          for (let i = 0; i < cat.photos.length; i += plan.cols) {
+            const rowPhotos = cat.photos.slice(i, i + plan.cols);
+
+            if (!plan.autoFit && i > 0 && curY + plan.cardH > PAGE_BOTTOM_LIMIT) {
+              doc.addPage([F4_PAGE_W, F4_PAGE_H], "portrait");
+              curY = F4_MARGIN;
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(8);
+              doc.setTextColor(...C_SLATE_MUTED);
+              doc.text(`${idx + 1}. ${catName} (Lanjutan)`, F4_MARGIN, curY + 3);
+              curY += 5;
+            }
+
+            rowPhotos.forEach((photo, colIdx) => {
+              const photoNumber = i + colIdx + 1;
+              const cardX = F4_MARGIN + colIdx * (plan.cardW + plan.colGap);
+
+              doc.setFillColor(248, 250, 252);
+              doc.setDrawColor(...C_BORDER);
+              doc.setLineWidth(0.22);
+              doc.roundedRect(cardX, curY, plan.cardW, plan.cardH, 0.8, 0.8, "FD");
+
+              const imgDrawW = plan.innerImgW - 0.4;
+              const imgDrawH = plan.imgH - 0.3;
+              const imgOffsetX = cardX + (plan.cardW - imgDrawW) / 2;
+
+              doc.addImage(photo.pdfFrameDataUrl, "JPEG", imgOffsetX, curY + 0.2, imgDrawW, imgDrawH, undefined, "FAST");
+
+              const capY = curY + plan.imgH;
+              doc.setFillColor(...C_SLATE_BG);
+              doc.rect(cardX + 0.15, capY, plan.cardW - 0.3, plan.captionH - 0.15, "F");
+              doc.setDrawColor(...C_BORDER);
+              doc.line(cardX, capY, cardX + plan.cardW, capY);
+
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(7);
+              doc.setTextColor(...C_SLATE_MUTED);
+              doc.text(`Foto ${photoNumber}`, cardX + plan.cardW / 2, capY + 2.8, { align: "center" });
+            });
+
+            curY += plan.cardH + (i + plan.cols < cat.photos.length ? plan.rowGap : 0);
+          }
+
+          curY += plan.catSectionGap;
+        });
+
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          const footerY = F4_PAGE_H - F4_MARGIN - 0.5;
+          doc.setDrawColor(...C_BORDER);
+          doc.setLineWidth(0.2);
+          doc.line(F4_MARGIN, footerY - 2.6, F4_MARGIN + F4_CONTENT_W, footerY - 2.6);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.8);
+          doc.setTextColor(...C_SLATE_MUTED);
+          doc.text("Laporan Pencatatan Limbah Harian • F4 (215 × 330 mm)", F4_MARGIN, footerY);
+          doc.setFont("helvetica", "bold");
+          doc.text(`Halaman ${p} dari ${totalPages}`, F4_MARGIN + F4_CONTENT_W, footerY, { align: "right" });
+        }
+
+        const fileName = `Laporan_Limbah_Harian_F4_${pdfState.header.date || todayISO()}.pdf`;
+        doc.save(fileName);
+      } catch (error) {
+        console.error("Gagal membuat PDF:", error);
+        alert("Terjadi kesalahan saat menyusun PDF. Silakan coba lagi.");
+      } finally {
+        setLoadingPdf(false);
+      }
+    }
+
+    function openResetPdfModal() {
+      document.getElementById("reset-pdf-modal").classList.remove("hidden");
+    }
+
+    function closeResetPdfModal() {
+      document.getElementById("reset-pdf-modal").classList.add("hidden");
+    }
+
+    function confirmResetPdfForm() {
+      pdfState = createInitialPdfState();
+      try {
+        localStorage.removeItem(PDF_STORAGE_KEY);
+      } catch (e) {}
+      document.getElementById("input-report-title").value = pdfState.header.title;
+      document.getElementById("input-period-start").value = pdfState.header.periodStart;
+      document.getElementById("input-period-end").value = pdfState.header.periodEnd;
+      document.getElementById("input-report-date").value = pdfState.header.date;
+      document.getElementById("input-division").value = pdfState.header.division;
+      document.getElementById("input-officer-name").value = pdfState.header.officer;
+      setPeriodMode(pdfState.header.periodMode);
+      refreshPdfLayoutUI();
+      renderPdfCategories();
+      closeResetPdfModal();
+    }
+
+    function initPdfSection() {
+      loadPdfTextStateFromLocal();
+      const inputTitle = document.getElementById("input-report-title");
+      const inputPeriodStart = document.getElementById("input-period-start");
+      const inputPeriodEnd = document.getElementById("input-period-end");
+      const inputDate = document.getElementById("input-report-date");
+      const inputDivision = document.getElementById("input-division");
+      const inputOfficer = document.getElementById("input-officer-name");
+
+      inputTitle.value = pdfState.header.title;
+      inputPeriodStart.value = pdfState.header.periodStart;
+      inputPeriodEnd.value = pdfState.header.periodEnd;
+      inputDate.value = pdfState.header.date;
+      inputDivision.value = pdfState.header.division;
+      inputOfficer.value = pdfState.header.officer;
+
+      [inputTitle, inputPeriodStart, inputPeriodEnd, inputDate, inputDivision, inputOfficer].forEach(el => {
+        el.addEventListener("input", syncPdfHeaderInputsToState);
+        el.addEventListener("change", syncPdfHeaderInputsToState);
+      });
+
+      document.getElementById("preview-modal").addEventListener("click", e => {
+        if (e.target.id === "preview-modal") closePreviewModal();
+      });
+      document.getElementById("reset-pdf-modal").addEventListener("click", e => {
+        if (e.target.id === "reset-pdf-modal") closeResetPdfModal();
+      });
+
+      setPeriodMode(pdfState.header.periodMode);
+      refreshPdfLayoutUI();
+      renderPdfCategories();
+    }
+
+    // ==================== INISIALISASI UTAMA ====================
     initDates();
     renderFormRelawan([], "Hadir");
+    initPdfSection();
     muatSemuaData();
   </script>
 </body>
