@@ -2887,3 +2887,291 @@
   </script>
 </body>
 </html>
+<!-- === MULAI FITUR KIRIM REKAP GAMBAR === -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- Desain Template Gambar Rekap (Tersembunyi di Luar Layar) -->
+<div id="area-gambar-rekap" style="position: fixed; left: -9999px; top: 0; width: 820px; background: #f4f7f9; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; border-radius: 12px; overflow: hidden; z-index: -1;">
+  <div style="background: #13253a; color: #ffffff; padding: 24px 32px; border-bottom: 4px solid #d4af37;">
+    <div style="font-size: 28px; font-weight: 800; letter-spacing: 0.5px;">REKAP GAJIAN</div>
+    <div style="font-size: 16px; font-weight: 700; color: #e2e8f0; margin-top: 2px;">TEAM DISHWASHER</div>
+    <div id="img-periode" style="font-size: 14px; color: #cbd5e1; margin-top: 8px;">Periode Terbaru • 10 hari kerja</div>
+  </div>
+
+  <div style="padding: 24px 32px;">
+    <!-- 3 Kartu Ringkasan Utama -->
+    <div style="display: flex; gap: 16px; margin-bottom: 18px;">
+      <div style="flex: 1; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px;">
+        <div style="font-size: 11px; color: #64748b; font-weight: 700;">ANGGARAN PERIODE</div>
+        <div id="img-anggaran" style="font-size: 21px; font-weight: 800; color: #334155; margin-top: 4px;">Rp0</div>
+      </div>
+      <div style="flex: 1; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px;">
+        <div style="font-size: 11px; color: #64748b; font-weight: 700;">KEHADIRAN GAJI</div>
+        <div id="img-kehadiran" style="font-size: 21px; font-weight: 800; color: #334155; margin-top: 4px;">-</div>
+      </div>
+      <div style="flex: 1; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px;">
+        <div style="font-size: 11px; color: #64748b; font-weight: 700;">TOTAL HAK GAJI</div>
+        <div id="img-total-hak" style="font-size: 21px; font-weight: 800; color: #15803d; margin-top: 4px;">Rp0</div>
+      </div>
+    </div>
+
+    <!-- Ringkasan Kehadiran Gabungan -->
+    <div style="background: #e6f0f7; border: 1px solid #bfd7ea; border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; color: #0f172a;">
+        <span>RINGKASAN KEHADIRAN GABUNGAN</span>
+        <span id="img-total-anggota">10 orang</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; font-weight: 700;">
+        <span id="img-hadir" style="color: #15803d;">- hadir</span>
+        <span id="img-izin" style="color: #334155;">- izin</span>
+        <span id="img-telat" style="color: #334155;">0 terlambat</span>
+      </div>
+    </div>
+
+    <!-- Rincian Izin -->
+    <div id="box-rincian-izin">
+      <div style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">RINCIAN IZIN</div>
+      <div id="img-rincian-izin" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 18px; font-size: 13px; margin-bottom: 20px; line-height: 1.6;">
+        Tidak ada keterangan izin
+      </div>
+    </div>
+
+    <!-- Tabel 1: Hak Gaji Akhir Per Relawan -->
+    <div style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">1. HAK GAJI AKHIR PER RELAWAN</div>
+    <table style="width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 8px; overflow: hidden; font-size: 13px; margin-bottom: 20px;">
+      <thead>
+        <tr style="background: #13253a; color: #ffffff; text-align: left;">
+          <th style="padding: 10px 14px;">NAMA RELAWAN</th>
+          <th style="padding: 10px 14px; text-align: center;">HADIR</th>
+          <th style="padding: 10px 14px; text-align: right;">HAK GAJI</th>
+        </tr>
+      </thead>
+      <tbody id="img-tabel-hak-gaji"></tbody>
+      <tfoot>
+        <tr style="background: #f1f5f9; font-weight: 800;">
+          <td colspan="2" style="padding: 10px 14px;">TOTAL HAK GAJI</td>
+          <td id="img-footer-total-hak" style="padding: 10px 14px; text-align: right; color: #15803d;">Rp0</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- Tabel 2: Rincian Transfer Relawan Terdata -->
+    <div id="box-tabel-transfer">
+      <div id="img-judul-transfer" style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">2. RINCIAN TRANSFER RELAWAN TERDATA</div>
+      <table style="width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 8px; overflow: hidden; font-size: 13px; margin-bottom: 14px;">
+        <thead>
+          <tr style="background: #13253a; color: #ffffff; text-align: left;">
+            <th style="padding: 10px 14px;">NAMA</th>
+            <th style="padding: 10px 14px; text-align: center;">HAK GAJI</th>
+            <th style="padding: 10px 14px; text-align: right;">YANG HARUS DITRANSFER</th>
+          </tr>
+        </thead>
+        <tbody id="img-tabel-transfer"></tbody>
+      </table>
+    </div>
+
+    <!-- Kotak Ringkasan Bawah -->
+    <div style="background: #dcfce7; border: 1px solid #86efac; border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <div id="img-ket-tidak-terdata" style="font-size: 12px; font-weight: 800; color: #166534;">TOTAL YANG HARUS DITRANSFER UNTUK RELAWAN TIDAK TERDATA</div>
+        <div id="img-ringkasan-bawah" style="font-size: 12px; color: #1e293b; margin-top: 4px;">Dana masuk: Rp0 • Total pembayaran: Rp0 • Selisih: Rp0</div>
+      </div>
+      <div id="img-total-tidak-terdata" style="font-size: 18px; font-weight: 800; color: #15803d;">Rp0</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pop-up Pratinjau Hasil Gambar -->
+<div id="modal-preview-rekap" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99999; padding: 16px; overflow-y: auto; align-items: center; justify-content: center;">
+  <div style="background: #1e293b; color: #fff; max-width: 520px; width: 100%; margin: auto; border-radius: 14px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <strong style="font-size: 16px;">Pratinjau Gambar Rekap Gaji</strong>
+      <button onclick="document.getElementById('modal-preview-rekap').style.display='none'" style="background: #334155; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer;">Tutup</button>
+    </div>
+    <div style="max-height: 65vh; overflow-y: auto; border-radius: 8px; border: 1px solid #334155; margin-bottom: 14px;">
+      <img id="hasil-gambar-preview" src="" style="width: 100%; display: block;" alt="Rekap Gaji" />
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button id="btn-share-wa-gambar" style="flex: 1; background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 12px; font-weight: 700; font-size: 14px; cursor: pointer;">
+        Bagikan ke WA / Simpan Gambar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  let blobGambarTerakhir = null;
+  let namaFileTerakhir = 'Rekap-Gaji.png';
+
+  // 1. Otomatis ubah tombol "Kirim Rekap WA" menjadi "Kirim Rekap"
+  function perbaruiTombolRekap() {
+    const semuaTombol = document.querySelectorAll('button, a');
+    semuaTombol.forEach(btn => {
+      if (btn.textContent.trim() === 'Kirim Rekap WA') {
+        btn.textContent = 'Kirim Rekap';
+        btn.removeAttribute('onclick');
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          buatGambarRekap();
+        }, true);
+      }
+    });
+  }
+
+  // Pantau perubahan layar agar tombol selalu terdeteksi
+  const observer = new MutationObserver(perbaruiTombolRekap);
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('load', perbaruiTombolRekap);
+  setInterval(perbaruiTombolRekap, 1000);
+
+  // 2. Fungsi mengambil angka ringkasan dari teks di layar
+  function cariNilaiRingkasan(kataKunci) {
+    const semuaElemen = Array.from(document.querySelectorAll('div, p, span, tr, li'));
+    for (const el of semuaElemen) {
+      if (el.children.length <= 2 && el.innerText) {
+        const teks = el.innerText.trim();
+        if (teks.toLowerCase().includes(kataKunci.toLowerCase())) {
+          const cocokRp = teks.match(/Rp\s?[\d.,]+/i);
+          if (cocokRp) return cocokRp[0];
+        }
+      }
+    }
+    return null;
+  }
+
+  // 3. Fungsi utama membuat gambar PNG dari data rekap gaji
+  window.buatGambarRekap = async function() {
+    if (typeof html2canvas === 'undefined') {
+      alert('Pustaka pembuat gambar sedang dimuat, silakan coba klik sekali lagi.');
+      return;
+    }
+
+    // Ambil Periode
+    const inputPeriode = document.querySelector('input[placeholder*="Nov"], input[placeholder*="Periode"]');
+    const teksPeriode = (inputPeriode && inputPeriode.value.trim()) ? inputPeriode.value.trim() : 'Periode Terbaru';
+    document.getElementById('img-periode').innerText = `Periode ${teksPeriode} • 10 hari kerja`;
+
+    // Ambil Ringkasan Angka dari Tampilan Website
+    const danaMasuk = cariNilaiRingkasan('Total dana masuk') || 'Rp0';
+    const gajiTerdata = cariNilaiRingkasan('relawan terdata') || 'Rp0';
+    const gajiTidakTerdata = cariNilaiRingkasan('tidak terdata') || 'Rp0';
+    const totalPembayaran = cariNilaiRingkasan('Total pembayaran') || gajiTerdata;
+    const selisihAnggaran = cariNilaiRingkasan('Selisih anggaran') || 'Rp0';
+
+    document.getElementById('img-anggaran').innerText = danaMasuk;
+    document.getElementById('img-total-hak').innerText = totalPembayaran;
+    document.getElementById('img-footer-total-hak').innerText = totalPembayaran;
+    document.getElementById('img-total-tidak-terdata').innerText = gajiTidakTerdata;
+    document.getElementById('img-ringkasan-bawah').innerText =
+      `Dana masuk: ${danaMasuk} • Total pembayaran: ${totalPembayaran} • Selisih: ${selisihAnggaran}`;
+
+    // Ambil Data Tabel yang Tampil di Halaman Rekap Gaji
+    const tabelDiLayar = Array.from(document.querySelectorAll('table')).filter(t =>
+      t.offsetParent !== null && !t.closest('#area-gambar-rekap')
+    );
+
+    const tbodyGaji = document.getElementById('img-tabel-hak-gaji');
+    const tbodyTransfer = document.getElementById('img-tabel-transfer');
+    tbodyGaji.innerHTML = '';
+    tbodyTransfer.innerHTML = '';
+
+    let totalHadir = 0;
+    let jumlahRelawan = 0;
+
+    if (tabelDiLayar.length >= 1) {
+      const baris1 = Array.from(tabelDiLayar[0].querySelectorAll('tbody tr'));
+      baris1.forEach((tr, idx) => {
+        const kolom = Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim());
+        if (kolom.length >= 2 && !kolom[0].toLowerCase().includes('total')) {
+          jumlahRelawan++;
+          const nama = kolom[0] || '-';
+          const hadir = kolom.length >= 3 ? kolom[1] : '-';
+          const gaji = kolom[kolom.length - 1] || 'Rp0';
+          const angkaHadir = parseInt(hadir);
+          if (!isNaN(angkaHadir)) totalHadir += angkaHadir;
+
+          const bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+          tbodyGaji.innerHTML += `
+            <tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
+              <td style="padding: 9px 14px; font-weight: 500;">${nama}</td>
+              <td style="padding: 9px 14px; text-align: center;">${hadir}</td>
+              <td style="padding: 9px 14px; text-align: right; font-weight: 600;">${gaji}</td>
+            </tr>`;
+        }
+      });
+    }
+
+    if (tabelDiLayar.length >= 2) {
+      document.getElementById('box-tabel-transfer').style.display = 'block';
+      const baris2 = Array.from(tabelDiLayar[1].querySelectorAll('tbody tr'));
+      baris2.forEach((tr, idx) => {
+        const kolom = Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim());
+        if (kolom.length >= 2 && !kolom[0].toLowerCase().includes('total')) {
+          const nama = kolom[0] || '-';
+          const hak = kolom.length >= 3 ? kolom[1] : '-';
+          const transfer = kolom[kolom.length - 1] || 'Rp0';
+          const bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+          tbodyTransfer.innerHTML += `
+            <tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
+              <td style="padding: 9px 14px; font-weight: 500;">${nama}</td>
+              <td style="padding: 9px 14px; text-align: center;">${hak}</td>
+              <td style="padding: 9px 14px; text-align: right; font-weight: 600;">${transfer}</td>
+            </tr>`;
+        }
+      });
+    } else {
+      document.getElementById('box-tabel-transfer').style.display = 'none';
+    }
+
+    if (jumlahRelawan > 0) {
+      document.getElementById('img-total-anggota').innerText = `${jumlahRelawan} orang`;
+      document.getElementById('img-kehadiran').innerText = `${totalHadir} / ${jumlahRelawan * 10}`;
+      document.getElementById('img-hadir').innerText = `${totalHadir} hadir`;
+      const totalIzin = Math.max(0, (jumlahRelawan * 10) - totalHadir);
+      document.getElementById('img-izin').innerText = `${totalIzin} izin`;
+    }
+
+    // Render menjadi gambar PNG
+    const elemenTarget = document.getElementById('area-gambar-rekap');
+    const canvas = await html2canvas(elemenTarget, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#f4f7f9'
+    });
+
+    namaFileTerakhir = `Rekap-Gaji-${teksPeriode.replace(/[^a-zA-Z0-9]/g, '-')}.png`;
+    canvas.toBlob(function(blob) {
+      blobGambarTerakhir = blob;
+      const urlGambar = URL.createObjectURL(blob);
+      document.getElementById('hasil-gambar-preview').src = urlGambar;
+      document.getElementById('modal-preview-rekap').style.display = 'flex';
+    }, 'image/png');
+  };
+
+  // 4. Tombol Bagikan ke WA (HP) atau Unduh Otomatis (Laptop/PC)
+  document.getElementById('btn-share-wa-gambar').addEventListener('click', async function() {
+    if (!blobGambarTerakhir) return;
+    const fileGambar = new File([blobGambarTerakhir], namaFileTerakhir, { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [fileGambar] })) {
+      try {
+        await navigator.share({
+          files: [fileGambar],
+          title: 'Rekap Gajian Team Dishwasher'
+        });
+        return;
+      } catch (err) {
+        // Lanjut unduh file jika dialog share dibatalkan
+      }
+    }
+
+    const link = document.createElement('a');
+    link.download = namaFileTerakhir;
+    link.href = URL.createObjectURL(blobGambarTerakhir);
+    link.click();
+  });
+})();
+</script>
+<!-- === SELESAI FITUR KIRIM REKAP GAMBAR === -->
