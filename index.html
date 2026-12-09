@@ -224,14 +224,265 @@
       pointer-events: none;
       z-index: 10;
     }
+
+    /* ===================================================================
+       LIQUID GLASS THEME & CUSTOM BACKGROUND SYSTEM (SIANG / MALAM)
+       =================================================================== */
+    :root {
+      --glass-alpha: 0.58;
+      --glass-sub-alpha: 0.46;
+      --glass-input-alpha: 0.52;
+      --glass-blur: 24px;
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-soft: rgba(255, 255, 255, 0.45);
+      --glass-specular: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --glass-nav-bg: rgba(255, 255, 255, 0.62);
+      --glass-nav-border: rgba(255, 255, 255, 0.85);
+      --glass-nav-active-bg: rgba(15, 23, 42, 0.88);
+      --glass-nav-active-text: #ffffff;
+      --glass-nav-text: #475569;
+    }
+
+    html.dark {
+      --glass-alpha: 0.54;
+      --glass-sub-alpha: 0.44;
+      --glass-input-alpha: 0.48;
+      --glass-blur: 26px;
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-soft: rgba(255, 255, 255, 0.09);
+      --glass-specular: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.25);
+      --glass-nav-bg: rgba(18, 22, 32, 0.64);
+      --glass-nav-border: rgba(255, 255, 255, 0.16);
+      --glass-nav-active-bg: rgba(255, 255, 255, 0.94);
+      --glass-nav-active-text: #0f172a;
+      --glass-nav-text: #cbd5e1;
+    }
+
+    html {
+      background-color: #e6eef4;
+      transition: background-color 0.3s ease;
+    }
+    html.dark {
+      background-color: #070a10;
+    }
+
+    body {
+      background-color: transparent !important;
+    }
+
+    /* Layer Background Belakang (Wallpaper / Ambient Mesh) */
+    #bg-wallpaper-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(16, 185, 129, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 74% 82%, rgba(99, 102, 241, 0.18) 0%, transparent 48%),
+        linear-gradient(145deg, #e7f0f6 0%, #f1f5f9 50%, #e4efe9 100%);
+      transition: background 0.35s ease;
+    }
+
+    html.dark #bg-wallpaper-layer {
+      background:
+        radial-gradient(circle at 15% 18%, rgba(16, 185, 129, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 85% 22%, rgba(14, 165, 233, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 55% 85%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
+        linear-gradient(155deg, #070a10 0%, #0b111b 52%, #081214 100%);
+    }
+
+    #bg-wallpaper-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      transform: scale(1);
+      transform-origin: center center;
+      filter: blur(0px);
+      will-change: transform, filter, object-position;
+      transition: opacity 0.25s ease;
+    }
+
+    #bg-wallpaper-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: rgba(248, 250, 252, 0.22);
+      transition: background-color 0.25s ease;
+    }
+
+    html.dark #bg-wallpaper-overlay {
+      background-color: rgba(5, 8, 15, 0.35);
+    }
+
+    /* Header Liquid Glass */
+    .glass-header {
+      background-color: rgba(255, 255, 255, var(--glass-alpha)) !important;
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      border-bottom: 1px solid var(--glass-border-soft) !important;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark .glass-header {
+      background-color: rgba(14, 18, 28, var(--glass-alpha)) !important;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Kartu Utama & Kontainer Liquid Glass (Statis & Dinamis) */
+    main .bg-white,
+    .glass-surface {
+      background-color: rgba(255, 255, 255, var(--glass-alpha)) !important;
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      border-color: var(--glass-border) !important;
+      box-shadow: inset 0 1px 0 var(--glass-specular), var(--glass-shadow) !important;
+    }
+
+    html.dark main .dark\:bg-\[\#151820\],
+    html.dark .glass-surface {
+      background-color: rgba(17, 22, 33, var(--glass-alpha)) !important;
+      border-color: var(--glass-border) !important;
+      box-shadow: inset 0 1px 0 var(--glass-specular), var(--glass-shadow) !important;
+    }
+
+    /* Sub-kartu & Baris List */
+    main .bg-slate-50,
+    main .bg-slate-100,
+    main .bg-slate-200\/80 {
+      background-color: rgba(255, 255, 255, var(--glass-sub-alpha)) !important;
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      border-color: var(--glass-border-soft) !important;
+    }
+
+    html.dark main .dark\:bg-\[\#1d212c\],
+    html.dark main .dark\:bg-\[\#151820\].p-1\.5 {
+      background-color: rgba(26, 32, 46, var(--glass-sub-alpha)) !important;
+      border-color: var(--glass-border-soft) !important;
+    }
+
+    /* Input & Select Liquid Glass */
+    main input:not([type="range"]),
+    main select,
+    main textarea {
+      background-color: rgba(255, 255, 255, var(--glass-input-alpha)) !important;
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border-color: var(--glass-border) !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    html.dark main input:not([type="range"]),
+    html.dark main select,
+    html.dark main textarea {
+      background-color: rgba(15, 20, 31, var(--glass-input-alpha)) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Kartu Hero Saldo Utama */
+    .glass-hero-card {
+      background: linear-gradient(145deg, rgba(20, 26, 38, 0.74), rgba(10, 14, 22, 0.84)) !important;
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 42px rgba(10, 15, 28, 0.34) !important;
+    }
+
+    /* Floating Pill Bottom Nav Liquid Glass */
+    .floating-nav-pill {
+      background-color: var(--glass-nav-bg) !important;
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--glass-nav-border) !important;
+      box-shadow: inset 0 1px 0 var(--glass-specular), 0 14px 36px rgba(15, 23, 42, 0.20) !important;
+    }
+
+    .nav-pill-btn {
+      color: var(--glass-nav-text);
+    }
+
+    .nav-pill-btn:hover:not(.is-active) {
+      color: #0f172a;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    html.dark .nav-pill-btn:hover:not(.is-active) {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.10);
+    }
+
+    .nav-pill-btn.is-active {
+      background-color: var(--glass-nav-active-bg) !important;
+      color: var(--glass-nav-active-text) !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    /* Modal Liquid Glass */
+    .glass-modal-panel {
+      background-color: rgba(255, 255, 255, 0.74) !important;
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 60px rgba(15, 23, 42, 0.22) !important;
+    }
+
+    html.dark .glass-modal-panel {
+      background-color: rgba(18, 23, 35, 0.76) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    /* Pastikan preview F4 & template gambar rekap tetap solid putih untuk ekspor */
+    .f4-sheet-preview,
+    #preview-sheets-wrapper .bg-white,
+    #canvas-rekap-gaji-template {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* Slider Range Styling */
+    input[type="range"].glass-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.35);
+      outline: none;
+    }
+    input[type="range"].glass-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="bg-[#f4f5f7] dark:bg-[#0b0d11] text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-100 dark:selection:bg-emerald-900/50">
 
+  <!-- LAYER BACKGROUND CUSTOM & AMBIENT MESH -->
+  <div id="bg-wallpaper-layer" aria-hidden="true">
+    <img id="bg-wallpaper-img" src="" alt="" class="hidden">
+  </div>
+  <div id="bg-wallpaper-overlay" aria-hidden="true"></div>
+
   <!-- ===================================================================== -->
   <!-- HEADER                                                                -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-[#f4f5f7]/85 dark:bg-[#0b0d11]/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 px-4 py-3 transition-colors">
+  <header class="sticky top-0 z-30 glass-header px-4 py-3 transition-colors">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
@@ -246,6 +497,15 @@
         <button type="button" onclick="toggleAutoWA()" id="btnAutoWA" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center gap-1.5 active:scale-95 transition">
           <span id="dotAutoWA" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>Auto WA: ON</span>
+        </button>
+
+        <!-- Tombol Pengaturan Background & Liquid Glass -->
+        <button type="button" onclick="openBgSettingsModal()" id="btnBgSettings" class="w-9 h-9 bg-white/70 dark:bg-[#171a23]/70 hover:bg-white dark:hover:bg-[#1f2330] rounded-full text-slate-700 dark:text-emerald-300 border border-white/80 dark:border-white/15 flex items-center justify-center shadow-2xs active:scale-90 transition" title="Atur Background & Kaca" aria-label="Atur Background">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"></path>
+          </svg>
         </button>
 
         <!-- Tombol Dark Mode / Light Mode -->
@@ -295,7 +555,7 @@
 
     <!-- ==================== TAB 1: SALDO TERPADU ==================== -->
     <section id="tab-saldo" class="tab-panel tab-animate space-y-4">
-      <div class="relative overflow-hidden bg-gradient-to-br from-[#1d1e24] via-[#131418] to-[#0b0c0e] dark:from-[#1b1f2a] dark:via-[#12151d] dark:to-[#0c0e14] text-white rounded-[28px] p-5 shadow-xl border border-white/10">
+      <div class="relative overflow-hidden glass-hero-card text-white rounded-[28px] p-5 shadow-xl">
         <div class="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full bg-emerald-500/10 blur-2xl"></div>
 
         <div class="flex items-center justify-between">
@@ -537,15 +797,15 @@
           <div class="grid grid-cols-3 gap-2.5">
             <div>
               <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Me (KG)</label>
-              <input type="number" step="any" id="limbahMe" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
+              <input type="text" inputmode="decimal" id="limbahMe" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Amir (KG)</label>
-              <input type="number" step="any" id="limbahAmir" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
+              <input type="text" inputmode="decimal" id="limbahAmir" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Rodiyah (KG)</label>
-              <input type="number" step="any" id="limbahRodiyah" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
+              <input type="text" inputmode="decimal" id="limbahRodiyah" placeholder="0" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border border-slate-200 dark:border-slate-700/80 rounded-2xl font-semibold text-slate-900 dark:text-white">
             </div>
           </div>
 
@@ -1093,6 +1353,118 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL PENGATURAN BACKGROUND & LIQUID GLASS                            -->
+  <!-- ===================================================================== -->
+  <div id="modal-bg-settings" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+    <div class="glass-modal-panel w-full max-w-md max-h-[90vh] rounded-[28px] overflow-hidden flex flex-col animate-card-in">
+      <div class="px-5 py-4 border-b border-slate-200/60 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Background & Liquid Glass</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Unggah foto latar dan atur posisi secara manual</p>
+        </div>
+        <button type="button" onclick="closeBgSettingsModal()" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Pratinjau Mini -->
+        <div class="relative h-28 rounded-2xl overflow-hidden border border-white/70 dark:border-white/15 bg-slate-200/60 dark:bg-slate-900/60">
+          <img id="bg-mini-preview-img" src="" alt="Preview Background" class="hidden w-full h-full object-cover">
+          <div id="bg-mini-preview-empty" class="w-full h-full flex flex-col items-center justify-center text-center px-4">
+            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Menggunakan Latar Bawaan (Ambient Mesh)</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Unggah gambar untuk mengganti background belakang</p>
+          </div>
+          <div id="bg-mini-preview-overlay" class="absolute inset-0 pointer-events-none"></div>
+          <div class="absolute inset-x-3 bottom-2.5 px-3 py-1.5 rounded-xl bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border border-white/70 dark:border-white/15 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-900 dark:text-white">Contoh Kaca Liquid</span>
+            <span id="bg-mode-indicator" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Siang</span>
+          </div>
+        </div>
+
+        <!-- Tombol Upload & Hapus -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="file" id="inputBgFile" accept="image/*" class="hidden" onchange="handleBgUpload(this)">
+          <button type="button" onclick="document.getElementById('inputBgFile').click()" class="py-2.5 px-3 rounded-2xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-sm active:scale-98 transition">
+            Unggah Foto
+          </button>
+          <button type="button" onclick="hapusBgCustom()" class="py-2.5 px-3 rounded-2xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/25 active:scale-98 transition">
+            Hapus Foto
+          </button>
+        </div>
+
+        <!-- Mode Fit -->
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Mode Ukuran Gambar</span>
+          <div class="inline-flex rounded-xl bg-slate-200/60 dark:bg-white/10 p-0.5">
+            <button type="button" id="btn-bg-fit-cover" onclick="setBgFit('cover')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Penuh (Cover)</button>
+            <button type="button" id="btn-bg-fit-contain" onclick="setBgFit('contain')" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300">Utuh (Contain)</button>
+          </div>
+        </div>
+
+        <!-- Sliders Penyesuaian Manual -->
+        <div class="space-y-3 pt-1">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 dark:text-slate-200">Zoom / Skala</span>
+              <span id="lbl-bg-scale" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">100%</span>
+            </div>
+            <input type="range" id="rng-bg-scale" min="100" max="220" value="100" oninput="updateBgSetting('scale', this.value)" class="w-full glass-range">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium text-slate-700 dark:text-slate-200">Posisi X (Kiri-Kanan)</span>
+                <span id="lbl-bg-posX" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">50%</span>
+              </div>
+              <input type="range" id="rng-bg-posX" min="0" max="100" value="50" oninput="updateBgSetting('posX', this.value)" class="w-full glass-range">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium text-slate-700 dark:text-slate-200">Posisi Y (Atas-Bawah)</span>
+                <span id="lbl-bg-posY" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">50%</span>
+              </div>
+              <input type="range" id="rng-bg-posY" min="0" max="100" value="50" oninput="updateBgSetting('posY', this.value)" class="w-full glass-range">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 dark:text-slate-200">Blur Latar Belakang</span>
+              <span id="lbl-bg-blur" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0 px</span>
+            </div>
+            <input type="range" id="rng-bg-blur" min="0" max="30" value="0" oninput="updateBgSetting('blur', this.value)" class="w-full glass-range">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 dark:text-slate-200">Lapisan Kontras (Terang/Gelap)</span>
+              <span id="lbl-bg-dim" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">25%</span>
+            </div>
+            <input type="range" id="rng-bg-dim" min="0" max="85" value="25" oninput="updateBgSetting('dim', this.value)" class="w-full glass-range">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 dark:text-slate-200">Kejelasan Kaca (Opasitas Kartu)</span>
+              <span id="lbl-bg-glassAlpha" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">58%</span>
+            </div>
+            <input type="range" id="rng-bg-glassAlpha" min="25" max="90" value="58" oninput="updateBgSetting('glassAlpha', this.value)" class="w-full glass-range">
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200/60 dark:border-white/10 grid grid-cols-2 gap-2.5 shrink-0">
+        <button type="button" onclick="resetBgSettings()" class="py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200/70 dark:bg-white/10 active:scale-98 transition">
+          Reset Pengaturan
+        </button>
+        <button type="button" onclick="closeBgSettingsModal()" class="py-2.5 px-3 rounded-2xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 active:scale-98 transition">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- LOADING OVERLAY                                                       -->
   <!-- ===================================================================== -->
   <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1115,13 +1487,222 @@
     let blobGambarRekapGaji = null;
     let fileNameGambarRekapGaji = "Rekap-Gajian.png";
 
-    // ==================== DARK MODE / LIGHT MODE ====================
+    // ==================== DARK MODE / LIGHT MODE & LIQUID GLASS BACKGROUND ====================
+    const BG_STORAGE_KEY = "ompreng_bg_settings_v1";
+    const DEFAULT_BG_CONFIG = {
+      imageDataUrl: "",
+      fit: "cover",
+      scale: 100,
+      posX: 50,
+      posY: 50,
+      blur: 0,
+      dim: 25,
+      glassAlpha: 58
+    };
+    let bgConfig = { ...DEFAULT_BG_CONFIG };
+
+    function loadBgConfig() {
+      try {
+        const raw = localStorage.getItem(BG_STORAGE_KEY);
+        if (raw) {
+          bgConfig = { ...DEFAULT_BG_CONFIG, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      applyBgConfig();
+    }
+
+    function saveBgConfig() {
+      try {
+        localStorage.setItem(BG_STORAGE_KEY, JSON.stringify(bgConfig));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function applyBgConfig() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const imgEl = document.getElementById("bg-wallpaper-img");
+      const overlayEl = document.getElementById("bg-wallpaper-overlay");
+
+      // Terapkan transparansi Liquid Glass pada :root
+      const alphaVal = Math.max(0.25, Math.min(0.90, Number(bgConfig.glassAlpha) / 100));
+      const subAlphaVal = Math.max(0.18, alphaVal - 0.12);
+      const inputAlphaVal = Math.max(0.22, alphaVal - 0.06);
+      document.documentElement.style.setProperty("--glass-alpha", alphaVal.toFixed(2));
+      document.documentElement.style.setProperty("--glass-sub-alpha", subAlphaVal.toFixed(2));
+      document.documentElement.style.setProperty("--glass-input-alpha", inputAlphaVal.toFixed(2));
+
+      if (imgEl) {
+        if (bgConfig.imageDataUrl) {
+          imgEl.src = bgConfig.imageDataUrl;
+          imgEl.classList.remove("hidden");
+          imgEl.style.objectFit = bgConfig.fit === "contain" ? "contain" : "cover";
+          imgEl.style.objectPosition = `${bgConfig.posX}% ${bgConfig.posY}%`;
+          imgEl.style.transform = `scale(${(Number(bgConfig.scale) || 100) / 100})`;
+          imgEl.style.filter = `blur(${Number(bgConfig.blur) || 0}px)`;
+        } else {
+          imgEl.src = "";
+          imgEl.classList.add("hidden");
+        }
+      }
+
+      const dimAlpha = (Number(bgConfig.dim) || 0) / 100;
+      if (overlayEl) {
+        overlayEl.style.backgroundColor = isDark
+          ? `rgba(5, 8, 15, ${dimAlpha})`
+          : `rgba(248, 250, 252, ${dimAlpha})`;
+      }
+
+      // Sinkronkan kontrol di modal jika terbuka
+      const miniImg = document.getElementById("bg-mini-preview-img");
+      const miniEmpty = document.getElementById("bg-mini-preview-empty");
+      const miniOverlay = document.getElementById("bg-mini-preview-overlay");
+      const modeInd = document.getElementById("bg-mode-indicator");
+      if (miniImg && miniEmpty) {
+        if (bgConfig.imageDataUrl) {
+          miniImg.src = bgConfig.imageDataUrl;
+          miniImg.classList.remove("hidden");
+          miniEmpty.classList.add("hidden");
+          miniImg.style.objectFit = bgConfig.fit === "contain" ? "contain" : "cover";
+          miniImg.style.objectPosition = `${bgConfig.posX}% ${bgConfig.posY}%`;
+          miniImg.style.transform = `scale(${(Number(bgConfig.scale) || 100) / 100})`;
+          miniImg.style.filter = `blur(${Number(bgConfig.blur) || 0}px)`;
+        } else {
+          miniImg.src = "";
+          miniImg.classList.add("hidden");
+          miniEmpty.classList.remove("hidden");
+        }
+      }
+      if (miniOverlay) {
+        miniOverlay.style.backgroundColor = isDark
+          ? `rgba(5, 8, 15, ${dimAlpha})`
+          : `rgba(248, 250, 252, ${dimAlpha})`;
+      }
+      if (modeInd) {
+        modeInd.textContent = isDark ? "Malam" : "Siang";
+      }
+
+      const btnCover = document.getElementById("btn-bg-fit-cover");
+      const btnContain = document.getElementById("btn-bg-fit-contain");
+      if (btnCover && btnContain) {
+        if (bgConfig.fit === "contain") {
+          btnContain.className = "px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white";
+          btnCover.className = "px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300";
+        } else {
+          btnCover.className = "px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white";
+          btnContain.className = "px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300";
+        }
+      }
+
+      const sliderMap = [
+        ["scale", `${bgConfig.scale}%`],
+        ["posX", `${bgConfig.posX}%`],
+        ["posY", `${bgConfig.posY}%`],
+        ["blur", `${bgConfig.blur} px`],
+        ["dim", `${bgConfig.dim}%`],
+        ["glassAlpha", `${bgConfig.glassAlpha}%`]
+      ];
+      sliderMap.forEach(([key, label]) => {
+        const rng = document.getElementById(`rng-bg-${key}`);
+        const lbl = document.getElementById(`lbl-bg-${key}`);
+        if (rng) rng.value = bgConfig[key];
+        if (lbl) lbl.textContent = label;
+      });
+    }
+
+    function openBgSettingsModal() {
+      applyBgConfig();
+      document.getElementById("modal-bg-settings").classList.remove("hidden");
+    }
+
+    function closeBgSettingsModal() {
+      document.getElementById("modal-bg-settings").classList.add("hidden");
+    }
+
+    function updateBgSetting(key, value) {
+      bgConfig[key] = Number(value);
+      applyBgConfig();
+      saveBgConfig();
+    }
+
+    function setBgFit(fitMode) {
+      bgConfig.fit = fitMode;
+      applyBgConfig();
+      saveBgConfig();
+    }
+
+    function resetBgSettings() {
+      const currentImg = bgConfig.imageDataUrl;
+      bgConfig = { ...DEFAULT_BG_CONFIG, imageDataUrl: currentImg };
+      applyBgConfig();
+      saveBgConfig();
+    }
+
+    function hapusBgCustom() {
+      bgConfig.imageDataUrl = "";
+      applyBgConfig();
+      saveBgConfig();
+    }
+
+    async function handleBgUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      inputEl.value = "";
+      if (!file.type.startsWith("image/")) {
+        alert("Silakan pilih file gambar yang valid.");
+        return;
+      }
+
+      setLoadingPdf(true, "Memproses Background...", "Mengoptimalkan resolusi gambar");
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = e => resolve(e.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = reject;
+          image.src = dataUrl;
+        });
+
+        const MAX_DIM = 1600;
+        const scale = Math.max(img.width, img.height) > MAX_DIM
+          ? MAX_DIM / Math.max(img.width, img.height)
+          : 1;
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const optimized = canvas.toDataURL("image/jpeg", 0.80);
+        bgConfig.imageDataUrl = optimized;
+        applyBgConfig();
+        if (!saveBgConfig()) {
+          alert("Ukuran gambar terlalu besar untuk disimpan permanen di browser, namun tetap aktif selama halaman dibuka.");
+        }
+      } catch (err) {
+        alert("Gagal memproses gambar background.");
+      } finally {
+        setLoadingPdf(false);
+      }
+    }
+
     function toggleTheme() {
       const html = document.documentElement;
       const isDark = html.classList.toggle("dark");
       try {
         localStorage.setItem("ompreng_theme", isDark ? "dark" : "light");
       } catch (e) {}
+      applyBgConfig();
     }
 
     // ==================== NAVIGASI FLOATING PILL + ANIMASI ====================
@@ -1204,21 +1785,154 @@
       }
     }
 
+    function normalizeDateISO(val) {
+      if (!val) return "";
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        const y = val.getFullYear();
+        const m = String(val.getMonth() + 1).padStart(2, "0");
+        const d = String(val.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+      const str = String(val).trim();
+      if (!str) return "";
+
+      // Sudah format standar YYYY-MM-DD
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+
+      // ISO timestamp dari Google Sheets / Apps Script (misal 2026-12-08T17:00:00.000Z)
+      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const dt = new Date(str);
+        if (!isNaN(dt.getTime())) {
+          const y = dt.getFullYear();
+          const m = String(dt.getMonth() + 1).padStart(2, "0");
+          const d = String(dt.getDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        }
+      }
+
+      // Format DD/MM/YYYY atau DD-MM-YYYY (urutan umum Indonesia)
+      const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) {
+        const dd = Number(dmy[1]);
+        const mm = Number(dmy[2]);
+        const yyyy = Number(dmy[3]);
+        if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+          return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+        }
+      }
+
+      // Format YYYY/MM/DD atau YYYY-M-D
+      const ymd = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (ymd) {
+        const yyyy = Number(ymd[1]);
+        const mm = Number(ymd[2]);
+        const dd = Number(ymd[3]);
+        if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+          return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+        }
+      }
+
+      // Format teks bulan Indonesia/Inggris (misal "9 Des 2026" atau "9 Desember 2026")
+      const bulanMap = {
+        jan: 1, januari: 1, january: 1,
+        feb: 2, februari: 2, february: 2,
+        mar: 3, maret: 3, march: 3,
+        apr: 4, april: 4,
+        mei: 5, may: 5,
+        jun: 6, juni: 6, june: 6,
+        jul: 7, juli: 7, july: 7,
+        agu: 8, ags: 8, agustus: 8, aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9,
+        okt: 10, oktober: 10, oct: 10, october: 10,
+        nov: 11, november: 11,
+        des: 12, desember: 12, dec: 12, december: 12
+      };
+      const textMatch = str.toLowerCase().match(/^(?:[a-z']+,\s*)?(\d{1,2})\s+([a-z]+)\s+(\d{4})$/);
+      if (textMatch && bulanMap[textMatch[2]]) {
+        const dd = Number(textMatch[1]);
+        const mm = bulanMap[textMatch[2]];
+        const yyyy = Number(textMatch[3]);
+        return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+      }
+
+      return str;
+    }
+
+    function parseDecimalInput(val) {
+      if (typeof val === "number") return isFinite(val) ? val : 0;
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim().replace(/\s+/g, "");
+      if (!s) return 0;
+      if (s.includes(",") && s.includes(".")) {
+        // Format ribuan titik + desimal koma (misal 1.250,5)
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else if (s.includes(",")) {
+        s = s.replace(",", ".");
+      }
+      const n = Number(s);
+      return isFinite(n) ? n : 0;
+    }
+
+    function normalizeAppDataDates(data) {
+      if (!data) return data;
+      if (data.absensi && Array.isArray(data.absensi.list)) {
+        data.absensi.list.forEach(item => {
+          if (item && item.tanggal) item.tanggal = normalizeDateISO(item.tanggal);
+        });
+      }
+      if (data.limbah) {
+        if (Array.isArray(data.limbah.inputList)) {
+          data.limbah.inputList.forEach(item => {
+            if (item && item.tanggal) item.tanggal = normalizeDateISO(item.tanggal);
+          });
+        }
+        if (Array.isArray(data.limbah.pembayaranList)) {
+          data.limbah.pembayaranList.forEach(item => {
+            if (item && item.tanggal) item.tanggal = normalizeDateISO(item.tanggal);
+          });
+        }
+        if (data.limbah.filter) {
+          if (data.limbah.filter.mulai) data.limbah.filter.mulai = normalizeDateISO(data.limbah.filter.mulai);
+          if (data.limbah.filter.akhir) data.limbah.filter.akhir = normalizeDateISO(data.limbah.filter.akhir);
+        }
+      }
+      if (data.hutang && Array.isArray(data.hutang.list)) {
+        data.hutang.list.forEach(item => {
+          if (item && item.tanggal) item.tanggal = normalizeDateISO(item.tanggal);
+        });
+      }
+      if (Array.isArray(data.pengeluaran)) {
+        data.pengeluaran.forEach(item => {
+          if (item && item.tanggal) item.tanggal = normalizeDateISO(item.tanggal);
+        });
+      }
+      return data;
+    }
+
+    function getMetaAbsensi(tgl) {
+      const map = getMetaAbsensiMap();
+      const norm = normalizeDateISO(tgl);
+      return map[norm] || map[tgl] || {};
+    }
+
     function saveMetaAbsensi(tgl, davaStatus, jamMasuk) {
       const map = getMetaAbsensiMap();
-      map[tgl] = { davaStatus, jamMasuk };
+      const norm = normalizeDateISO(tgl) || tgl;
+      map[norm] = { davaStatus, jamMasuk };
       localStorage.setItem("ompreng_absensi_meta", JSON.stringify(map));
     }
 
     function todayISO() {
       const now = new Date();
-      return new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().split("T")[0];
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
 
     function parseLocalDate(isoDate) {
-      if (!isoDate || !isoDate.includes("-")) return null;
-      const parts = isoDate.split("-");
-      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const norm = normalizeDateISO(isoDate);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(norm)) return null;
+      const parts = norm.split("-");
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return isNaN(dt.getTime()) ? null : dt;
     }
 
     function getDefaultJamMasuk(isoDate) {
@@ -1366,7 +2080,15 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      const json = await res.json();
+      const rawText = await res.text();
+      let json;
+      try {
+        json = JSON.parse(rawText);
+      } catch (e) {
+        const msg = "Respons server tidak valid. Pastikan koneksi dan Apps Script aktif.";
+        alert(msg);
+        throw new Error(msg);
+      }
       if (json.status === "error") {
         alert(json.message || "Terjadi kesalahan pada server.");
         throw new Error(json.message);
@@ -1381,7 +2103,7 @@
         const res = await fetch(SCRIPT_URL);
         const json = await res.json();
         if (json.status === "success") {
-          appData = json;
+          appData = normalizeAppDataDates(json);
           renderSemua();
           const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
           statusEl.innerText = "Tersinkron • " + jam;
@@ -1536,20 +2258,20 @@
     }
 
     function cekTanggalAbsensi() {
-      const tgl = document.getElementById("absTanggal").value;
+      const tgl = normalizeDateISO(document.getElementById("absTanggal").value);
       const infoHariEl = document.getElementById("infoHariIndonesia");
       if (infoHariEl) {
         infoHariEl.innerText = formatHariTanggalID(tgl);
       }
 
-      const meta = getMetaAbsensiMap()[tgl] || {};
+      const meta = getMetaAbsensi(tgl);
       document.getElementById("absJamMasuk").value = meta.jamMasuk || getDefaultJamMasuk(tgl);
 
       if (!appData) {
         renderFormRelawan([], meta.davaStatus || "Hadir");
         return;
       }
-      const found = (appData.absensi.list || []).find(item => item.tanggal === tgl);
+      const found = (appData.absensi.list || []).find(item => normalizeDateISO(item.tanggal) === tgl);
       if (found) {
         document.getElementById("absAnggaran").value = found.anggaranHarian || "";
         renderFormRelawan(found.status || [], meta.davaStatus || "Hadir");
@@ -1571,12 +2293,13 @@
       }
 
       list.forEach((item, idx) => {
-        const meta = getMetaAbsensiMap()[item.tanggal] || {};
-        const jamTampil = meta.jamMasuk || getDefaultJamMasuk(item.tanggal);
+        const tglNorm = normalizeDateISO(item.tanggal);
+        const meta = getMetaAbsensi(tglNorm);
+        const jamTampil = meta.jamMasuk || getDefaultJamMasuk(tglNorm);
         wadah.innerHTML += `
           <div class="p-3.5 bg-slate-50 dark:bg-[#1d212c] rounded-2xl border border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900 dark:text-white">${formatHariTanggalID(item.tanggal)}</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${formatHariTanggalID(tglNorm)}</p>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masuk ${jamTampil} • Hadir Gaji: ${item.hadirTotal} org • ${rp(item.gajiPerOrang)}/org</p>
               <p class="text-xs text-slate-400 dark:text-slate-500">Anggaran: ${rp(item.anggaranHarian)}</p>
             </div>
@@ -1590,22 +2313,28 @@
 
     function kirimWAAbsensiIdx(idx) {
       const item = appData.absensi.list[idx];
-      const meta = getMetaAbsensiMap()[item.tanggal] || {};
-      const jamMasuk = meta.jamMasuk || getDefaultJamMasuk(item.tanggal);
+      const tglNorm = normalizeDateISO(item.tanggal);
+      const meta = getMetaAbsensi(tglNorm);
+      const jamMasuk = meta.jamMasuk || getDefaultJamMasuk(tglNorm);
       const davaStatus = meta.davaStatus || "Hadir";
-      const teks = buatTeksAbsensiWA(item.tanggal, jamMasuk, item.status || [], davaStatus);
-      prosesKirimWA(teks, `Absensi ${formatHariTanggalID(item.tanggal)} siap dikirim.`, true);
+      const teks = buatTeksAbsensiWA(tglNorm, jamMasuk, item.status || [], davaStatus);
+      prosesKirimWA(teks, `Absensi ${formatHariTanggalID(tglNorm)} siap dikirim.`, true);
     }
 
     document.getElementById("formAbsensi").addEventListener("submit", async function(e) {
       e.preventDefault();
+      const tanggal = normalizeDateISO(document.getElementById("absTanggal").value);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) {
+        alert("Tanggal kerja belum valid. Silakan pilih tanggal dari kalender.");
+        return;
+      }
+
       const btn = document.getElementById("btnSimpanAbsensi");
       btn.disabled = true;
       btn.innerText = "Menyimpan...";
 
-      const tanggal = document.getElementById("absTanggal").value;
       const jamMasuk = (document.getElementById("absJamMasuk").value || "").trim() || getDefaultJamMasuk(tanggal);
-      const anggaranHarian = Number(document.getElementById("absAnggaran").value) || 0;
+      const anggaranHarian = parseDecimalInput(document.getElementById("absAnggaran").value);
 
       const sheetStatuses = new Array(10).fill("Hadir");
       document.querySelectorAll("select[data-sheet-idx]").forEach(sel => {
@@ -1748,7 +2477,10 @@
         const inputPeriodeVal = (document.getElementById("inputPeriodeGaji").value || rg.periode || "").trim();
         let teksPeriode = inputPeriodeVal;
         if (!teksPeriode && absList.length > 0) {
-          const sortedTgl = absList.map(a => a.tanggal).filter(Boolean).sort();
+          const sortedTgl = absList
+            .map(a => normalizeDateISO(a.tanggal))
+            .filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t))
+            .sort((a, b) => a.localeCompare(b));
           if (sortedTgl.length === 1) {
             teksPeriode = formatIndonesianDatePDF(sortedTgl[0], false);
           } else if (sortedTgl.length > 1) {
@@ -1781,7 +2513,6 @@
         document.getElementById("rg-img-footer-total-hak").textContent = rpRapat(totalPembayaran);
 
         // Hitung Kehadiran Gabungan (11 orang termasuk Dava Gusfahendra) & Rincian Izin
-        const metaMap = getMetaAbsensiMap();
         let totalHadirGabungan = 0;
         let totalIzinGabungan = 0;
         let totalTelatGabungan = 0;
@@ -1790,7 +2521,7 @@
         if (absList.length > 0) {
           absList.forEach(item => {
             const stArr = item.status || [];
-            const meta = metaMap[item.tanggal] || {};
+            const meta = getMetaAbsensi(item.tanggal);
             const davaSt = meta.davaStatus || "Hadir";
 
             // 9 Relawan Terdata (8 di sheet + Dava)
@@ -1979,8 +2710,10 @@
         `;
       });
 
-      if (l.filter.mulai) document.getElementById("filterLimbahMulai").value = l.filter.mulai;
-      if (l.filter.akhir) document.getElementById("filterLimbahAkhir").value = l.filter.akhir;
+      const fMulai = normalizeDateISO(l.filter.mulai);
+      const fAkhir = normalizeDateISO(l.filter.akhir);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(fMulai)) document.getElementById("filterLimbahMulai").value = fMulai;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(fAkhir)) document.getElementById("filterLimbahAkhir").value = fAkhir;
       if (l.filter.tarif) document.getElementById("filterLimbahTarif").value = l.filter.tarif;
 
       const wRekap = document.getElementById("hasilRekapLimbah");
@@ -2010,17 +2743,23 @@
 
     document.getElementById("formInputLimbah").addEventListener("submit", async function(e) {
       e.preventDefault();
+      const tanggalLimbah = normalizeDateISO(document.getElementById("limbahTanggal").value);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalLimbah)) {
+        alert("Tanggal pengambilan limbah belum valid.");
+        return;
+      }
+
       const btn = document.getElementById("btnSimpanLimbah");
       btn.disabled = true;
       btn.innerText = "Menyimpan...";
 
       const payload = {
         action: "addLimbah",
-        tanggal: document.getElementById("limbahTanggal").value,
+        tanggal: tanggalLimbah,
         jenis: document.getElementById("limbahJenis").value,
-        me: Number(document.getElementById("limbahMe").value) || 0,
-        amir: Number(document.getElementById("limbahAmir").value) || 0,
-        rodiyah: Number(document.getElementById("limbahRodiyah").value) || 0,
+        me: parseDecimalInput(document.getElementById("limbahMe").value),
+        amir: parseDecimalInput(document.getElementById("limbahAmir").value),
+        rodiyah: parseDecimalInput(document.getElementById("limbahRodiyah").value),
         keterangan: document.getElementById("limbahKet").value
       };
 
@@ -2055,7 +2794,7 @@
 
       const payload = {
         action: "addPembayaranLimbah",
-        tanggal: document.getElementById("bayarLimbahTgl").value,
+        tanggal: normalizeDateISO(document.getElementById("bayarLimbahTgl").value),
         pengambil: document.getElementById("bayarLimbahNama").value,
         nominal: Number(document.getElementById("bayarLimbahNominal").value) || 0,
         metode: document.getElementById("bayarLimbahMetode").value,
@@ -2089,8 +2828,8 @@
       e.preventDefault();
       await postAction({
         action: "setFilterLimbah",
-        mulai: document.getElementById("filterLimbahMulai").value,
-        akhir: document.getElementById("filterLimbahAkhir").value,
+        mulai: normalizeDateISO(document.getElementById("filterLimbahMulai").value),
+        akhir: normalizeDateISO(document.getElementById("filterLimbahAkhir").value),
         tarif: document.getElementById("filterLimbahTarif").value
       });
       await muatSemuaData();
@@ -2166,7 +2905,7 @@
       const nom = Number(document.getElementById("hutangNominal").value) || 0;
       const payload = {
         action: "addHutang",
-        tanggal: document.getElementById("hutangTanggal").value,
+        tanggal: normalizeDateISO(document.getElementById("hutangTanggal").value),
         nama: document.getElementById("hutangNama").value,
         keterangan: document.getElementById("hutangKet").value,
         bon: jenisHutangTerpilih === "bon" ? nom : 0,
@@ -2237,7 +2976,7 @@
 
       const payload = {
         action: "addPengeluaran",
-        tanggal: document.getElementById("keluarTanggal").value,
+        tanggal: normalizeDateISO(document.getElementById("keluarTanggal").value),
         kategori: document.getElementById("keluarKategori").value,
         nominal: Number(document.getElementById("keluarNominal").value) || 0,
         metode: document.getElementById("keluarMetode").value,
@@ -2279,28 +3018,21 @@
     const PDF_STORAGE_KEY = "pencatat_limbah_f4_1page_v2";
 
     function addDaysToYYYYMMDD(dateStr, daysToAdd) {
-      if (!dateStr) return todayISO();
-      const parts = dateStr.split("-");
-      if (parts.length !== 3) return dateStr;
-      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const d = parseLocalDate(dateStr);
+      if (!d) return todayISO();
       d.setDate(d.getDate() + daysToAdd);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function formatIndonesianDatePDF(dateStr, includeDayName = true) {
-      if (!dateStr) return "-";
-      const parts = dateStr.split("-");
-      if (parts.length !== 3) return dateStr;
-      const year = parseInt(parts[0], 10);
-      const monthIndex = parseInt(parts[1], 10) - 1;
-      const day = parseInt(parts[2], 10);
-      const dateObj = new Date(year, monthIndex, day);
+      const dateObj = parseLocalDate(dateStr);
+      if (!dateObj) return dateStr || "-";
       const namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
       const namaBulan = [
         "Januari", "Februari", "Maret", "April", "Mei", "Juni",
         "Juli", "Agustus", "September", "Oktober", "November", "Desember"
       ];
-      const formatted = `${day} ${namaBulan[monthIndex]} ${year}`;
+      const formatted = `${dateObj.getDate()} ${namaBulan[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
       return includeDayName ? `${namaHari[dateObj.getDay()]}, ${formatted}` : formatted;
     }
 
@@ -3208,6 +3940,10 @@
     }
 
     // ==================== INISIALISASI UTAMA ====================
+    document.getElementById("modal-bg-settings").addEventListener("click", e => {
+      if (e.target.id === "modal-bg-settings") closeBgSettingsModal();
+    });
+    loadBgConfig();
     initDates();
     renderFormRelawan([], "Hadir");
     initPdfSection();
