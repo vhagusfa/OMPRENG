@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Ompreng">
   <meta name="description" content="Ompreng — Spatial Operations & Financial Hub untuk Team Dishwasher.">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2307070F'/%3E%3Ctext x='90' y='114' font-size='84' text-anchor='middle' fill='%230078F4' font-family='sans-serif' font-weight='bold'%3EO%3C/text%3E%3C/svg%3E">
-  <title>Ompreng — Spatial Operations</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23121214'/%3E%3Ctext x='90' y='114' font-size='84' text-anchor='middle' fill='%23FF6B1A' font-family='sans-serif' font-weight='bold'%3EO%3C/text%3E%3C/svg%3E">
+  <title>Ompreng — Dark Ember Operations</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,11 +26,11 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            'social-blue': '#0078F4',
-            'dark-purple': '#3A0CA3',
-            'vr-cyan': '#00FFFF',
-            'vr-magenta': '#FF00FF',
-            'vr-green': '#00FF00',
+            'obsidian': '#121214',
+            'charcoal': '#1C1C1E',
+            'graphite': '#262629',
+            'ember': '#FF6B1A',
+            'amber-soft': '#FF7A2F',
           }
         }
       }
@@ -65,38 +65,38 @@
 
   <style>
     :root {
-      --social-blue: #0078F4;
-      --dark-purple: #3A0CA3;
-      --white: #FFFFFF;
-      --light-grey: #E0E0E0;
-      --cyan: #00FFFF;
-      --magenta: #FF00FF;
-      --electric-green: #00FF00;
-      --gradient-start: #07070F;
-      --gradient-end: #3A0CA3;
-      --font-futuristic: "Inter", sans-serif;
+      --bg-obsidian: #121214;
+      --surface-charcoal: #1C1C1E;
+      --surface-graphite: #262629;
+      --accent-orange: #FF6B1A;
+      --accent-amber: #FF7A2F;
+      --text-primary: #F8FAFC;
+      --text-muted: #9CA3AF;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --dock-glass: rgba(28, 28, 30, 0.85);
+      --font-futuristic: "Plus Jakarta Sans", "Inter", sans-serif;
+      --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
       --app-font-weight: 400;
       --app-text-color: inherit;
-      --aurora-opacity: 0.85;
-      --aurora-c1: #00FFFF;
-      --aurora-c2: #0078F4;
-      --aurora-c3: #FF00FF;
-      --aurora-c4: #3A0CA3;
-      --shadow-immersive: inset 0 0 20px rgba(0, 0, 0, 0.7);
-      --glass-alpha: 0.58;
-      --glass-sub-alpha: 0.44;
-      --glass-input-alpha: 0.50;
+      --aurora-opacity: 0.65;
+      --aurora-c1: #FF6B1A;
+      --aurora-c2: #FF7A2F;
+      --aurora-c3: #EA580C;
+      --aurora-c4: #262629;
+      --glass-alpha: 0.92;
+      --glass-sub-alpha: 0.85;
+      --glass-input-alpha: 0.90;
     }
 
     html {
-      background-color: #eef3fb;
+      background-color: #F4F5F7;
       font-family: var(--font-futuristic);
       transition: background-color 0.3s ease;
     }
 
     html.dark {
-      background-color: #07070F;
+      background-color: var(--bg-obsidian);
     }
 
     body {
@@ -251,7 +251,7 @@
       bottom: 0;
       height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, #00FFFF, #0078F4, #FF00FF);
+      background: linear-gradient(90deg, #FF7A2F, #FF6B1A, #FF6B1A);
       box-shadow: 0 0 10px rgba(0, 255, 255, 0.75);
       transition: width 0.1s linear;
       pointer-events: none;
@@ -341,34 +341,15 @@
     }
 
     html.dark #bg-wallpaper-layer {
-      background: linear-gradient(180deg, #07070F 0%, #140933 52%, #3A0CA3 100%);
+      background: #111113;
     }
 
     /* Ethereal Animated Aura Layer */
-    .vr-ethereal-aura {
-      position: fixed;
-      inset: -10%;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 46% 38% at 15% 18%, rgba(0, 120, 244, 0.32), transparent 70%),
-        radial-gradient(ellipse 42% 36% at 86% 24%, rgba(255, 0, 255, 0.16), transparent 72%),
-        radial-gradient(ellipse 50% 40% at 52% 88%, rgba(0, 255, 255, 0.14), transparent 70%);
-      animation: metaverse-pulse 8s infinite alternate ease-in-out;
-    }
+    .vr-ethereal-aura { display: none; }
 
     /* Subtle 3D Spatial Horizon Grid */
     .vr-spatial-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(0, 120, 244, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 120, 244, 0.08) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(circle at 50% 35%, black 15%, transparent 78%);
-      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 15%, transparent 78%);
+      display: none;
     }
 
     #bg-wallpaper-img,
@@ -404,66 +385,68 @@
        SPATIAL GLASSMORPHISM SURFACES & FUTURISTIC TYPOGRAPHY
        =================================================================== */
     .vr-text-glow {
-      text-shadow: 0 0 10px rgba(0, 120, 244, 0.5);
+      text-shadow: none;
     }
 
     .glass-header {
-      background-color: rgba(255, 255, 255, var(--glass-alpha)) !important;
-      backdrop-filter: blur(15px) saturate(1.8);
-      -webkit-backdrop-filter: blur(15px) saturate(1.8);
-      border-bottom: 1px solid rgba(0, 120, 244, 0.20) !important;
-      box-shadow: 0 8px 32px rgba(0, 120, 244, 0.08);
+      background-color: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
     }
 
     html.dark .glass-header {
-      background-color: rgba(11, 10, 24, var(--glass-alpha)) !important;
-      border-bottom: 1px solid rgba(0, 120, 244, 0.28) !important;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7), 0 8px 32px rgba(0, 0, 0, 0.45);
+      background-color: rgba(18, 18, 20, 0.86) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* Kartu Utama Spatial */
+    /* Dark Ember Card Surfaces (Fix: dark mode overrides .bg-white & .bg-slate-100 cleanly) */
     main .bg-white,
     .glass-surface {
-      background-color: rgba(255, 255, 255, var(--glass-alpha)) !important;
-      backdrop-filter: blur(15px) saturate(1.8);
-      -webkit-backdrop-filter: blur(15px) saturate(1.8);
-      border-color: rgba(0, 120, 244, 0.22) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 30px rgba(15, 23, 42, 0.08) !important;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      background-color: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    html.dark main .bg-white,
     html.dark main .dark\:bg-\[\#151820\],
+    html.dark main .dark\:bg-\[\#1B1B1D\],
+    html.dark main .dark\:bg-\[\#1C1C1E\],
     html.dark .glass-surface {
-      background-color: rgba(15, 13, 34, var(--glass-alpha)) !important;
-      border-color: rgba(0, 120, 244, 0.28) !important;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7), 0 12px 34px rgba(0, 0, 0, 0.48) !important;
+      background-color: #1B1B1D !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42) !important;
     }
 
-    /* Sub-kartu & Baris List */
+    /* Sub-cards & Recessed Tiles */
     main .bg-slate-50,
     main .bg-slate-100,
     main .bg-slate-200\/80 {
-      background-color: rgba(255, 255, 255, var(--glass-sub-alpha)) !important;
-      backdrop-filter: blur(15px) saturate(1.8);
-      -webkit-backdrop-filter: blur(15px) saturate(1.8);
-      border-color: rgba(0, 120, 244, 0.16) !important;
+      background-color: #F1F5F9 !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
     }
 
+    html.dark main .bg-slate-50,
+    html.dark main .bg-slate-100,
+    html.dark main .bg-slate-200\/80,
     html.dark main .dark\:bg-\[\#1d212c\],
+    html.dark main .dark\:bg-\[\#242426\],
+    html.dark main .dark\:bg-\[\#262629\],
+    html.dark main .dark\:bg-\[\#27272A\],
     html.dark main .dark\:bg-\[\#151820\].p-1\.5 {
-      background-color: rgba(22, 18, 52, var(--glass-sub-alpha)) !important;
-      border-color: rgba(0, 120, 244, 0.22) !important;
-      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55);
+      background-color: #262629 !important;
+      border-color: rgba(255, 255, 255, 0.07) !important;
     }
 
-    /* Input & Select Spatial */
+    /* Inputs & Selects */
     main input:not([type="range"]),
     main select,
     main textarea {
-      background-color: rgba(255, 255, 255, var(--glass-input-alpha)) !important;
-      backdrop-filter: blur(12px) saturate(1.6);
-      -webkit-backdrop-filter: blur(12px) saturate(1.6);
-      border-color: rgba(0, 120, 244, 0.24) !important;
+      background-color: rgba(248, 250, 252, var(--glass-input-alpha)) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -471,33 +454,36 @@
     main select:focus,
     main textarea:focus {
       outline: none;
-      border-color: #0078F4 !important;
-      box-shadow: 0 0 0 2px rgba(0, 120, 244, 0.35);
+      border-color: #FF6B1A !important;
+      box-shadow: 0 0 0 2px rgba(255, 107, 26, 0.28);
     }
 
     html.dark main input:not([type="range"]),
     html.dark main select,
     html.dark main textarea {
-      background-color: rgba(10, 9, 26, var(--glass-input-alpha)) !important;
-      border-color: rgba(0, 120, 244, 0.30) !important;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+      background-color: #262629 !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
     }
 
-    /* Kartu Hero Dimensional Portal */
+    /* Hero Balance Card */
     .vr-hero-portal {
       perspective: 1000px;
-      transform-style: preserve-3d;
     }
 
     .glass-hero-card {
-      background: linear-gradient(145deg, rgba(13, 12, 34, 0.82), rgba(58, 12, 163, 0.72)) !important;
-      backdrop-filter: blur(18px) saturate(1.9);
-      -webkit-backdrop-filter: blur(18px) saturate(1.9);
-      border: 1px solid rgba(0, 255, 255, 0.26) !important;
-      box-shadow:
-        inset 0 0 24px rgba(0, 0, 0, 0.72),
-        0 18px 46px rgba(0, 120, 244, 0.24) !important;
-      transform-style: preserve-3d;
+      background: linear-gradient(160deg, #222225 0%, #18181B 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    .ember-glow {
+      box-shadow: 0 0 16px rgba(255, 107, 26, 0.35);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     /* Aurora Glow pada Tepi Main Balance Card */
@@ -631,7 +617,7 @@
       position: absolute;
       inset: -3px;
       border-radius: 9999px;
-      background: conic-gradient(from 0deg, #0078F4, #00FFFF, #FF00FF, #3A0CA3, #0078F4);
+      background: conic-gradient(from 0deg, #FF6B1A, #FF7A2F, #FF6B1A, #EA580C, #FF6B1A);
       animation: portal-spin 6s linear infinite;
       z-index: 0;
     }
@@ -672,29 +658,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      background-color: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(18px) saturate(1.9);
-      -webkit-backdrop-filter: blur(18px) saturate(1.9);
-      border: 1px solid rgba(0, 120, 244, 0.28);
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 23, 42, 0.10);
       border-radius: 9999px;
       padding: 7px;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
       max-width: 460px;
       width: auto;
-      animation: nav-float 4.2s ease-in-out infinite;
-      will-change: transform;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .floating-nav-pill:hover {
-      animation-play-state: paused;
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
     }
 
     html.dark .floating-nav-pill {
-      background-color: rgba(12, 11, 28, 0.80);
-      border-color: rgba(0, 120, 244, 0.42);
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.75), 0 18px 42px rgba(0, 120, 244, 0.28);
+      background-color: rgba(28, 28, 30, 0.85);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
     .nav-pill-btn {
@@ -702,39 +682,34 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 44px;
-      padding: 0 12px;
+      width: 46px;
+      height: 46px;
+      padding: 0;
       border-radius: 9999px;
-      color: #475569;
+      color: #64748B;
       background-color: transparent;
       cursor: pointer;
       user-select: none;
-      transition:
-        background 0.3s ease,
-        color 0.25s ease,
-        padding 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
-        transform 0.18s ease,
-        box-shadow 0.3s ease;
+      transition: background 0.25s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.25s ease;
     }
 
     html.dark .nav-pill-btn {
-      color: #E0E0E0;
+      color: #9CA3AF;
     }
 
     .nav-pill-btn:hover:not(.is-active) {
-      color: #0078F4;
-      background-color: rgba(0, 120, 244, 0.12);
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     .nav-pill-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
     }
 
     .nav-pill-btn.is-active {
-      background: linear-gradient(135deg, #0078F4, #3A0CA3);
+      background: #FF6B1A;
       color: #FFFFFF !important;
-      padding: 0 16px;
-      box-shadow: 0 4px 16px rgba(0, 120, 244, 0.45);
+      box-shadow: 0 0 16px rgba(255, 107, 26, 0.45);
     }
 
     .nav-pill-icon {
@@ -768,10 +743,7 @@
     }
 
     .nav-pill-btn.is-active .nav-pill-label {
-      max-width: 84px;
-      opacity: 1;
-      margin-left: 7px;
-      transform: translateX(0);
+      display: none;
     }
 
     /* Modal Spatial */
@@ -834,14 +806,14 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #0078F4;
+      background: #FF6B1A;
       border: 2px solid #ffffff;
       box-shadow: 0 0 10px rgba(0, 120, 244, 0.65);
       cursor: pointer;
     }
   </style>
 </head>
-<body class="text-slate-900 dark:text-[#FFFFFF] antialiased selection:bg-[#0078F4]/30">
+<body class="text-slate-900 dark:text-[#FFFFFF] antialiased selection:bg-[#FF6B1A]/30">
 
   <!-- LAYER BACKGROUND CUSTOM & SOCIAL VR METAVERSE BACKDROP -->
   <div id="bg-wallpaper-layer" aria-hidden="true">
@@ -856,44 +828,45 @@
   <!-- ===================================================================== -->
   <!-- SPATIAL HUD TOP NAVIGATION BAR                                        -->
   <!-- ===================================================================== -->
-  <header id="mainHeader" class="sticky top-0 z-30 glass-header px-4 py-3 transition-all">
+  <header id="mainHeader" class="sticky top-0 z-30 glass-header px-4 py-3.5 transition-all">
     <div id="scroll-progress-bar" aria-hidden="true"></div>
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-      <!-- Kiri Atas: Profil Pengguna + Hari, Tanggal -->
-      <button type="button" onclick="openSettingsModal('profil')" class="cursor-pointer min-w-0 flex items-center gap-2.5 text-left group" title="Edit Profil Pengguna">
-        <div class="portal-ring w-10 h-10 rounded-full p-[2px] shrink-0 group-hover:scale-105 transition-transform">
-          <div id="headerAvatarContainer" class="portal-ring-inner w-full h-full rounded-full bg-[#0A0918] overflow-hidden flex items-center justify-center text-white font-extrabold text-xs tracking-wider">
+    <div class="max-w-[460px] mx-auto flex items-center justify-between gap-3">
+      <!-- Kiri Atas: Avatar + Halo + Subteks -->
+      <button type="button" onclick="openSettingsModal('profil')" class="cursor-pointer min-w-0 flex items-center gap-3 text-left group" title="Edit Profil Pengguna">
+        <div class="w-11 h-11 rounded-full border border-slate-300 dark:border-white/15 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+          <div id="headerAvatarContainer" class="w-full h-full rounded-full bg-[#262629] overflow-hidden flex items-center justify-center text-white font-bold text-xs tracking-wider">
             <span id="headerAvatarInitials">DG</span>
             <img id="headerAvatarImg" src="" alt="Foto Profil" class="hidden w-full h-full object-cover">
             <div id="headerAvatarSvg" class="hidden w-full h-full flex items-center justify-center"></div>
           </div>
         </div>
         <div class="min-w-0">
-          <h1 id="headerUserName" class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white vr-text-glow truncate">Dava Gusfahendra</h1>
-          <p id="headerHariTanggal" class="text-[11px] font-semibold text-[#0078F4] dark:text-[#00FFFF] truncate mt-0.5">-</p>
+          <h1 id="headerUserName" class="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white truncate">Dava Gusfahendra</h1>
+          <p id="headerHariTanggal" class="text-xs font-normal text-slate-500 dark:text-[#9CA3AF] truncate mt-0.5">-</p>
         </div>
       </button>
 
-      <!-- Kanan Atas: Tema, Muat Ulang, Pengaturan -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="toggleTheme()" id="btnThemeToggle" class="cursor-pointer w-9 h-9 bg-white/70 dark:bg-[#13112B]/80 hover:border-[#0078F4] rounded-full text-slate-700 dark:text-amber-300 border border-slate-300/70 dark:border-[#0078F4]/35 flex items-center justify-center active:scale-90 transition-all" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
-          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- Kanan Atas: Tombol Bulat Minimalis -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="toggleTheme()" id="btnThemeToggle" class="cursor-pointer w-10 h-10 bg-slate-100 dark:bg-[#1E1E20] hover:border-[#FF6B1A] rounded-full text-slate-700 dark:text-[#E0E0E0] border border-slate-200 dark:border-white/10 flex items-center justify-center active:scale-90 transition-all" title="Ganti Tema" aria-label="Ganti Tema">
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
           </svg>
-          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
           </svg>
         </button>
 
-        <button type="button" onclick="muatSemuaData()" id="btnRefresh" class="cursor-pointer w-9 h-9 bg-white/70 dark:bg-[#13112B]/80 hover:border-[#0078F4] rounded-full text-slate-700 dark:text-[#E0E0E0] border border-slate-300/70 dark:border-[#0078F4]/35 flex items-center justify-center active:scale-90 transition-all" title="Muat Ulang" aria-label="Muat Ulang">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" onclick="muatSemuaData()" id="btnRefresh" class="relative cursor-pointer w-10 h-10 bg-slate-100 dark:bg-[#1E1E20] hover:border-[#FF6B1A] rounded-full text-slate-700 dark:text-white border border-slate-200 dark:border-white/10 flex items-center justify-center active:scale-90 transition-all" title="Muat Ulang" aria-label="Muat Ulang">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
           </svg>
+          <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FF6B1A] text-[9px] font-bold text-white flex items-center justify-center">•</span>
         </button>
 
-        <button type="button" onclick="openSettingsModal('profil')" id="btnSettings" class="cursor-pointer w-9 h-9 bg-gradient-to-br from-[#0078F4]/20 to-[#3A0CA3]/30 hover:border-[#00FFFF] rounded-full text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/40 flex items-center justify-center active:scale-90 transition-all" title="Pengaturan Aplikasi" aria-label="Pengaturan">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" onclick="openSettingsModal('profil')" id="btnSettings" class="cursor-pointer w-10 h-10 bg-slate-100 dark:bg-[#1E1E20] hover:border-[#FF6B1A] rounded-full text-slate-700 dark:text-white border border-slate-200 dark:border-white/10 flex items-center justify-center active:scale-90 transition-all" title="Pengaturan" aria-label="Pengaturan">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
@@ -903,10 +876,10 @@
   </header>
 
   <!-- BANNER NOTIFIKASI WA SETELAH SIMPAN -->
-  <div id="waToast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-lg mx-auto glass-modal-panel text-slate-900 dark:text-white p-4 rounded-2xl shadow-2xl border border-[#0078F4]/40 animate-card-in">
+  <div id="waToast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-[460px] mx-auto glass-modal-panel text-slate-900 dark:text-white p-4 rounded-2xl shadow-2xl border border-[#FF6B1A]/40 animate-card-in">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <p class="text-xs font-bold text-[#0078F4] dark:text-[#00FFFF] uppercase tracking-wider">Tersimpan ke Spreadsheet</p>
+        <p class="text-xs font-bold text-[#FF6B1A] dark:text-[#FF7A2F] uppercase tracking-wider">Tersimpan ke Spreadsheet</p>
         <p id="waToastDesc" class="text-sm text-slate-700 dark:text-[#E0E0E0] mt-0.5">Laporan siap dikirim ke WhatsApp.</p>
       </div>
       <button type="button" onclick="tutupWaToast()" class="cursor-pointer text-slate-500 dark:text-[#E0E0E0] hover:text-white text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-200/60 dark:bg-white/10 transition-all">Tutup</button>
@@ -915,166 +888,235 @@
       <button type="button" onclick="salinPesanWATerakhir()" class="cursor-pointer py-2.5 bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300/70 dark:hover:bg-white/15 font-semibold text-xs rounded-xl border border-slate-300/60 dark:border-white/15 transition-all">
         Salin Teks WA
       </button>
-      <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="cursor-pointer py-2.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-bold text-xs rounded-xl flex items-center justify-center transition-all">
+      <a id="waToastLink" href="#" target="_blank" onclick="tutupWaToast()" class="cursor-pointer py-2.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-bold text-xs rounded-xl flex items-center justify-center transition-all">
         <span>Kirim ke WhatsApp</span>
       </a>
     </div>
   </div>
 
   <!-- IN-PAGE SYSTEM TOAST (Pengganti alert() untuk Sandbox-Safe) -->
-  <div id="appToast" class="hidden fixed top-16 left-4 right-4 z-[60] max-w-md mx-auto glass-modal-panel px-4 py-3 rounded-2xl border border-[#0078F4]/40 shadow-2xl flex items-center justify-between gap-3 animate-card-in">
+  <div id="appToast" class="hidden fixed top-16 left-4 right-4 z-[60] max-w-md mx-auto glass-modal-panel px-4 py-3 rounded-2xl border border-[#FF6B1A]/40 shadow-2xl flex items-center justify-between gap-3 animate-card-in">
     <div class="flex items-center gap-2.5 min-w-0">
-      <span id="appToastDot" class="w-2 h-2 rounded-full bg-[#00FF00] shrink-0"></span>
+      <span id="appToastDot" class="w-2 h-2 rounded-full bg-[#22C55E] shrink-0"></span>
       <p id="appToastMsg" class="text-xs sm:text-sm font-medium text-slate-900 dark:text-white truncate">Notifikasi</p>
     </div>
-    <button type="button" onclick="closeAppToast()" class="cursor-pointer text-slate-500 dark:text-[#E0E0E0] hover:text-[#0078F4] text-xs font-bold shrink-0">OK</button>
+    <button type="button" onclick="closeAppToast()" class="cursor-pointer text-slate-500 dark:text-[#E0E0E0] hover:text-[#FF6B1A] text-xs font-bold shrink-0">OK</button>
   </div>
 
   <!-- ===================================================================== -->
   <!-- KONTEN UTAMA                                                          -->
   <!-- ===================================================================== -->
-  <main class="max-w-lg mx-auto px-4 pt-4">
+  <main class="max-w-[460px] mx-auto px-4 pt-4">
 
-    <!-- ==================== TAB 1: SALDO TERPADU ==================== -->
-    <section id="tab-saldo" class="tab-panel tab-animate space-y-4">
-      <div class="vr-hero-portal">
-        <div id="mainBalanceAuroraWrap" class="aurora-glow-wrap">
-        <div class="relative overflow-hidden glass-hero-card text-white rounded-2xl p-5 shadow-xl">
-          <!-- Ethereal Orb Accents -->
-          <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#0078F4]/25 blur-2xl"></div>
-          <div class="pointer-events-none absolute -bottom-16 -left-12 w-44 h-44 rounded-full bg-[#FF00FF]/15 blur-2xl"></div>
-
-          <div class="relative flex items-center justify-between">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#00FFFF]/25 text-[11px] font-semibold text-[#E0E0E0]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#00FF00] shadow-[0_0_8px_#00FF00]"></span>
-              Kas Terpadu Ompreng
-            </span>
-            <button type="button" onclick="kirimWASaldo()" class="cursor-pointer px-3 py-1 bg-[#0078F4]/25 hover:bg-[#0078F4]/40 text-[#00FFFF] border border-[#0078F4]/50 rounded-full text-xs font-semibold active:scale-95 transition-all">
-              Kirim WA
-            </button>
-          </div>
-
-          <div class="relative mt-5 mb-5 text-center" style="animation: vr-float 6s ease-in-out infinite;">
-            <p class="text-xs font-semibold text-[#E0E0E0]/85 uppercase tracking-widest">SISA SALDO SAAT INI</p>
-            <h2 id="saldoSekarang" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white vr-text-glow font-mono-num mt-1.5">Rp 0</h2>
-            <div id="saldoSkeleton" class="hidden mx-auto mt-2 h-9 w-48 skeleton-line"></div>
-          </div>
-
-          <div class="relative grid grid-cols-4 gap-2 pb-4">
-            <button type="button" onclick="quickJump('limbah', 'input')" class="cursor-pointer flex flex-col items-center gap-1.5 group">
-              <span class="w-11 h-11 rounded-2xl bg-[#0078F4]/20 border border-[#0078F4]/50 text-white flex items-center justify-center shadow-md group-hover:bg-[#0078F4] group-hover:scale-105 group-active:scale-90 transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"></path>
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium text-[#E0E0E0]">Limbah</span>
-            </button>
-
-            <button type="button" onclick="quickJump('absensi', 'input')" class="cursor-pointer flex flex-col items-center gap-1.5 group">
-              <span class="w-11 h-11 rounded-2xl bg-[#0078F4]/20 border border-[#0078F4]/50 text-white flex items-center justify-center shadow-md group-hover:bg-[#0078F4] group-hover:scale-105 group-active:scale-90 transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium text-[#E0E0E0]">Absensi</span>
-            </button>
-
-            <button type="button" onclick="quickJump('hutang', 'input')" class="cursor-pointer flex flex-col items-center gap-1.5 group">
-              <span class="w-11 h-11 rounded-2xl bg-[#0078F4]/20 border border-[#0078F4]/50 text-white flex items-center justify-center shadow-md group-hover:bg-[#0078F4] group-hover:scale-105 group-active:scale-90 transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium text-[#E0E0E0]">Hutang</span>
-            </button>
-
-            <button type="button" onclick="quickJump('limbah', 'pdf')" class="cursor-pointer flex flex-col items-center gap-1.5 group">
-              <span class="w-11 h-11 rounded-2xl bg-[#0078F4]/20 border border-[#0078F4]/50 text-white flex items-center justify-center shadow-md group-hover:bg-[#0078F4] group-hover:scale-105 group-active:scale-90 transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium text-[#E0E0E0]">PDF F4</span>
-            </button>
-          </div>
-
-          <div class="relative grid grid-cols-2 gap-3 pt-3.5 border-t border-white/15 text-xs">
-            <div class="bg-black/30 border border-[#00FF00]/25 rounded-xl px-3 py-2.5">
-              <p class="text-[11px] text-[#E0E0E0]/75">Total Kas Masuk</p>
-              <p id="totalKasMasuk" class="text-sm font-bold text-[#00FF00] mt-0.5 font-mono-num">Rp 0</p>
+    <!-- ==================== TAB 1: SALDO TERPADU (EXACT SCREENSHOT LAYOUT) ==================== -->
+    <section id="tab-saldo" class="tab-panel tab-animate space-y-6">
+      <!-- 1. Main Balance Card (#1B1B1D) -->
+      <div id="mainBalanceAuroraWrap" class="aurora-glow-wrap aurora-disabled">
+        <div class="bg-white dark:bg-[#1B1B1D] rounded-[22px] p-5 border border-slate-200/80 dark:border-white/[0.06] shadow-xl" style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[13px] font-medium text-slate-500 dark:text-[#9CA3AF] leading-none">Saldo</p>
+              <h2 id="saldoSekarang" class="text-[32px] font-bold tracking-[-0.02em] text-slate-900 dark:text-white tabular-nums leading-tight mt-2">Rp 0</h2>
+              <div id="saldoSkeleton" class="hidden mt-2 h-9 w-48 skeleton-line"></div>
+              <p id="saldoTrendPct" class="text-[13px] font-semibold text-[#FF7A2F] mt-1 tabular-nums">+0%</p>
             </div>
-            <div class="bg-black/30 border border-[#FF00FF]/25 rounded-xl px-3 py-2.5">
-              <p class="text-[11px] text-[#E0E0E0]/75">Total Kas Keluar</p>
-              <p id="totalKasKeluar" class="text-sm font-bold text-[#FF00FF] mt-0.5 font-mono-num">Rp 0</p>
-            </div>
+            <button type="button" onclick="kirimWASaldo()" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#27272A] hover:bg-[#FF6B1A] hover:text-white text-slate-700 dark:text-[#E4E4E7] border border-slate-200 dark:border-white/[0.07] text-xs font-medium active:scale-95 transition-all shrink-0 mt-0.5">
+              <span>Wa</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+            </button>
           </div>
-        </div>
+          <span id="totalKasMasuk" class="hidden">Rp 0</span>
+          <span id="totalKasKeluar" class="hidden">Rp 0</span>
+          <div class="mt-5"></div>
+
+          <!-- 4 Kotak Aksi Cepat -->
+          <div class="grid grid-cols-4 gap-2.5">
+            <button type="button" onclick="quickJump('limbah', 'input')" class="cursor-pointer bg-slate-100 dark:bg-[#262629] hover:bg-slate-200 dark:hover:bg-[#2E2E32] border border-slate-200/60 dark:border-white/[0.05] rounded-[14px] py-3.5 px-1 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all">
+              <svg class="w-[18px] h-[18px] text-slate-800 dark:text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"></path>
+              </svg>
+              <span class="text-[11px] font-medium text-slate-600 dark:text-[#D4D4D8]">Limbah</span>
+            </button>
+
+            <button type="button" onclick="quickJump('absensi', 'input')" class="cursor-pointer bg-slate-100 dark:bg-[#262629] hover:bg-slate-200 dark:hover:bg-[#2E2E32] border border-slate-200/60 dark:border-white/[0.05] rounded-[14px] py-3.5 px-1 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all">
+              <svg class="w-[18px] h-[18px] text-slate-800 dark:text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 7L7 17M7 17h9M7 17V8"></path>
+              </svg>
+              <span class="text-[11px] font-medium text-slate-600 dark:text-[#D4D4D8]">Absensi</span>
+            </button>
+
+            <button type="button" onclick="quickJump('hutang', 'input')" class="cursor-pointer bg-slate-100 dark:bg-[#262629] hover:bg-slate-200 dark:hover:bg-[#2E2E32] border border-slate-200/60 dark:border-white/[0.05] rounded-[14px] py-3.5 px-1 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all">
+              <svg class="w-[18px] h-[18px] text-slate-800 dark:text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                <path stroke-linecap="round" d="M3 10h18"></path>
+              </svg>
+              <span class="text-[11px] font-medium text-slate-600 dark:text-[#D4D4D8]">Hutang</span>
+            </button>
+
+            <button type="button" onclick="quickJump('limbah', 'pdf')" class="cursor-pointer bg-slate-100 dark:bg-[#262629] hover:bg-slate-200 dark:hover:bg-[#2E2E32] border border-slate-200/60 dark:border-white/[0.05] rounded-[14px] py-3.5 px-1 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all">
+              <svg class="w-[18px] h-[18px] text-slate-800 dark:text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2M9 12h6"></path>
+              </svg>
+              <span class="text-[11px] font-medium text-slate-600 dark:text-[#D4D4D8]">PDF F4</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <div onclick="quickJump('hutang', 'rekap')" class="cursor-pointer bg-white dark:bg-[#151820] p-4 rounded-2xl border shadow-2xs hover:scale-[1.02] active:scale-98 transition-all">
-          <div class="w-9 h-9 rounded-xl bg-[#FF00FF]/15 border border-[#FF00FF]/30 text-[#FF00FF] flex items-center justify-center mb-2.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/75">Total Sisa Hutang</p>
-          <p id="cardSisaHutang" class="text-base font-extrabold text-amber-600 dark:text-[#FF00FF] mt-0.5 font-mono-num">Rp 0</p>
-        </div>
-
-        <div onclick="quickJump('limbah', 'rekap')" class="cursor-pointer bg-white dark:bg-[#151820] p-4 rounded-2xl border shadow-2xs hover:scale-[1.02] active:scale-98 transition-all">
-          <div class="w-9 h-9 rounded-xl bg-[#0078F4]/15 border border-[#0078F4]/30 text-[#0078F4] dark:text-[#00FFFF] flex items-center justify-center mb-2.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/75">Sisa Tagihan Limbah</p>
-          <p id="cardSisaLimbah" class="text-base font-extrabold text-[#0078F4] dark:text-[#00FFFF] mt-0.5 font-mono-num">Rp 0</p>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-[#151820] rounded-2xl p-5 border shadow-2xs">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Rincian Saldo Terpadu</h3>
-          <span class="text-[11px] font-medium text-[#0078F4] dark:text-[#00FFFF]">Arus Kas</span>
-        </div>
-        <div id="listKomponenSaldo" class="space-y-2.5 text-sm"></div>
-      </div>
-
-      <div class="bg-white dark:bg-[#151820] rounded-2xl p-5 border shadow-2xs">
-        <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Pengaturan Saldo Awal</h3>
-        <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/70 mb-4">Isi satu kali sebelum memulai pencatatan transaksi baru.</p>
-        <form id="formSaldoAwal" class="space-y-3">
+      <!-- 2. Progress Bar (Left to spend / Monthly budget style) -->
+      <div class="space-y-2.5">
+        <div class="flex items-end justify-between gap-2">
           <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-[#E0E0E0] mb-1">Saldo Awal Kas (Rp)</label>
-            <input type="number" id="inputSaldoAwalKas" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#1d212c] border rounded-xl font-semibold text-slate-900 dark:text-white font-mono-num">
+            <p class="text-xs text-slate-500 dark:text-[#9CA3AF]">Sisa Kas</p>
+            <p id="progressSisaLabel" class="text-base font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">Rp 0</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-500 dark:text-[#9CA3AF]">Dana Masuk</p>
+            <p id="progressTargetLabel" class="text-base font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">Rp 0</p>
+          </div>
+        </div>
+        <div class="relative h-3.5 w-full rounded-full bg-slate-200 dark:bg-[#242426] flex items-center">
+          <div class="absolute inset-x-4 flex justify-between pointer-events-none">
+            <span class="w-1 h-1 rounded-full bg-white/25"></span>
+            <span class="w-1 h-1 rounded-full bg-white/25"></span>
+            <span class="w-1 h-1 rounded-full bg-white/25"></span>
+            <span class="w-1 h-1 rounded-full bg-white/25"></span>
+            <span class="w-1 h-1 rounded-full bg-white/25"></span>
+          </div>
+          <div id="budgetProgressBarFill" class="relative z-[1] h-full rounded-full bg-[#FF6B1A] transition-all duration-500" style="width: 0%;"></div>
+          <div id="budgetProgressThumb" class="relative z-[2] -ml-2.5 w-5 h-5 rounded-full bg-white border-[3px] border-[#FF6B1A] shadow-[0_0_12px_rgba(255,107,26,0.65)] transition-all duration-500 shrink-0"></div>
+        </div>
+      </div>
+
+      <!-- 3. Strip Avatar Relawan (Recent Transaction style - tanpa bingkai kartu luar) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[15px] font-semibold text-slate-900 dark:text-white">Relawan Terdata</h3>
+          <button type="button" onclick="quickJump('absensi', 'gaji')" class="cursor-pointer text-xs font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-[#FF6B1A] transition-colors">Lihat semua</button>
+        </div>
+        <div id="volunteerAvatarStrip" class="flex items-center gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- 4. Transactions / Arus Kas (Tanpa bingkai kartu luar, langsung di kanvas seperti gambar) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[15px] font-semibold text-slate-900 dark:text-white">Transaksi</h3>
+          <button type="button" onclick="quickJump('keluar')" class="cursor-pointer text-xs font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-[#FF6B1A] transition-colors">Lihat Semua</button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="setSaldoFilter('all')" data-saldo-filter="all" class="cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FF6B1A] text-white shrink-0 transition-all">Semua</button>
+          <button type="button" onclick="setSaldoFilter('masuk')" data-saldo-filter="masuk" class="cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-600 dark:text-[#9CA3AF] shrink-0 transition-all">Masuk</button>
+          <button type="button" onclick="setSaldoFilter('keluar')" data-saldo-filter="keluar" class="cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-600 dark:text-[#9CA3AF] shrink-0 transition-all">Keluar</button>
+          <button type="button" onclick="setSaldoFilter('gaji')" data-saldo-filter="gaji" class="cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-600 dark:text-[#9CA3AF] shrink-0 transition-all">Gaji</button>
+          <button type="button" onclick="setSaldoFilter('limbah')" data-saldo-filter="limbah" class="cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-600 dark:text-[#9CA3AF] shrink-0 transition-all">Limbah</button>
+        </div>
+
+        <div id="listKomponenSaldo" class="space-y-1 text-sm"></div>
+      </div>
+
+      <!-- 5. Grafik Batang Analitik (H / M / B / T) ala layar kanan atas -->
+      <div class="space-y-4 pt-2">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-[#9CA3AF]">Statistik Limbah</p>
+            <h3 id="chartTotalMetric" class="text-[28px] font-bold text-slate-900 dark:text-white tabular-nums leading-tight mt-0.5">0 KG</h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="setAnalyticsRange('H')" data-chart-range="H" class="cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-[#FF6B1A] text-white transition-all">H</button>
+          <button type="button" onclick="setAnalyticsRange('M')" data-chart-range="M" class="cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all">M</button>
+          <button type="button" onclick="setAnalyticsRange('B')" data-chart-range="B" class="cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all">B</button>
+          <button type="button" onclick="setAnalyticsRange('T')" data-chart-range="T" class="cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all">T</button>
+        </div>
+        <div id="emberBarChart" class="h-36 flex items-end justify-between gap-2.5 pt-2 px-1"></div>
+      </div>
+
+      <!-- 6. Ringkasan Operasional (Scheduled Payments style: bingkai #1B1B1D, ikon jelas, font putih tegas) -->
+      <div class="space-y-3 pt-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[15px] font-semibold text-slate-900 dark:text-white">Ringkasan Operasional</h3>
+          <button type="button" onclick="quickJump('hutang', 'rekap')" class="cursor-pointer text-xs font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-[#FF6B1A] transition-colors">Lihat semua</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div onclick="quickJump('hutang', 'rekap')" class="cursor-pointer bg-white dark:bg-[#1B1B1D] p-3.5 rounded-[18px] border border-slate-200 dark:border-white/[0.08] hover:border-[#FF6B1A]/60 active:scale-95 transition-all">
+            <div class="w-9 h-9 rounded-full bg-[#FF6B1A]/15 border border-[#FF6B1A]/30 text-[#FF6B1A] flex items-center justify-center mb-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <p class="text-[13px] font-bold text-slate-900 dark:text-white truncate">Hutang</p>
+            <p id="cardSisaHutang" class="text-[11px] font-semibold text-slate-500 dark:text-[#9CA3AF] tabular-nums mt-0.5 truncate">Rp 0</p>
+          </div>
+
+          <div onclick="quickJump('limbah', 'rekap')" class="cursor-pointer bg-white dark:bg-[#1B1B1D] p-3.5 rounded-[18px] border border-slate-200 dark:border-white/[0.08] hover:border-[#FF6B1A]/60 active:scale-95 transition-all">
+            <div class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-[#22C55E] flex items-center justify-center mb-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </div>
+            <p class="text-[13px] font-bold text-slate-900 dark:text-white truncate">Limbah</p>
+            <p id="cardSisaLimbah" class="text-[11px] font-semibold text-slate-500 dark:text-[#9CA3AF] tabular-nums mt-0.5 truncate">Rp 0</p>
+          </div>
+
+          <div onclick="quickJump('absensi', 'gaji')" class="cursor-pointer bg-white dark:bg-[#1B1B1D] p-3.5 rounded-[18px] border border-slate-200 dark:border-white/[0.08] hover:border-[#FF6B1A]/60 active:scale-95 transition-all">
+            <div class="w-9 h-9 rounded-full bg-slate-200/80 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white flex items-center justify-center mb-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+              </svg>
+            </div>
+            <p class="text-[13px] font-bold text-slate-900 dark:text-white truncate">Gaji Tim</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-[#9CA3AF] mt-0.5 truncate">10 Hari</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Pengaturan Saldo Awal Kas & Limbah (Bingkai & Kontras Jelas) -->
+      <details class="bg-white dark:bg-[#1B1B1D] rounded-[18px] p-4 border border-slate-200 dark:border-white/[0.08]">
+        <summary class="cursor-pointer flex items-center justify-between gap-3 list-none">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-full bg-[#FF6B1A]/15 border border-[#FF6B1A]/30 text-[#FF6B1A] flex items-center justify-center shrink-0">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[13px] font-bold text-slate-900 dark:text-white truncate">Pengaturan Saldo Awal</p>
+              <p class="text-[11px] text-slate-500 dark:text-[#9CA3AF] truncate">Kas utama & saldo awal limbah</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#FF6B1A]/15 text-[#FF6B1A] text-xs font-bold shrink-0">Ubah</span>
+        </summary>
+        <form id="formSaldoAwal" class="space-y-3 mt-4 pt-3.5 border-t border-slate-200 dark:border-white/[0.08]">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D8] mb-1">Saldo Awal Kas (Rp)</label>
+            <input type="number" id="inputSaldoAwalKas" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#262629] border rounded-xl font-bold text-slate-900 dark:text-white font-mono-num">
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-xs font-medium text-slate-600 dark:text-[#E0E0E0] mb-1">Awal Me (Rp)</label>
-              <input type="number" id="inputAwalMe" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-sm text-slate-900 dark:text-white font-mono-num">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D8] mb-1">Awal Me</label>
+              <input type="number" id="inputAwalMe" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#262629] border rounded-xl text-sm font-semibold text-slate-900 dark:text-white font-mono-num">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 dark:text-[#E0E0E0] mb-1">Awal Amir (Rp)</label>
-              <input type="number" id="inputAwalAmir" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-sm text-slate-900 dark:text-white font-mono-num">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D8] mb-1">Awal Amir</label>
+              <input type="number" id="inputAwalAmir" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#262629] border rounded-xl text-sm font-semibold text-slate-900 dark:text-white font-mono-num">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 dark:text-[#E0E0E0] mb-1">Awal Rodiyah</label>
-              <input type="number" id="inputAwalRodiyah" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-sm text-slate-900 dark:text-white font-mono-num">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D8] mb-1">Awal Rodiyah</label>
+              <input type="number" id="inputAwalRodiyah" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#262629] border rounded-xl text-sm font-semibold text-slate-900 dark:text-white font-mono-num">
             </div>
           </div>
-          <button type="submit" class="cursor-pointer w-full py-3 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
-            Simpan Pengaturan Saldo Awal
+          <button type="submit" class="cursor-pointer w-full py-2.5 bg-[#FF6B1A] hover:bg-[#EA580C] text-white font-bold rounded-full text-xs active:scale-98 transition-all">
+            Simpan Saldo Awal
           </button>
         </form>
-      </div>
+      </details>
     </section>
 
     <!-- ==================== TAB 2: ABSENSI & GAJI ==================== -->
     <section id="tab-absensi" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/80 dark:bg-[#151820] border rounded-2xl">
-        <button type="button" onclick="switchSub('absensi', 'input')" id="sub-absensi-input" class="cursor-pointer py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white shadow-2xs transition-all">Input Absensi</button>
+        <button type="button" onclick="switchSub('absensi', 'input')" id="sub-absensi-input" class="cursor-pointer py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white shadow-2xs transition-all">Input Absensi</button>
         <button type="button" onclick="switchSub('absensi', 'gaji')" id="sub-absensi-gaji" class="cursor-pointer py-2 text-xs font-bold rounded-xl text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Rekap Gaji (10 Hari)</button>
       </div>
 
@@ -1083,7 +1125,7 @@
         <form id="formAbsensi" class="bg-white dark:bg-[#151820] rounded-2xl p-5 border shadow-2xs space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Absensi Harian Team Dishwasher</h3>
-            <span id="badgeHariKe" class="text-xs font-semibold font-mono-num px-2.5 py-1 bg-[#0078F4]/15 border border-[#0078F4]/30 rounded-full text-[#0078F4] dark:text-[#00FFFF]">0 / 10 Hari</span>
+            <span id="badgeHariKe" class="text-xs font-semibold font-mono-num px-2.5 py-1 bg-[#FF6B1A]/15 border border-[#FF6B1A]/30 rounded-full text-[#FF6B1A] dark:text-[#FF7A2F]">0 / 10 Hari</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -1109,12 +1151,12 @@
 
           <div class="flex items-center justify-between pt-1">
             <span id="labelDaftarKehadiran" class="text-xs font-semibold text-slate-500 dark:text-[#E0E0E0]/75">Daftar Kehadiran (11 Anggota)</span>
-            <button type="button" onclick="setSemuaHadir()" class="cursor-pointer text-xs font-semibold text-[#0078F4] dark:text-[#00FFFF] hover:underline">Tandai Semua Hadir</button>
+            <button type="button" onclick="setSemuaHadir()" class="cursor-pointer text-xs font-semibold text-[#FF6B1A] dark:text-[#FF7A2F] hover:underline">Tandai Semua Hadir</button>
           </div>
 
           <div id="daftarInputRelawan" class="space-y-2"></div>
 
-          <button type="submit" id="btnSimpanAbsensi" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm shadow-md active:scale-98 transition-all">
+          <button type="submit" id="btnSimpanAbsensi" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-semibold rounded-xl text-sm shadow-md active:scale-98 transition-all">
             Simpan Absensi Harian
           </button>
         </form>
@@ -1132,22 +1174,22 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Periode & Ringkasan Gaji</h3>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleEditRingkasanGajiManual()" id="btnToggleEditGajiManual" class="cursor-pointer px-3 py-1.5 bg-slate-200/70 dark:bg-white/10 hover:bg-[#0078F4]/20 text-slate-700 dark:text-[#E0E0E0] border border-slate-300/60 dark:border-white/15 rounded-full text-xs font-semibold transition-all">Edit Manual</button>
-              <button type="button" onclick="buatGambarRekapGaji()" class="cursor-pointer px-3.5 py-1.5 bg-[#0078F4]/15 hover:bg-[#0078F4]/25 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/40 rounded-full text-xs font-semibold active:scale-95 transition-all">Kirim Rekap</button>
+              <button type="button" onclick="toggleEditRingkasanGajiManual()" id="btnToggleEditGajiManual" class="cursor-pointer px-3 py-1.5 bg-slate-200/70 dark:bg-white/10 hover:bg-[#FF6B1A]/20 text-slate-700 dark:text-[#E0E0E0] border border-slate-300/60 dark:border-white/15 rounded-full text-xs font-semibold transition-all">Edit Manual</button>
+              <button type="button" onclick="buatGambarRekapGaji()" class="cursor-pointer px-3.5 py-1.5 bg-[#FF6B1A]/15 hover:bg-[#FF6B1A]/25 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/40 rounded-full text-xs font-semibold active:scale-95 transition-all">Kirim Rekap</button>
             </div>
           </div>
           <p id="infoPerhitunganGajiSub" class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/70">Perhitungan gaji mencakup relawan bergaji sesuai konfigurasi tim.</p>
           <div class="flex gap-2">
             <input type="text" id="inputPeriodeGaji" placeholder="Contoh: 1 - 10 Nov 2026" class="flex-1 px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-sm text-slate-900 dark:text-white">
-            <button type="button" onclick="simpanPeriodeGaji()" class="cursor-pointer px-4 py-2 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white text-xs font-semibold rounded-xl hover:opacity-90 transition-all">Simpan</button>
+            <button type="button" onclick="simpanPeriodeGaji()" class="cursor-pointer px-4 py-2 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white text-xs font-semibold rounded-xl hover:opacity-90 transition-all">Simpan</button>
           </div>
-          <div id="panelEditRingkasanManual" class="hidden p-3.5 rounded-xl bg-slate-100/80 dark:bg-[#0B0A18]/80 border border-[#0078F4]/35 space-y-2.5">
+          <div id="panelEditRingkasanManual" class="hidden p-3.5 rounded-xl bg-slate-100/80 dark:bg-[#0B0A18]/80 border border-[#FF6B1A]/35 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0078F4] dark:text-[#00FFFF]">Koreksi Manual Ringkasan Gaji</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF6B1A] dark:text-[#FF7A2F]">Koreksi Manual Ringkasan Gaji</span>
               <button type="button" onclick="resetManualGajiOverride()" class="cursor-pointer text-[11px] font-semibold text-rose-500 hover:underline">Reset Koreksi</button>
             </div>
             <div id="daftarInputManualRingkasan" class="space-y-2"></div>
-            <button type="button" onclick="simpanEditRingkasanGajiManual()" class="cursor-pointer w-full py-2 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all">
+            <button type="button" onclick="simpanEditRingkasanGajiManual()" class="cursor-pointer w-full py-2 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all">
               Terapkan Koreksi Manual
             </button>
           </div>
@@ -1156,13 +1198,13 @@
 
         <div id="daftarRekapGaji" class="space-y-2.5"></div>
 
-        <div class="bg-[#FF00FF]/10 rounded-2xl p-4 border border-[#FF00FF]/35 space-y-3">
+        <div class="bg-[#FF6B1A]/10 rounded-2xl p-4 border border-[#FF6B1A]/35 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <p class="text-xs font-bold text-rose-700 dark:text-[#FF00FF]">Mulai Periode 10 Hari Kerja Baru</p>
+              <p class="text-xs font-bold text-rose-700 dark:text-[#FF6B1A]">Mulai Periode 10 Hari Kerja Baru</p>
               <p class="text-xs text-rose-600 dark:text-[#E0E0E0]/85 mt-0.5">Data periode ini otomatis diarsipkan sebelum tabel dikosongkan agar bisa dilihat kembali kapan saja.</p>
             </div>
-            <button type="button" onclick="openArsipPeriodeModal()" id="btnArsipPeriode" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#13112B] border border-[#0078F4]/35 text-[11px] font-bold text-[#0078F4] dark:text-[#00FFFF] hover:bg-[#0078F4]/15 transition-all">
+            <button type="button" onclick="openArsipPeriodeModal()" id="btnArsipPeriode" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#13112B] border border-[#FF6B1A]/35 text-[11px] font-bold text-[#FF6B1A] dark:text-[#FF7A2F] hover:bg-[#FF6B1A]/15 transition-all">
               Arsip (<span id="badgeJumlahArsip">0</span>)
             </button>
           </div>
@@ -1176,7 +1218,7 @@
     <!-- ==================== TAB 3: LIMBAH (4 SUB-TAB TERMASUK LAPORAN PDF F4) ==================== -->
     <section id="tab-limbah" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-4 gap-1 p-1.5 bg-slate-200/80 dark:bg-[#151820] border rounded-2xl">
-        <button type="button" onclick="switchSub('limbah', 'input')" id="sub-limbah-input" class="cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white shadow-2xs transition-all">Input Harian</button>
+        <button type="button" onclick="switchSub('limbah', 'input')" id="sub-limbah-input" class="cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white shadow-2xs transition-all">Input Harian</button>
         <button type="button" onclick="switchSub('limbah', 'bayar')" id="sub-limbah-bayar" class="cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Pembayaran</button>
         <button type="button" onclick="switchSub('limbah', 'rekap')" id="sub-limbah-rekap" class="cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Rekap</button>
         <button type="button" onclick="switchSub('limbah', 'pdf')" id="sub-limbah-pdf" class="cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Laporan PDF</button>
@@ -1223,7 +1265,7 @@
             <input type="text" id="limbahKet" placeholder="Catatan tambahan (opsional)" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-slate-900 dark:text-white">
           </div>
 
-          <button type="submit" id="btnSimpanLimbah" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
+          <button type="submit" id="btnSimpanLimbah" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
             Simpan Pengambilan Limbah
           </button>
         </form>
@@ -1278,7 +1320,7 @@
             </div>
           </div>
 
-          <button type="submit" id="btnBayarLimbah" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
+          <button type="submit" id="btnBayarLimbah" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
             Simpan Pembayaran Limbah
           </button>
         </form>
@@ -1291,7 +1333,7 @@
         <form id="formFilterLimbah" class="bg-white dark:bg-[#151820] rounded-2xl p-5 border shadow-2xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Filter Periode & Tarif</h3>
-            <button type="button" onclick="kirimWARekapLimbah()" class="cursor-pointer px-3 py-1 bg-[#0078F4]/15 hover:bg-[#0078F4]/25 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/40 rounded-full text-xs font-semibold transition-all">Kirim Rekap WA</button>
+            <button type="button" onclick="kirimWARekapLimbah()" class="cursor-pointer px-3 py-1 bg-[#FF6B1A]/15 hover:bg-[#FF6B1A]/25 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/40 rounded-full text-xs font-semibold transition-all">Kirim Rekap WA</button>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -1307,7 +1349,7 @@
             <label class="block text-xs font-medium text-slate-600 dark:text-[#E0E0E0] mb-1">Tarif Limbah per KG (Rp)</label>
             <input type="number" id="filterLimbahTarif" required placeholder="Contoh: 1500" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl font-semibold text-slate-900 dark:text-white font-mono-num">
           </div>
-          <button type="submit" class="cursor-pointer w-full py-3 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm transition-all">
+          <button type="submit" class="cursor-pointer w-full py-3 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-semibold rounded-xl text-sm transition-all">
             Hitung Rekap Periode
           </button>
         </form>
@@ -1317,14 +1359,14 @@
 
       <!-- Sub-tab 3D: Generator Laporan PDF F4 (1 Halaman Penuh) -->
       <div id="panel-limbah-pdf" class="hidden space-y-4">
-        <div class="bg-[#0078F4]/10 border border-[#0078F4]/35 rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="bg-[#FF6B1A]/10 border border-[#FF6B1A]/35 rounded-2xl p-4 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <p class="text-xs font-bold text-slate-900 dark:text-white">Laporan Dokumentasi F4 (1 Halaman)</p>
             <p class="text-[11px] text-slate-600 dark:text-[#E0E0E0]/80 mt-0.5">215 × 330 mm • Margin 0,5 cm • Total Kg diisi manual</p>
           </div>
           <div class="flex flex-col items-end gap-1 shrink-0">
-            <span id="badge-total-photos" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-white/80 dark:bg-[#0B0A18] text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35">0 Foto</span>
-            <span id="badge-fit-estimate" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0078F4] text-white">1 Halaman F4</span>
+            <span id="badge-total-photos" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-white/80 dark:bg-[#0B0A18] text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35">0 Foto</span>
+            <span id="badge-fit-estimate" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF6B1A] text-white">1 Halaman F4</span>
           </div>
         </div>
 
@@ -1334,7 +1376,7 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">Kop Laporan PDF</h3>
               <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/70">Tersimpan otomatis di perangkat</p>
             </div>
-            <button type="button" onclick="openResetPdfModal()" class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-[#FF00FF] bg-[#FF00FF]/10 border border-[#FF00FF]/35 active:scale-95 transition-all">
+            <button type="button" onclick="openResetPdfModal()" class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-[#FF6B1A] bg-[#FF6B1A]/10 border border-[#FF6B1A]/35 active:scale-95 transition-all">
               Reset Form
             </button>
           </div>
@@ -1347,8 +1389,8 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <label class="text-xs font-medium text-slate-600 dark:text-[#E0E0E0]">Periode Laporan</label>
-              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-[#1d212c] p-0.5 border border-slate-200 dark:border-[#0078F4]/25">
-                <button type="button" id="btn-period-auto" onclick="setPeriodMode('auto2w')" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0078F4] text-white transition-all">2 Minggu</button>
+              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-[#1d212c] p-0.5 border border-slate-200 dark:border-[#FF6B1A]/25">
+                <button type="button" id="btn-period-auto" onclick="setPeriodMode('auto2w')" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#FF6B1A] text-white transition-all">2 Minggu</button>
                 <button type="button" id="btn-period-manual" onclick="setPeriodMode('manual')" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-[#E0E0E0] transition-all">Manual</button>
               </div>
             </div>
@@ -1358,7 +1400,7 @@
                 <input type="date" id="input-period-start" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-slate-900 dark:text-white">
               </div>
               <div>
-                <span class="block text-[11px] text-slate-400 mb-1">Akhir <span id="period-auto-hint" class="text-[#0078F4] dark:text-[#00FFFF]">(+13 hr)</span></span>
+                <span class="block text-[11px] text-slate-400 mb-1">Akhir <span id="period-auto-hint" class="text-[#FF6B1A] dark:text-[#FF7A2F]">(+13 hr)</span></span>
                 <input type="date" id="input-period-end" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-slate-900 dark:text-white disabled:opacity-60">
               </div>
             </div>
@@ -1367,7 +1409,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-medium text-slate-600 dark:text-[#E0E0E0]">Tanggal Laporan</label>
-              <button type="button" onclick="setReportDateToday()" class="cursor-pointer text-[11px] font-semibold text-[#0078F4] dark:text-[#00FFFF] hover:underline">Hari Ini</button>
+              <button type="button" onclick="setReportDateToday()" class="cursor-pointer text-[11px] font-semibold text-[#FF6B1A] dark:text-[#FF7A2F] hover:underline">Hari Ini</button>
             </div>
             <input type="date" id="input-report-date" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-slate-900 dark:text-white">
           </div>
@@ -1387,26 +1429,26 @@
         <div class="bg-white dark:bg-[#151820] rounded-2xl p-5 border shadow-2xs space-y-3.5">
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tata Letak Foto PDF</h3>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" id="btn-cols-3" onclick="setColumnMode(3)" class="cursor-pointer p-2.5 rounded-xl border-2 border-[#0078F4] bg-[#0078F4]/10 text-left transition-all">
+            <button type="button" id="btn-cols-3" onclick="setColumnMode(3)" class="cursor-pointer p-2.5 rounded-xl border-2 border-[#FF6B1A] bg-[#FF6B1A]/10 text-left transition-all">
               <span class="block text-xs font-bold text-slate-900 dark:text-white">3 Kolom</span>
               <span class="block text-[10px] text-slate-500 dark:text-[#E0E0E0]/75 mt-0.5">Default 1 Hal</span>
             </button>
-            <button type="button" id="btn-cols-2" onclick="setColumnMode(2)" class="cursor-pointer p-2.5 rounded-xl border border-slate-200 dark:border-[#0078F4]/25 text-left transition-all">
+            <button type="button" id="btn-cols-2" onclick="setColumnMode(2)" class="cursor-pointer p-2.5 rounded-xl border border-slate-200 dark:border-[#FF6B1A]/25 text-left transition-all">
               <span class="block text-xs font-bold text-slate-900 dark:text-white">2 Kolom</span>
               <span class="block text-[10px] text-slate-500 dark:text-[#E0E0E0]/75 mt-0.5">Sedang</span>
             </button>
-            <button type="button" id="btn-cols-1" onclick="setColumnMode(1)" class="cursor-pointer p-2.5 rounded-xl border border-slate-200 dark:border-[#0078F4]/25 text-left transition-all">
+            <button type="button" id="btn-cols-1" onclick="setColumnMode(1)" class="cursor-pointer p-2.5 rounded-xl border border-slate-200 dark:border-[#FF6B1A]/25 text-left transition-all">
               <span class="block text-xs font-bold text-slate-900 dark:text-white">1 Kolom</span>
               <span class="block text-[10px] text-slate-500 dark:text-[#E0E0E0]/75 mt-0.5">Besar</span>
             </button>
           </div>
 
-          <div onclick="toggleAutoFitOnePage()" id="switch-autofit-container" role="switch" aria-checked="true" tabindex="0" class="cursor-pointer rounded-xl border-2 border-[#0078F4] bg-[#0078F4]/10 p-3.5 flex items-center justify-between gap-3 select-none transition-all">
+          <div onclick="toggleAutoFitOnePage()" id="switch-autofit-container" role="switch" aria-checked="true" tabindex="0" class="cursor-pointer rounded-xl border-2 border-[#FF6B1A] bg-[#FF6B1A]/10 p-3.5 flex items-center justify-between gap-3 select-none transition-all">
             <div>
               <p class="text-xs font-bold text-slate-900 dark:text-white">Kunci 1 Halaman F4 (Auto-Fit)</p>
               <p id="autofit-desc" class="text-[11px] text-slate-600 dark:text-[#E0E0E0]/80 mt-0.5">Otomatis menyesuaikan skala tinggi agar seluruh foto muat tepat 1 lembar F4.</p>
             </div>
-            <div id="toggle-pill-bg" class="w-11 h-6 rounded-full bg-[#0078F4] p-0.5 shrink-0 flex items-center transition-colors">
+            <div id="toggle-pill-bg" class="w-11 h-6 rounded-full bg-[#FF6B1A] p-0.5 shrink-0 flex items-center transition-colors">
               <div id="toggle-pill-dot" class="w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5 transition-transform"></div>
             </div>
           </div>
@@ -1415,10 +1457,10 @@
         <div id="categories-container" class="space-y-4"></div>
 
         <div class="bg-white dark:bg-[#151820] rounded-2xl p-4 border shadow-2xs grid grid-cols-5 gap-2.5">
-          <button type="button" onclick="openPreviewModal()" class="cursor-pointer col-span-2 py-3.5 px-3 rounded-xl text-xs font-bold text-[#0078F4] dark:text-[#00FFFF] bg-[#0078F4]/15 border border-[#0078F4]/40 active:scale-98 transition-all">
+          <button type="button" onclick="openPreviewModal()" class="cursor-pointer col-span-2 py-3.5 px-3 rounded-xl text-xs font-bold text-[#FF6B1A] dark:text-[#FF7A2F] bg-[#FF6B1A]/15 border border-[#FF6B1A]/40 active:scale-98 transition-all">
             Pratinjau F4
           </button>
-          <button type="button" onclick="generateAndDownloadPDF()" class="cursor-pointer col-span-3 py-3.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 shadow-md active:scale-98 transition-all">
+          <button type="button" onclick="generateAndDownloadPDF()" class="cursor-pointer col-span-3 py-3.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 shadow-md active:scale-98 transition-all">
             Unduh PDF F4 (1 Halaman)
           </button>
         </div>
@@ -1428,7 +1470,7 @@
     <!-- ==================== TAB 4: HUTANG RELAWAN ==================== -->
     <section id="tab-hutang" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/80 dark:bg-[#151820] border rounded-2xl">
-        <button type="button" onclick="switchSub('hutang', 'input')" id="sub-hutang-input" class="cursor-pointer py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white shadow-2xs transition-all">Catat Bon / Lunas</button>
+        <button type="button" onclick="switchSub('hutang', 'input')" id="sub-hutang-input" class="cursor-pointer py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white shadow-2xs transition-all">Catat Bon / Lunas</button>
         <button type="button" onclick="switchSub('hutang', 'rekap')" id="sub-hutang-rekap" class="cursor-pointer py-2 text-xs font-bold rounded-xl text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Rekap Hutang</button>
       </div>
 
@@ -1437,7 +1479,7 @@
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Catatan Bon & Pelunasan</h3>
 
           <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#1d212c] rounded-xl">
-            <button type="button" id="btnJenisBon" onclick="pilihJenisHutang('bon')" class="cursor-pointer py-2 text-xs font-bold rounded-lg bg-white dark:bg-[#3A0CA3]/60 text-rose-600 dark:text-[#FF00FF] shadow-2xs transition-all">Bon / Hutang Baru</button>
+            <button type="button" id="btnJenisBon" onclick="pilihJenisHutang('bon')" class="cursor-pointer py-2 text-xs font-bold rounded-lg bg-white dark:bg-[#EA580C]/60 text-rose-600 dark:text-[#FF6B1A] shadow-2xs transition-all">Bon / Hutang Baru</button>
             <button type="button" id="btnJenisLunas" onclick="pilihJenisHutang('lunas')" class="cursor-pointer py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-[#E0E0E0]/75 transition-all">Pelunasan Hutang</button>
           </div>
 
@@ -1474,7 +1516,7 @@
             <input type="text" id="hutangKet" placeholder="Contoh: Kasbon harian / potong gaji" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-slate-900 dark:text-white">
           </div>
 
-          <button type="submit" id="btnSimpanHutang" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
+          <button type="submit" id="btnSimpanHutang" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
             Simpan Catatan Hutang
           </button>
         </form>
@@ -1485,7 +1527,7 @@
       <div id="panel-hutang-rekap" class="hidden space-y-3">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Rekap Sisa Hutang (11 Nama)</h3>
-          <button type="button" onclick="kirimWARekapHutang()" class="cursor-pointer px-3 py-1 bg-[#0078F4]/15 hover:bg-[#0078F4]/25 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/40 rounded-full text-xs font-semibold transition-all">Kirim Rekap WA</button>
+          <button type="button" onclick="kirimWARekapHutang()" class="cursor-pointer px-3 py-1 bg-[#FF6B1A]/15 hover:bg-[#FF6B1A]/25 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/40 rounded-full text-xs font-semibold transition-all">Kirim Rekap WA</button>
         </div>
         <div id="daftarRekapHutang" class="space-y-2.5"></div>
       </div>
@@ -1542,7 +1584,7 @@
           <input type="text" id="keluarCatatan" placeholder="Keterangan pembelian (opsional)" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-slate-900 dark:text-white">
         </div>
 
-        <button type="submit" id="btnSimpanKeluar" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
+        <button type="submit" id="btnSimpanKeluar" class="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 text-white font-semibold rounded-xl text-sm active:scale-98 transition-all">
           Simpan Pengeluaran
         </button>
       </form>
@@ -1602,22 +1644,22 @@
       <div class="px-4 py-3.5 border-b border-slate-200/50 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
         <div>
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Gambar Rekap Gajian</h3>
-          <p class="text-[11px] text-[#0078F4] dark:text-[#00FFFF] font-medium">Siap dibagikan ke grup WhatsApp</p>
+          <p class="text-[11px] text-[#FF6B1A] dark:text-[#FF7A2F] font-medium">Siap dibagikan ke grup WhatsApp</p>
         </div>
-        <button type="button" onclick="tutupModalGambarRekap()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#0078F4] hover:text-white transition-all">
+        <button type="button" onclick="tutupModalGambarRekap()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#FF6B1A] hover:text-white transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-3 sm:p-4 bg-slate-100/70 dark:bg-[#07070F]/70">
-        <img id="preview-img-rekap-gaji" src="" alt="Rekap Gajian Team Dishwasher" class="w-full rounded-xl shadow-lg border border-slate-300/70 dark:border-[#0078F4]/30">
+        <img id="preview-img-rekap-gaji" src="" alt="Rekap Gajian Team Dishwasher" class="w-full rounded-xl shadow-lg border border-slate-300/70 dark:border-[#FF6B1A]/30">
       </div>
 
       <div class="px-4 py-3 border-t border-slate-200/50 dark:border-white/10 grid grid-cols-2 gap-2.5 shrink-0">
         <button type="button" onclick="unduhGambarRekapGaji()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-slate-700 dark:text-white bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300/70 dark:hover:bg-white/15 active:scale-98 transition-all">
           Simpan Gambar
         </button>
-        <button type="button" onclick="bagikanGambarRekapGaji()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 shadow-md active:scale-98 transition-all">
+        <button type="button" onclick="bagikanGambarRekapGaji()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 shadow-md active:scale-98 transition-all">
           Bagikan ke WA
         </button>
       </div>
@@ -1718,24 +1760,24 @@
       <div class="px-4 py-3 border-b border-slate-200/50 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">Pratinjau Kertas F4 (215 × 330 mm)</h3>
-          <p id="preview-status-subtitle" class="text-xs text-[#0078F4] dark:text-[#00FFFF] font-semibold truncate">1 Halaman F4 • 3 Kolom • Siap Cetak</p>
+          <p id="preview-status-subtitle" class="text-xs text-[#FF6B1A] dark:text-[#FF7A2F] font-semibold truncate">1 Halaman F4 • 3 Kolom • Siap Cetak</p>
         </div>
-        <button type="button" onclick="closePreviewModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#0078F4] hover:text-white transition-all">
+        <button type="button" onclick="closePreviewModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#FF6B1A] hover:text-white transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-3 sm:p-5 flex flex-col items-center gap-3">
-        <div class="w-full max-w-[812px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#0A0918] border border-[#0078F4]/35 text-white text-[11px]">
+        <div class="w-full max-w-[812px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#0A0918] border border-[#FF6B1A]/35 text-white text-[11px]">
           <span>Garis Putus-Putus = Margin 0,5 cm</span>
-          <span id="preview-guide-right" class="text-[#00FFFF] font-bold">1 Halaman F4</span>
+          <span id="preview-guide-right" class="text-[#FF7A2F] font-bold">1 Halaman F4</span>
         </div>
         <div id="preview-sheets-wrapper" class="w-full flex flex-col items-center gap-5"></div>
       </div>
 
       <div class="px-4 py-3 border-t border-slate-200/50 dark:border-white/10 flex items-center justify-end gap-2.5 shrink-0">
         <button type="button" onclick="closePreviewModal()" class="cursor-pointer px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#E0E0E0] border border-slate-300 dark:border-white/20 hover:bg-white/10 transition-all">Kembali Edit</button>
-        <button type="button" onclick="closePreviewModal(); generateAndDownloadPDF();" class="cursor-pointer px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 transition-all">Unduh PDF F4 Sekarang</button>
+        <button type="button" onclick="closePreviewModal(); generateAndDownloadPDF();" class="cursor-pointer px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 transition-all">Unduh PDF F4 Sekarang</button>
       </div>
     </div>
   </div>
@@ -1790,14 +1832,14 @@
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pengaturan Aplikasi</h3>
           <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/75">Profil, daftar relawan, pengambil limbah, Auto WA & tampilan</p>
         </div>
-        <button type="button" onclick="closeSettingsModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#0078F4] hover:text-white transition-all">
+        <button type="button" onclick="closeSettingsModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#FF6B1A] hover:text-white transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
       <div class="px-5 pt-3 shrink-0">
         <div class="grid grid-cols-3 gap-1 p-1 bg-slate-200/80 dark:bg-[#0B0A18] rounded-xl border border-slate-300/50 dark:border-white/10">
-          <button type="button" onclick="switchSettingsTab('profil')" id="st-tab-profil" class="cursor-pointer py-1.5 text-[11px] font-bold rounded-lg bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white transition-all">Profil</button>
+          <button type="button" onclick="switchSettingsTab('profil')" id="st-tab-profil" class="cursor-pointer py-1.5 text-[11px] font-bold rounded-lg bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white transition-all">Profil</button>
           <button type="button" onclick="switchSettingsTab('tim')" id="st-tab-tim" class="cursor-pointer py-1.5 text-[11px] font-bold rounded-lg text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Relawan & Limbah</button>
           <button type="button" onclick="switchSettingsTab('tampilan')" id="st-tab-tampilan" class="cursor-pointer py-1.5 text-[11px] font-bold rounded-lg text-slate-600 dark:text-[#E0E0E0]/75 transition-all">Tampilan & WA</button>
         </div>
@@ -1806,7 +1848,7 @@
       <div class="flex-1 overflow-y-auto p-5 space-y-4">
         <div id="st-panel-profil" class="space-y-3.5">
           <!-- Foto Profil & Pilihan Avatar -->
-          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-[#0B0A18]/80 border border-[#0078F4]/30 space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-[#0B0A18]/80 border border-[#FF6B1A]/30 space-y-3">
             <div class="flex items-center gap-3">
               <div class="portal-ring w-14 h-14 rounded-full p-[2px] shrink-0">
                 <div id="setProfilAvatarPreview" class="portal-ring-inner w-full h-full rounded-full bg-[#0A0918] overflow-hidden flex items-center justify-center text-white font-extrabold text-sm">
@@ -1819,7 +1861,7 @@
                 <p class="text-xs font-bold text-slate-900 dark:text-white">Foto Profil / Avatar</p>
                 <div class="flex items-center gap-2 flex-wrap">
                   <input type="file" id="inputProfilFoto" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(this)">
-                  <button type="button" onclick="document.getElementById('inputProfilFoto').click()" class="cursor-pointer px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 transition-all">
+                  <button type="button" onclick="document.getElementById('inputProfilFoto').click()" class="cursor-pointer px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 transition-all">
                     Unggah Foto
                   </button>
                   <button type="button" onclick="selectProfileAvatar('initials')" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-[#E0E0E0] hover:bg-slate-300/70 dark:hover:bg-white/15 transition-all">
@@ -1849,7 +1891,7 @@
               <input type="text" id="setProfilDivisi" placeholder="Team Dishwasher" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-sm text-slate-900 dark:text-white">
             </div>
           </div>
-          <button type="button" onclick="saveProfileSettings()" class="cursor-pointer w-full py-2.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all">
+          <button type="button" onclick="saveProfileSettings()" class="cursor-pointer w-full py-2.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all">
             Simpan Profil
           </button>
         </div>
@@ -1861,7 +1903,7 @@
                 <h4 class="text-xs font-bold text-slate-900 dark:text-white">Daftar Relawan (<span id="setCountRelawan">11</span> Orang)</h4>
                 <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/70">Ubah jumlah, nama, atau kategori relawan</p>
               </div>
-              <button type="button" onclick="tambahRelawanSetting()" class="cursor-pointer px-2.5 py-1 rounded-lg bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 text-[11px] font-bold hover:bg-[#0078F4]/25 transition-all">
+              <button type="button" onclick="tambahRelawanSetting()" class="cursor-pointer px-2.5 py-1 rounded-lg bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 text-[11px] font-bold hover:bg-[#FF6B1A]/25 transition-all">
                 + Tambah
               </button>
             </div>
@@ -1874,31 +1916,31 @@
                 <h4 class="text-xs font-bold text-slate-900 dark:text-white">Pengambil Limbah (<span id="setCountLimbah">3</span> Orang)</h4>
                 <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/70">Menyesuaikan form timbangan & pembayaran limbah</p>
               </div>
-              <button type="button" onclick="tambahPengambilLimbahSetting()" class="cursor-pointer px-2.5 py-1 rounded-lg bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 text-[11px] font-bold hover:bg-[#0078F4]/25 transition-all">
+              <button type="button" onclick="tambahPengambilLimbahSetting()" class="cursor-pointer px-2.5 py-1 rounded-lg bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 text-[11px] font-bold hover:bg-[#FF6B1A]/25 transition-all">
                 + Tambah
               </button>
             </div>
             <div id="setListPengambilLimbah" class="space-y-2"></div>
           </div>
 
-          <button type="button" onclick="saveTimSettings()" class="cursor-pointer w-full py-2.5 bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all">
+          <button type="button" onclick="saveTimSettings()" class="cursor-pointer w-full py-2.5 bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all">
             Simpan Daftar Relawan & Limbah
           </button>
         </div>
 
         <div id="st-panel-tampilan" class="hidden space-y-4">
-          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-[#0B0A18]/80 border border-[#0078F4]/30 flex items-center justify-between gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-[#0B0A18]/80 border border-[#FF6B1A]/30 flex items-center justify-between gap-3">
             <div>
               <p class="text-xs font-bold text-slate-900 dark:text-white">Auto Kirim WhatsApp</p>
               <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/70">Munculkan tautan kirim WA otomatis setelah simpan data</p>
             </div>
-            <button type="button" onclick="toggleAutoWA()" id="btnAutoWA" class="cursor-pointer px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 flex items-center gap-1.5 hover:bg-[#0078F4]/25 active:scale-95 transition-all shrink-0">
-              <span id="dotAutoWA" class="w-2 h-2 rounded-full bg-[#00FF00] shadow-[0_0_8px_#00FF00]"></span>
+            <button type="button" onclick="toggleAutoWA()" id="btnAutoWA" class="cursor-pointer px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 flex items-center gap-1.5 hover:bg-[#FF6B1A]/25 active:scale-95 transition-all shrink-0">
+              <span id="dotAutoWA" class="w-2 h-2 rounded-full bg-[#22C55E] shadow-[0_0_8px_#22C55E]"></span>
               <span>Auto WA: ON</span>
             </button>
           </div>
 
-          <div class="relative h-28 rounded-xl overflow-hidden border border-[#0078F4]/35 bg-slate-200/60 dark:bg-[#0A0918]">
+          <div class="relative h-28 rounded-xl overflow-hidden border border-[#FF6B1A]/35 bg-slate-200/60 dark:bg-[#0A0918]">
             <img id="bg-mini-preview-img" src="" alt="Preview Background" class="hidden w-full h-full object-cover">
             <video id="bg-mini-preview-video" autoplay loop muted playsinline class="hidden w-full h-full object-cover"></video>
             <canvas id="bg-mini-preview-canvas" class="hidden w-full h-full"></canvas>
@@ -1907,16 +1949,16 @@
               <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/70 mt-0.5">Pilih Live Wallpaper atau unggah Foto, GIF, atau Video</p>
             </div>
             <div id="bg-mini-preview-overlay" class="absolute inset-0 pointer-events-none"></div>
-            <div class="absolute inset-x-3 bottom-2.5 px-3 py-1.5 rounded-xl bg-white/70 dark:bg-[#0B0A18]/80 backdrop-blur-md border border-[#0078F4]/35 flex items-center justify-between">
+            <div class="absolute inset-x-3 bottom-2.5 px-3 py-1.5 rounded-xl bg-white/70 dark:bg-[#0B0A18]/80 backdrop-blur-md border border-[#FF6B1A]/35 flex items-center justify-between">
               <span class="text-[11px] font-bold text-slate-900 dark:text-white">Spatial Glass</span>
-              <span id="bg-mode-indicator" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#0078F4]/20 text-[#0078F4] dark:text-[#00FFFF]">Malam</span>
+              <span id="bg-mode-indicator" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FF6B1A]/20 text-[#FF6B1A] dark:text-[#FF7A2F]">Malam</span>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700 dark:text-[#E0E0E0]">Live Wallpaper Bawaan</span>
-              <span class="text-[10px] font-semibold text-[#0078F4] dark:text-[#00FFFF]">Animasi Real-Time</span>
+              <span class="text-[10px] font-semibold text-[#FF6B1A] dark:text-[#FF7A2F]">Animasi Real-Time</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5" id="livePresetButtons">
               <button type="button" data-live-preset="none" onclick="setLiveWallpaperPreset('none')" class="cursor-pointer py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all">Default</button>
@@ -1929,10 +1971,10 @@
 
           <div class="grid grid-cols-2 gap-2.5">
             <input type="file" id="inputBgFile" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" onchange="handleBgUpload(this)">
-            <button type="button" onclick="document.getElementById('inputBgFile').click()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 shadow-sm active:scale-98 transition-all">
+            <button type="button" onclick="document.getElementById('inputBgFile').click()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 shadow-sm active:scale-98 transition-all">
               Unggah Foto / Video
             </button>
-            <button type="button" onclick="hapusBgCustom()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-rose-600 dark:text-[#FF00FF] bg-[#FF00FF]/10 border border-[#FF00FF]/35 active:scale-98 transition-all">
+            <button type="button" onclick="hapusBgCustom()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-rose-600 dark:text-[#FF6B1A] bg-[#FF6B1A]/10 border border-[#FF6B1A]/35 active:scale-98 transition-all">
               Hapus Media
             </button>
           </div>
@@ -1940,7 +1982,7 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-700 dark:text-[#E0E0E0]">Mode Ukuran Gambar</span>
             <div class="inline-flex rounded-xl bg-slate-200/60 dark:bg-white/10 p-0.5">
-              <button type="button" id="btn-bg-fit-cover" onclick="setBgFit('cover')" class="cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0078F4] text-white transition-all">Penuh (Cover)</button>
+              <button type="button" id="btn-bg-fit-cover" onclick="setBgFit('cover')" class="cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#FF6B1A] text-white transition-all">Penuh (Cover)</button>
               <button type="button" id="btn-bg-fit-contain" onclick="setBgFit('contain')" class="cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all">Utuh (Contain)</button>
             </div>
           </div>
@@ -1949,7 +1991,7 @@
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Zoom / Skala</span>
-                <span id="lbl-bg-scale" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">100%</span>
+                <span id="lbl-bg-scale" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">100%</span>
               </div>
               <input type="range" id="rng-bg-scale" min="100" max="220" value="100" oninput="updateBgSetting('scale', this.value)" class="w-full glass-range">
             </div>
@@ -1958,14 +2000,14 @@
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Posisi X</span>
-                  <span id="lbl-bg-posX" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">50%</span>
+                  <span id="lbl-bg-posX" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">50%</span>
                 </div>
                 <input type="range" id="rng-bg-posX" min="0" max="100" value="50" oninput="updateBgSetting('posX', this.value)" class="w-full glass-range">
               </div>
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Posisi Y</span>
-                  <span id="lbl-bg-posY" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">50%</span>
+                  <span id="lbl-bg-posY" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">50%</span>
                 </div>
                 <input type="range" id="rng-bg-posY" min="0" max="100" value="50" oninput="updateBgSetting('posY', this.value)" class="w-full glass-range">
               </div>
@@ -1974,7 +2016,7 @@
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Blur Latar Belakang</span>
-                <span id="lbl-bg-blur" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">0 px</span>
+                <span id="lbl-bg-blur" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">0 px</span>
               </div>
               <input type="range" id="rng-bg-blur" min="0" max="30" value="0" oninput="updateBgSetting('blur', this.value)" class="w-full glass-range">
             </div>
@@ -1982,7 +2024,7 @@
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Lapisan Kontras</span>
-                <span id="lbl-bg-dim" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">25%</span>
+                <span id="lbl-bg-dim" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">25%</span>
               </div>
               <input type="range" id="rng-bg-dim" min="0" max="85" value="25" oninput="updateBgSetting('dim', this.value)" class="w-full glass-range">
             </div>
@@ -1990,7 +2032,7 @@
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Kejelasan Kaca (Opasitas)</span>
-                <span id="lbl-bg-glassAlpha" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">58%</span>
+                <span id="lbl-bg-glassAlpha" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">58%</span>
               </div>
               <input type="range" id="rng-bg-glassAlpha" min="25" max="90" value="58" oninput="updateBgSetting('glassAlpha', this.value)" class="w-full glass-range">
             </div>
@@ -2002,14 +2044,14 @@
                   <p class="text-xs font-bold text-slate-900 dark:text-white">Aurora Glow Saldo</p>
                   <p class="text-[10px] text-slate-500 dark:text-[#E0E0E0]/70">Cahaya tepi pada Main Balance Card</p>
                 </div>
-                <button type="button" id="btnAuroraToggle" onclick="toggleAuroraGlow()" class="cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold bg-[#0078F4]/20 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/40 transition-all">
+                <button type="button" id="btnAuroraToggle" onclick="toggleAuroraGlow()" class="cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold bg-[#FF6B1A]/20 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/40 transition-all">
                   Aurora: ON
                 </button>
               </div>
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-slate-700 dark:text-[#E0E0E0]">Intensitas Aurora Glow</span>
-                  <span id="lbl-bg-auroraIntensity" class="font-bold text-[#0078F4] dark:text-[#00FFFF] font-mono-num">85%</span>
+                  <span id="lbl-bg-auroraIntensity" class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] font-mono-num">85%</span>
                 </div>
                 <input type="range" id="rng-bg-auroraIntensity" min="0" max="100" value="85" oninput="updateBgSetting('auroraIntensity', this.value)" class="w-full glass-range">
               </div>
@@ -2027,7 +2069,7 @@
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label for="selectFontFamily" class="block text-[11px] font-medium text-slate-600 dark:text-[#E0E0E0]/80 mb-1">Jenis Font</label>
-                  <select id="selectFontFamily" onchange="setFontFamily(this.value)" class="w-full rounded-xl px-2.5 py-2 text-xs font-semibold bg-white/70 dark:bg-[#0B0A18]/90 text-slate-900 dark:text-white border border-slate-300/70 dark:border-[#0078F4]/35">
+                  <select id="selectFontFamily" onchange="setFontFamily(this.value)" class="w-full rounded-xl px-2.5 py-2 text-xs font-semibold bg-white/70 dark:bg-[#0B0A18]/90 text-slate-900 dark:text-white border border-slate-300/70 dark:border-[#FF6B1A]/35">
                     <option value="Inter">Inter (Default)</option>
                     <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
                     <option value="Space Grotesk">Space Grotesk</option>
@@ -2037,7 +2079,7 @@
                 </div>
                 <div>
                   <label for="selectFontWeight" class="block text-[11px] font-medium text-slate-600 dark:text-[#E0E0E0]/80 mb-1">Ketebalan Font</label>
-                  <select id="selectFontWeight" onchange="setFontWeight(this.value)" class="w-full rounded-xl px-2.5 py-2 text-xs font-semibold bg-white/70 dark:bg-[#0B0A18]/90 text-slate-900 dark:text-white border border-slate-300/70 dark:border-[#0078F4]/35">
+                  <select id="selectFontWeight" onchange="setFontWeight(this.value)" class="w-full rounded-xl px-2.5 py-2 text-xs font-semibold bg-white/70 dark:bg-[#0B0A18]/90 text-slate-900 dark:text-white border border-slate-300/70 dark:border-[#FF6B1A]/35">
                     <option value="400">Regular (400)</option>
                     <option value="500">Medium (500)</option>
                     <option value="600">SemiBold (600)</option>
@@ -2049,13 +2091,13 @@
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-[11px] font-medium text-slate-600 dark:text-[#E0E0E0]/80">Warna Font</span>
-                  <button type="button" onclick="setFontColor('auto')" class="cursor-pointer text-[10px] font-bold text-[#0078F4] dark:text-[#00FFFF] hover:underline">Reset Otomatis</button>
+                  <button type="button" onclick="setFontColor('auto')" class="cursor-pointer text-[10px] font-bold text-[#FF6B1A] dark:text-[#FF7A2F] hover:underline">Reset Otomatis</button>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <button type="button" onclick="setFontColor('auto')" data-font-color="auto" class="cursor-pointer px-2.5 py-1 rounded-lg text-[10px] font-bold border border-slate-300/70 dark:border-white/20 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white">Auto</button>
                   <button type="button" onclick="setFontColor('#FFFFFF')" data-font-color="#FFFFFF" class="cursor-pointer w-7 h-7 rounded-full border-2 border-white/50 bg-[#FFFFFF]" title="Putih"></button>
                   <button type="button" onclick="setFontColor('#E0E0E0')" data-font-color="#E0E0E0" class="cursor-pointer w-7 h-7 rounded-full border-2 border-white/40 bg-[#E0E0E0]" title="Abu Terang"></button>
-                  <button type="button" onclick="setFontColor('#00FFFF')" data-font-color="#00FFFF" class="cursor-pointer w-7 h-7 rounded-full border-2 border-white/40 bg-[#00FFFF]" title="Cyan VR"></button>
+                  <button type="button" onclick="setFontColor('#FF7A2F')" data-font-color="#FF7A2F" class="cursor-pointer w-7 h-7 rounded-full border-2 border-white/40 bg-[#FF7A2F]" title="Cyan VR"></button>
                   <button type="button" onclick="setFontColor('#60A5FA')" data-font-color="#60A5FA" class="cursor-pointer w-7 h-7 rounded-full border-2 border-white/40 bg-[#60A5FA]" title="Biru Sosial"></button>
                   <button type="button" onclick="setFontColor('#0F172A')" data-font-color="#0F172A" class="cursor-pointer w-7 h-7 rounded-full border-2 border-slate-400 bg-[#0F172A]" title="Hitam Slate"></button>
                   <input type="color" id="inputFontColorPicker" value="#FFFFFF" oninput="setFontColor(this.value)" class="cursor-pointer w-8 h-7 rounded-lg border border-slate-300/60 dark:border-white/20 bg-transparent p-0" title="Pilih Warna Kustom">
@@ -2071,7 +2113,7 @@
       </div>
 
       <div class="px-5 py-3 border-t border-slate-200/50 dark:border-white/10 flex justify-end shrink-0">
-        <button type="button" onclick="closeSettingsModal()" class="cursor-pointer py-2 px-5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 active:scale-98 transition-all">
+        <button type="button" onclick="closeSettingsModal()" class="cursor-pointer py-2 px-5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 active:scale-98 transition-all">
           Selesai
         </button>
       </div>
@@ -2088,7 +2130,7 @@
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Arsip Periode Lama</h3>
           <p class="text-[11px] text-slate-500 dark:text-[#E0E0E0]/75">Riwayat absensi & gaji periode sebelumnya yang tersimpan</p>
         </div>
-        <button type="button" onclick="closeArsipPeriodeModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#0078F4] hover:text-white transition-all">
+        <button type="button" onclick="closeArsipPeriodeModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#FF6B1A] hover:text-white transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -2104,9 +2146,9 @@
       <div class="px-5 py-4 border-b border-slate-200/50 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
         <div>
           <h3 id="printNotaTitle" class="text-sm font-bold text-slate-900 dark:text-white">Cetak Nota Thermal / PrintManager</h3>
-          <p id="printNotaSubtitle" class="text-[11px] text-[#0078F4] dark:text-[#00FFFF] font-medium">Struk Operasional Ompreng</p>
+          <p id="printNotaSubtitle" class="text-[11px] text-[#FF6B1A] dark:text-[#FF7A2F] font-medium">Struk Operasional Ompreng</p>
         </div>
-        <button type="button" onclick="closePrintNotaModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#0078F4] hover:text-white transition-all">
+        <button type="button" onclick="closePrintNotaModal()" aria-label="Tutup" class="cursor-pointer w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center hover:bg-[#FF6B1A] hover:text-white transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -2114,16 +2156,16 @@
       <div class="flex-1 overflow-y-auto p-5 space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-white/10 p-0.5">
-            <button type="button" id="btnPaper58" onclick="setThermalWidth(32)" class="cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0078F4] text-white transition-all">Thermal 58mm</button>
+            <button type="button" id="btnPaper58" onclick="setThermalWidth(32)" class="cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#FF6B1A] text-white transition-all">Thermal 58mm</button>
             <button type="button" id="btnPaper80" onclick="setThermalWidth(48)" class="cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all">Thermal 80mm</button>
           </div>
-          <button type="button" onclick="togglePrintArchitectureInfo()" class="cursor-pointer text-[11px] font-semibold text-[#0078F4] dark:text-[#00FFFF] hover:underline">
+          <button type="button" onclick="togglePrintArchitectureInfo()" class="cursor-pointer text-[11px] font-semibold text-[#FF6B1A] dark:text-[#FF7A2F] hover:underline">
             Cara Kerja Cetak Nota
           </button>
         </div>
 
-        <div id="printArchitectureInfo" class="hidden p-3.5 rounded-xl bg-[#0078F4]/10 border border-[#0078F4]/30 text-[11px] text-slate-700 dark:text-[#E0E0E0] space-y-1.5 leading-relaxed">
-          <p class="font-bold text-[#0078F4] dark:text-[#00FFFF]">Alur Kerja Pencetakan Aplikasi:</p>
+        <div id="printArchitectureInfo" class="hidden p-3.5 rounded-xl bg-[#FF6B1A]/10 border border-[#FF6B1A]/30 text-[11px] text-slate-700 dark:text-[#E0E0E0] space-y-1.5 leading-relaxed">
+          <p class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F]">Alur Kerja Pencetakan Aplikasi:</p>
           <p><strong>1. Jalur Thermal (ESC/POS):</strong> Data transaksi diterjemahkan menjadi byte perintah mesin ESC/POS (<code>ESC @</code>, <code>ESC a</code>, <code>ESC E</code>, <code>GS V</code>) dan dikirim via <strong>Bluetooth (BLE/SPP)</strong>, <strong>USB OTG / Kabel</strong>, atau jembatan Android <strong>RawBT</strong> ke printer thermal 58/80mm.</p>
           <p><strong>2. Jalur Sistem / PrintManager:</strong> Untuk printer biasa seperti <strong>Epson EcoTank</strong> atau cetak dokumen <strong>F4 PDF</strong>, aplikasi tetap menggunakan <strong>PrintManager bawaan Android / Sistem</strong> melalui dialog cetak sistem atau generator PDF F4.</p>
         </div>
@@ -2138,15 +2180,15 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="printThermalBluetooth()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] hover:opacity-90 transition-all flex items-center justify-center gap-1.5">
+          <button type="button" onclick="printThermalBluetooth()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] hover:opacity-90 transition-all flex items-center justify-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"></path></svg>
             <span>Bluetooth ESC/POS</span>
           </button>
-          <button type="button" onclick="printThermalUSB()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-slate-800 dark:text-white bg-slate-200/80 dark:bg-white/10 hover:bg-[#0078F4]/20 border border-slate-300/60 dark:border-white/15 transition-all flex items-center justify-center gap-1.5">
+          <button type="button" onclick="printThermalUSB()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-slate-800 dark:text-white bg-slate-200/80 dark:bg-white/10 hover:bg-[#FF6B1A]/20 border border-slate-300/60 dark:border-white/15 transition-all flex items-center justify-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v14m0 0l-4-4m4 4l4-4M5 20h14"></path></svg>
             <span>USB / Kabel</span>
           </button>
-          <button type="button" onclick="printThermalRawBT()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-[#0078F4] dark:text-[#00FFFF] bg-[#0078F4]/15 border border-[#0078F4]/35 hover:bg-[#0078F4]/25 transition-all">
+          <button type="button" onclick="printThermalRawBT()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-[#FF6B1A] dark:text-[#FF7A2F] bg-[#FF6B1A]/15 border border-[#FF6B1A]/35 hover:bg-[#FF6B1A]/25 transition-all">
             RawBT (Android)
           </button>
           <button type="button" onclick="printSystemPrintManager()" class="cursor-pointer py-2.5 px-3 rounded-xl text-xs font-bold text-slate-800 dark:text-white bg-slate-200/80 dark:bg-white/10 hover:bg-slate-300/80 dark:hover:bg-white/15 border border-slate-300/60 dark:border-white/15 transition-all">
@@ -2168,7 +2210,7 @@
   <!-- ===================================================================== -->
   <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="glass-modal-panel rounded-2xl px-5 py-4 shadow-xl flex items-center gap-3.5 max-w-xs w-full">
-      <div class="w-7 h-7 border-4 border-[#0078F4]/30 border-t-[#0078F4] rounded-full animate-spin shrink-0"></div>
+      <div class="w-7 h-7 border-4 border-[#FF6B1A]/30 border-t-[#FF6B1A] rounded-full animate-spin shrink-0"></div>
       <div>
         <p id="loading-title" class="text-sm font-bold text-slate-900 dark:text-white">Memproses...</p>
         <p id="loading-subtitle" class="text-xs text-slate-500 dark:text-[#E0E0E0]/75 mt-0.5">Mohon tunggu sebentar</p>
@@ -2194,8 +2236,8 @@
       if (!toast || !msgEl || !dotEl) return;
       msgEl.textContent = msg;
       dotEl.className = type === "error"
-        ? "w-2 h-2 rounded-full bg-[#FF00FF] shrink-0"
-        : "w-2 h-2 rounded-full bg-[#00FF00] shrink-0";
+        ? "w-2 h-2 rounded-full bg-[#FF6B1A] shrink-0"
+        : "w-2 h-2 rounded-full bg-[#22C55E] shrink-0";
       toast.classList.remove("hidden");
       if (appToastTimer) clearTimeout(appToastTimer);
       appToastTimer = setTimeout(() => toast.classList.add("hidden"), 4200);
@@ -2222,7 +2264,7 @@
       auroraEnabled: true,
       auroraIntensity: 85,
       auroraPalette: "cyber",
-      fontFamily: "Inter",
+      fontFamily: "Plus Jakarta Sans",
       fontWeight: "400",
       fontColor: "auto"
     };
@@ -2300,7 +2342,7 @@
             vx: (Math.random() - 0.5) * 0.0012,
             vy: (Math.random() - 0.5) * 0.0012,
             r: Math.random() * 2.2 + 0.8,
-            hue: i % 3 === 0 ? "#00FFFF" : (i % 3 === 1 ? "#0078F4" : "#FF00FF")
+            hue: i % 3 === 0 ? "#FF7A2F" : (i % 3 === 1 ? "#FF6B1A" : "#FF6B1A")
           });
         }
       }
@@ -2385,7 +2427,7 @@
             const chars = "01OMPRENGVR#$*";
             for (let i = 0; i < cols; i++) {
               const ch = chars[Math.floor(Math.random() * chars.length)];
-              ctx.fillStyle = i % 4 === 0 ? "#00FFFF" : (i % 3 === 0 ? "#00FF00" : "#0078F4");
+              ctx.fillStyle = i % 4 === 0 ? "#FF7A2F" : (i % 3 === 0 ? "#22C55E" : "#FF6B1A");
               ctx.fillText(ch, i * fontSize, liveMatrixDrops[i] * fontSize);
               if (!isMini || Math.random() > 0.3) {
                 if (liveMatrixDrops[i] * fontSize > H && Math.random() > 0.975) liveMatrixDrops[i] = 0;
@@ -2549,18 +2591,18 @@
         const p = btn.getAttribute("data-live-preset");
         const active = hasLive ? p === bgConfig.livePreset : (!hasImage && !hasVideo && p === "none");
         btn.className = active
-          ? "cursor-pointer py-1.5 px-2 rounded-lg text-[11px] font-bold border border-[#00FFFF] bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white shadow-sm transition-all"
-          : "cursor-pointer py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/70 dark:bg-white/5 text-slate-700 dark:text-[#E0E0E0] hover:border-[#0078F4] transition-all";
+          ? "cursor-pointer py-1.5 px-2 rounded-lg text-[11px] font-bold border border-[#FF7A2F] bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white shadow-sm transition-all"
+          : "cursor-pointer py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/70 dark:bg-white/5 text-slate-700 dark:text-[#E0E0E0] hover:border-[#FF6B1A] transition-all";
       });
 
       const btnCover = document.getElementById("btn-bg-fit-cover");
       const btnContain = document.getElementById("btn-bg-fit-contain");
       if (btnCover && btnContain) {
         if (bgConfig.fit === "contain") {
-          btnContain.className = "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0078F4] text-white transition-all";
+          btnContain.className = "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#FF6B1A] text-white transition-all";
           btnCover.className = "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all";
         } else {
-          btnCover.className = "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0078F4] text-white transition-all";
+          btnCover.className = "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#FF6B1A] text-white transition-all";
           btnContain.className = "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all";
         }
       }
@@ -2583,10 +2625,10 @@
 
       // Aurora Glow pada Main Balance Card
       const auroraPalettes = {
-        cyber: ["#00FFFF", "#0078F4", "#FF00FF", "#3A0CA3"],
-        emerald: ["#00FF87", "#00FFFF", "#0078F4", "#065F46"],
-        sunset: ["#FF00FF", "#F59E0B", "#EC4899", "#3A0CA3"],
-        ice: ["#FFFFFF", "#00FFFF", "#60A5FA", "#1E3A8A"]
+        cyber: ["#FF7A2F", "#FF6B1A", "#FF6B1A", "#EA580C"],
+        emerald: ["#00FF87", "#FF7A2F", "#FF6B1A", "#065F46"],
+        sunset: ["#FF6B1A", "#F59E0B", "#EC4899", "#EA580C"],
+        ice: ["#FFFFFF", "#FF7A2F", "#60A5FA", "#1E3A8A"]
       };
       const pal = auroraPalettes[bgConfig.auroraPalette] || auroraPalettes.cyber;
       document.documentElement.style.setProperty("--aurora-c1", pal[0]);
@@ -2602,7 +2644,7 @@
       if (btnAurora) {
         btnAurora.textContent = bgConfig.auroraEnabled ? "Aurora: ON" : "Aurora: OFF";
         btnAurora.className = bgConfig.auroraEnabled
-          ? "cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold bg-[#0078F4]/20 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/40 transition-all"
+          ? "cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold bg-[#FF6B1A]/20 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/40 transition-all"
           : "cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-[#E0E0E0]/70 border border-slate-300 dark:border-white/15 transition-all";
       }
 
@@ -2610,12 +2652,12 @@
         const p = btn.getAttribute("data-aurora-palette");
         const active = p === (bgConfig.auroraPalette || "cyber");
         btn.className = active
-          ? "cursor-pointer py-1.5 px-2 rounded-lg text-[10px] font-bold border border-[#00FFFF] bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white transition-all"
+          ? "cursor-pointer py-1.5 px-2 rounded-lg text-[10px] font-bold border border-[#FF7A2F] bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white transition-all"
           : "cursor-pointer py-1.5 px-2 rounded-lg text-[10px] font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/70 dark:bg-white/5 text-slate-700 dark:text-[#E0E0E0] transition-all";
       });
 
       // Tipografi: Font Family, Ketebalan, Warna
-      const chosenFont = bgConfig.fontFamily || "Inter";
+      const chosenFont = bgConfig.fontFamily || "Plus Jakarta Sans";
       const fontStack = chosenFont === "JetBrains Mono"
         ? `"JetBrains Mono", monospace`
         : `"${chosenFont}", "Inter", sans-serif`;
@@ -2643,7 +2685,7 @@
       document.querySelectorAll("[data-font-color]").forEach(btn => {
         const val = btn.getAttribute("data-font-color");
         const isActive = val.toLowerCase() === String(fColor).toLowerCase();
-        btn.style.outline = isActive ? "2px solid #00FFFF" : "none";
+        btn.style.outline = isActive ? "2px solid #FF7A2F" : "none";
         btn.style.outlineOffset = isActive ? "2px" : "0px";
       });
     }
@@ -2900,8 +2942,8 @@
       }
       if (activeBtn) {
         activeBtn.className = group === "limbah"
-          ? "cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white shadow-2xs transition-all"
-          : "cursor-pointer py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white shadow-2xs transition-all";
+          ? "cursor-pointer py-2 px-1 text-[11px] font-bold rounded-xl bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white shadow-2xs transition-all"
+          : "cursor-pointer py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white shadow-2xs transition-all";
       }
     }
 
@@ -3101,38 +3143,38 @@
       {
         id: "cyber_bot",
         label: "Cyber",
-        bg: "linear-gradient(135deg,#0078F4,#3A0CA3)",
-        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.9"><rect x="7" y="10" width="22" height="17" rx="6" fill="rgba(0,255,255,0.18)" stroke="#00FFFF"/><circle cx="13.5" cy="18" r="2" fill="#00FFFF" stroke="none"/><circle cx="22.5" cy="18" r="2" fill="#00FFFF" stroke="none"/><path stroke-linecap="round" d="M14 23h8M18 6v4"/><circle cx="18" cy="5.5" r="1.5" fill="#FF00FF" stroke="none"/></svg>`
+        bg: "linear-gradient(135deg,#FF6B1A,#EA580C)",
+        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.9"><rect x="7" y="10" width="22" height="17" rx="6" fill="rgba(0,255,255,0.18)" stroke="#FF7A2F"/><circle cx="13.5" cy="18" r="2" fill="#FF7A2F" stroke="none"/><circle cx="22.5" cy="18" r="2" fill="#FF7A2F" stroke="none"/><path stroke-linecap="round" d="M14 23h8M18 6v4"/><circle cx="18" cy="5.5" r="1.5" fill="#FF6B1A" stroke="none"/></svg>`
       },
       {
         id: "vr_visor",
         label: "Visor",
-        bg: "linear-gradient(135deg,#0F172A,#0078F4)",
-        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.9"><circle cx="18" cy="14" r="6" stroke="#E0E0E0"/><rect x="10" y="11" width="16" height="6.5" rx="3" fill="rgba(0,255,255,0.35)" stroke="#00FFFF"/><path stroke-linecap="round" d="M8 30c1.5-5.5 5.2-8 10-8s8.5 2.5 10 8" stroke="#00FFFF"/></svg>`
+        bg: "linear-gradient(135deg,#0F172A,#FF6B1A)",
+        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.9"><circle cx="18" cy="14" r="6" stroke="#E0E0E0"/><rect x="10" y="11" width="16" height="6.5" rx="3" fill="rgba(0,255,255,0.35)" stroke="#FF7A2F"/><path stroke-linecap="round" d="M8 30c1.5-5.5 5.2-8 10-8s8.5 2.5 10 8" stroke="#FF7A2F"/></svg>`
       },
       {
         id: "astro",
         label: "Astro",
-        bg: "linear-gradient(135deg,#3A0CA3,#FF00FF)",
-        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.8"><circle cx="18" cy="17" r="9.5" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF"/><ellipse cx="18" cy="16.5" rx="6" ry="4.2" fill="rgba(0,255,255,0.35)" stroke="#00FFFF"/><path stroke-linecap="round" d="M12 28.5c2-2 10-2 12 0"/></svg>`
+        bg: "linear-gradient(135deg,#EA580C,#FF6B1A)",
+        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.8"><circle cx="18" cy="17" r="9.5" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF"/><ellipse cx="18" cy="16.5" rx="6" ry="4.2" fill="rgba(0,255,255,0.35)" stroke="#FF7A2F"/><path stroke-linecap="round" d="M12 28.5c2-2 10-2 12 0"/></svg>`
       },
       {
         id: "neon_fox",
         label: "Fox",
         bg: "linear-gradient(135deg,#1E1B4B,#0284C7)",
-        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#00FFFF" stroke-width="1.8"><path stroke-linejoin="round" fill="rgba(0,255,255,0.16)" d="M8 9l6 4h8l6-4-2 12-8 7-8-7-2-12z"/><circle cx="14" cy="18" r="1.5" fill="#FFFFFF" stroke="none"/><circle cx="22" cy="18" r="1.5" fill="#FFFFFF" stroke="none"/><path stroke-linecap="round" d="M16.5 23l1.5 1.5L19.5 23" stroke="#FF00FF"/></svg>`
+        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FF7A2F" stroke-width="1.8"><path stroke-linejoin="round" fill="rgba(0,255,255,0.16)" d="M8 9l6 4h8l6-4-2 12-8 7-8-7-2-12z"/><circle cx="14" cy="18" r="1.5" fill="#FFFFFF" stroke="none"/><circle cx="22" cy="18" r="1.5" fill="#FFFFFF" stroke="none"/><path stroke-linecap="round" d="M16.5 23l1.5 1.5L19.5 23" stroke="#FF6B1A"/></svg>`
       },
       {
         id: "holo_orb",
         label: "Orb",
-        bg: "linear-gradient(135deg,#064E3B,#0078F4)",
-        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#00FF87" stroke-width="1.8"><circle cx="18" cy="18" r="9.5" fill="rgba(0,255,135,0.15)"/><ellipse cx="18" cy="18" rx="9.5" ry="4" stroke="#00FFFF"/><ellipse cx="18" cy="18" rx="4" ry="9.5" stroke="#FFFFFF"/></svg>`
+        bg: "linear-gradient(135deg,#064E3B,#FF6B1A)",
+        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#00FF87" stroke-width="1.8"><circle cx="18" cy="18" r="9.5" fill="rgba(0,255,135,0.15)"/><ellipse cx="18" cy="18" rx="9.5" ry="4" stroke="#FF7A2F"/><ellipse cx="18" cy="18" rx="4" ry="9.5" stroke="#FFFFFF"/></svg>`
       },
       {
         id: "shield_pj",
         label: "Shield",
-        bg: "linear-gradient(135deg,#0078F4,#00FFFF)",
-        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path stroke-linejoin="round" fill="rgba(10,9,24,0.35)" d="M18 6l9 3.8v7.4c0 6-3.8 10.7-9 12.8-5.2-2.1-9-6.8-9-12.8V9.8L18 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 18.2l2.8 2.8 5.2-5.5" stroke="#00FF00"/></svg>`
+        bg: "linear-gradient(135deg,#FF6B1A,#FF7A2F)",
+        svg: `<svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path stroke-linejoin="round" fill="rgba(10,9,24,0.35)" d="M18 6l9 3.8v7.4c0 6-3.8 10.7-9 12.8-5.2-2.1-9-6.8-9-12.8V9.8L18 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 18.2l2.8 2.8 5.2-5.5" stroke="#22C55E"/></svg>`
       }
     ];
 
@@ -3184,7 +3226,7 @@
           const isSelected = activeType === "preset" && activePreset === a.id;
           return `
             <button type="button" onclick="selectProfileAvatar('preset', '${a.id}')" title="${a.label}"
-              class="cursor-pointer flex flex-col items-center gap-1 p-1.5 rounded-xl border transition-all ${isSelected ? "border-[#00FFFF] bg-[#0078F4]/20 shadow-[0_0_12px_rgba(0,255,255,0.35)] scale-105" : "border-slate-300/60 dark:border-white/15 bg-white/50 dark:bg-white/5 hover:border-[#0078F4]"}">
+              class="cursor-pointer flex flex-col items-center gap-1 p-1.5 rounded-xl border transition-all ${isSelected ? "border-[#FF7A2F] bg-[#FF6B1A]/20 shadow-[0_0_12px_rgba(0,255,255,0.35)] scale-105" : "border-slate-300/60 dark:border-white/15 bg-white/50 dark:bg-white/5 hover:border-[#FF6B1A]"}">
               <div class="w-9 h-9 rounded-full flex items-center justify-center overflow-hidden" style="background:${a.bg}">${a.svg}</div>
               <span class="text-[9px] font-bold text-slate-700 dark:text-[#E0E0E0]">${a.label}</span>
             </button>
@@ -3263,8 +3305,8 @@
       const dot = document.getElementById("dotAutoWA");
       if (!btn || !dot) return;
       if (autoWA) {
-        btn.className = "cursor-pointer px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 flex items-center gap-1.5 hover:bg-[#0078F4]/25 active:scale-95 transition-all shrink-0";
-        dot.className = "w-2 h-2 rounded-full bg-[#00FF00] shadow-[0_0_8px_#00FF00]";
+        btn.className = "cursor-pointer px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 flex items-center gap-1.5 hover:bg-[#FF6B1A]/25 active:scale-95 transition-all shrink-0";
+        dot.className = "w-2 h-2 rounded-full bg-[#22C55E] shadow-[0_0_8px_#22C55E]";
         btn.querySelector("span:last-child").innerText = "Auto WA: ON";
       } else {
         btn.className = "cursor-pointer px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-[#E0E0E0]/75 border border-slate-300 dark:border-white/15 flex items-center gap-1.5 active:scale-95 transition-all shrink-0";
@@ -3296,7 +3338,7 @@
         if (p) p.classList.toggle("hidden", t !== tabName);
         if (b) {
           b.className = t === tabName
-            ? "cursor-pointer py-1.5 text-[11px] font-bold rounded-lg bg-gradient-to-r from-[#0078F4] to-[#3A0CA3] text-white transition-all"
+            ? "cursor-pointer py-1.5 text-[11px] font-bold rounded-lg bg-gradient-to-r from-[#FF6B1A] to-[#EA580C] text-white transition-all"
             : "cursor-pointer py-1.5 text-[11px] font-bold rounded-lg text-slate-600 dark:text-[#E0E0E0]/75 transition-all";
         }
       });
@@ -3320,12 +3362,12 @@
           <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-100/80 dark:bg-[#1d212c] border border-slate-200 dark:border-white/10">
             <span class="text-[11px] font-mono-num font-bold text-slate-400 w-5 text-center">${idx + 1}</span>
             <input type="text" data-set-rel-name="${idx}" value="${escapeHTML(r.label)}" class="flex-1 min-w-0 px-2.5 py-1.5 bg-white dark:bg-[#0D0B20] border rounded-lg text-xs font-semibold text-slate-900 dark:text-white">
-            <select data-set-rel-kat="${idx}" class="px-2 py-1.5 bg-white dark:bg-[#0D0B20] border rounded-lg text-[11px] font-semibold text-slate-700 dark:text-[#00FFFF]">
+            <select data-set-rel-kat="${idx}" class="px-2 py-1.5 bg-white dark:bg-[#0D0B20] border rounded-lg text-[11px] font-semibold text-slate-700 dark:text-[#FF7A2F]">
               <option value="terdata" ${r.kategori === "terdata" ? "selected" : ""}>Terdata</option>
               <option value="tidak_terdata" ${r.kategori === "tidak_terdata" ? "selected" : ""}>Tdk Terdata</option>
               <option value="non_gaji" ${r.kategori === "non_gaji" ? "selected" : ""}>Non-Gaji</option>
             </select>
-            <button type="button" onclick="hapusRelawanSetting(${idx})" class="cursor-pointer w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-[#FF00FF] flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all" title="Hapus">
+            <button type="button" onclick="hapusRelawanSetting(${idx})" class="cursor-pointer w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-[#FF6B1A] flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all" title="Hapus">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
           </div>
@@ -3340,7 +3382,7 @@
           <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-100/80 dark:bg-[#1d212c] border border-slate-200 dark:border-white/10">
             <span class="text-[11px] font-mono-num font-bold text-slate-400 w-5 text-center">${idx + 1}</span>
             <input type="text" data-set-lim-name="${idx}" value="${escapeHTML(nama)}" class="flex-1 min-w-0 px-2.5 py-1.5 bg-white dark:bg-[#0D0B20] border rounded-lg text-xs font-semibold text-slate-900 dark:text-white">
-            <button type="button" onclick="hapusPengambilLimbahSetting(${idx})" class="cursor-pointer w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-[#FF00FF] flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all" title="Hapus">
+            <button type="button" onclick="hapusPengambilLimbahSetting(${idx})" class="cursor-pointer w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-[#FF6B1A] flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all" title="Hapus">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
           </div>
@@ -3515,6 +3557,17 @@
         const mm = bulanMap[textMatch[2]];
         const yyyy = Number(textMatch[3]);
         return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+      }
+
+      // Tangani format Date.toString() seperti "Thu Dec 03 2026 15:00:00 GMT+0700 (Waktu Indonesia Barat)"
+      if (/GMT|[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}/.test(str)) {
+        const parsed = new Date(str);
+        if (!isNaN(parsed.getTime())) {
+          const y = parsed.getFullYear();
+          const m = String(parsed.getMonth() + 1).padStart(2, "0");
+          const d = String(parsed.getDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        }
       }
 
       return str;
@@ -3838,41 +3891,200 @@
     }
 
     // ==================== RENDER 1: SALDO TERPADU ====================
+
+    // ==================== DARK EMBER UI WIDGETS (PROGRESS, BAR CHART, VOLUNTEERS, FILTER) ====================
+    let currentAnalyticsRange = "H";
+    let currentSaldoFilter = "all";
+
+    function animateCounterValue(el, targetValue, formatter = rp) {
+      if (!el) return;
+      const startVal = Number(el.dataset.lastVal || 0);
+      const endVal = Number(targetValue) || 0;
+      el.dataset.lastVal = String(endVal);
+      if (startVal === endVal) {
+        el.innerText = formatter(endVal);
+        return;
+      }
+      const duration = 520;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const cur = Math.round(startVal + (endVal - startVal) * eased);
+        el.innerText = formatter(cur);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function setAnalyticsRange(range) {
+      currentAnalyticsRange = range;
+      document.querySelectorAll("[data-chart-range]").forEach(btn => {
+        const active = btn.getAttribute("data-chart-range") === range;
+        btn.className = active
+          ? "cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-[#FF6B1A] text-white transition-all"
+          : "cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all";
+      });
+      renderEmberBarChart();
+    }
+
+    function formatShortChartDate(rawDate) {
+      const iso = normalizeDateISO(rawDate);
+      const dt = parseLocalDate(iso);
+      if (!dt) return String(rawDate || "-").slice(0, 6);
+      const bln = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      return `${String(dt.getDate()).padStart(2, "0")} ${bln[dt.getMonth()]}`;
+    }
+
+    function renderEmberBarChart() {
+      const container = document.getElementById("emberBarChart");
+      const metricEl = document.getElementById("chartTotalMetric");
+      if (!container) return;
+
+      const list = (appData && appData.limbah && appData.limbah.inputList) || [];
+      let bars = [];
+
+      if (list.length > 0) {
+        const recent = list.slice(0, 7).reverse();
+        bars = recent.map(item => ({
+          label: formatShortChartDate(item.tanggal),
+          val: Number(item.totalKg) || 0
+        }));
+      }
+      if (bars.length === 0) {
+        bars = [
+          { label: "Sen", val: 18 },
+          { label: "Sel", val: 24 },
+          { label: "Rab", val: 36 },
+          { label: "Kam", val: 28 },
+          { label: "Jum", val: 42 },
+          { label: "Sab", val: 22 }
+        ];
+      }
+
+      const totalKg = bars.reduce((s, b) => s + b.val, 0);
+      if (metricEl) metricEl.textContent = `${totalKg.toLocaleString("id-ID", { maximumFractionDigits: 2 })} KG`;
+
+      const maxVal = Math.max(10, Math.ceil(Math.max(...bars.map(b => b.val)) / 10) * 10);
+      const peakIdx = bars.reduce((best, b, i) => (b.val > bars[best].val ? i : best), 0);
+
+      const yAxisHTML = `
+        <div class="flex flex-col justify-between h-full pb-5 pr-2 text-[10px] font-medium text-slate-400 dark:text-[#9CA3AF] tabular-nums shrink-0">
+          <span>${maxVal}kg</span>
+          <span>${Math.round(maxVal * 0.66)}kg</span>
+          <span>${Math.round(maxVal * 0.33)}kg</span>
+          <span>0kg</span>
+        </div>
+      `;
+
+      const barsHTML = bars.map((b, idx) => {
+        const heightPct = Math.max(12, Math.round((b.val / maxVal) * 100));
+        const isPeak = idx === peakIdx;
+        return `
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group cursor-pointer min-w-0" title="${escapeHTML(b.label)}: ${b.val} KG">
+            <div class="w-3.5 sm:w-4 rounded-full transition-all duration-300 ${isPeak ? 'bg-[#FF6B1A] shadow-[0_0_14px_rgba(255,107,26,0.45)]' : 'bg-slate-200 dark:bg-[#2E2E32] group-hover:bg-[#FF6B1A]/60'}" style="height: ${heightPct}%;"></div>
+            <span class="text-[10px] font-medium text-slate-500 dark:text-[#9CA3AF] truncate max-w-full">${escapeHTML(b.label)}</span>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = yAxisHTML + `<div class="flex-1 flex items-end justify-between gap-2 h-full min-w-0">${barsHTML}</div>`;
+    }
+
+    function renderVolunteerAvatarStrip() {
+      const strip = document.getElementById("volunteerAvatarStrip");
+      if (!strip) return;
+      const list = ANGGOTA_TERDATA_WA.concat(ANGGOTA_TIDAK_TERDATA_WA);
+      strip.innerHTML = list.map((org, idx) => {
+        const firstName = (org.label || "").split(" ")[0] || "Tim";
+        const initials = (org.label || "TM").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+        const isHighlight = idx === 0;
+        return `
+          <button type="button" onclick="quickJump('absensi', 'gaji')" class="cursor-pointer flex flex-col items-center gap-1.5 shrink-0 group">
+            <span class="w-11 h-11 rounded-full flex items-center justify-center text-xs font-bold border transition-all group-hover:scale-105 ${isHighlight ? 'bg-[#FF6B1A]/20 border-[#FF6B1A] text-[#FF7A2F]' : 'bg-slate-100 dark:bg-[#262629] border-slate-200 dark:border-white/10 text-slate-700 dark:text-white'}">${escapeHTML(initials)}</span>
+            <span class="text-[11px] font-medium text-slate-600 dark:text-[#9CA3AF] max-w-[54px] truncate">${escapeHTML(firstName)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setSaldoFilter(filterType) {
+      currentSaldoFilter = filterType;
+      document.querySelectorAll("[data-saldo-filter]").forEach(btn => {
+        const active = btn.getAttribute("data-saldo-filter") === filterType;
+        btn.className = active
+          ? "cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FF6B1A] text-white shrink-0 transition-all"
+          : "cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#262629] text-slate-600 dark:text-[#9CA3AF] shrink-0 transition-all";
+      });
+      if (appData) renderSaldo();
+    }
+
     function renderSaldo() {
       const rows = appData.saldoTerpadu.rows || [];
       const sisaRow = rows.find(r => String(r.komponen).toUpperCase().includes("SISA SALDO")) || rows[rows.length - 1];
       if (sisaRow) {
-        document.getElementById("saldoSekarang").innerText = rp(sisaRow.netto);
-        document.getElementById("totalKasMasuk").innerText = rp(sisaRow.masuk);
-        document.getElementById("totalKasKeluar").innerText = rp(sisaRow.keluar);
+        animateCounterValue(document.getElementById("saldoSekarang"), sisaRow.netto);
+        animateCounterValue(document.getElementById("totalKasMasuk"), sisaRow.masuk);
+        animateCounterValue(document.getElementById("totalKasKeluar"), sisaRow.keluar);
+
+        const targetVal = Math.max(1, Number(sisaRow.masuk) || 1);
+        const sisaVal = Math.max(0, Number(sisaRow.netto) || 0);
+        const pct = Math.min(100, Math.max(0, Math.round((sisaVal / targetVal) * 100)));
+        const pFill = document.getElementById("budgetProgressBarFill");
+        const pSisaLbl = document.getElementById("progressSisaLabel");
+        const pTargetLbl = document.getElementById("progressTargetLabel");
+        const trendEl = document.getElementById("saldoTrendPct");
+        if (pFill) pFill.style.width = `${pct}%`;
+        if (pSisaLbl) pSisaLbl.innerText = rp(sisaVal);
+        if (pTargetLbl) pTargetLbl.innerText = rp(sisaRow.masuk);
+        if (trendEl) trendEl.innerText = `+${pct}%`;
       }
+
+      renderEmberBarChart();
+      renderVolunteerAvatarStrip();
 
       const listEl = document.getElementById("listKomponenSaldo");
       listEl.innerHTML = "";
-      rows.slice(0, -1).forEach(r => {
+      const filteredRows = rows.slice(0, -1).filter(r => {
+        const label = String(r.komponen || "").toLowerCase();
+        if (currentSaldoFilter === "masuk") return r.masuk > 0;
+        if (currentSaldoFilter === "keluar") return r.keluar > 0;
+        if (currentSaldoFilter === "gaji") return label.includes("gaji") || label.includes("absen");
+        if (currentSaldoFilter === "limbah") return label.includes("limbah");
+        if (currentSaldoFilter === "hutang") return label.includes("hutang") || label.includes("bon");
+        return true;
+      });
+      if (filteredRows.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 dark:text-[#9CA3AF] text-center py-5">Tidak ada rincian pada kategori ini.</p>`;
+      }
+      filteredRows.forEach(r => {
         const nilaiTampil = r.masuk > 0 ? `+${rp(r.masuk)}` : (r.keluar > 0 ? `-${rp(r.keluar)}` : rp(0));
         const warna = r.masuk > 0
-          ? "text-emerald-600 dark:text-[#00FF00]"
-          : (r.keluar > 0 ? "text-rose-600 dark:text-[#FF00FF]" : "text-slate-700 dark:text-[#E0E0E0]");
+          ? "text-emerald-600 dark:text-[#22C55E]"
+          : (r.keluar > 0 ? "text-rose-600 dark:text-[#FF6B1A]" : "text-slate-700 dark:text-[#E0E0E0]");
         const badgeBg = r.masuk > 0
-          ? "bg-emerald-500/15 text-emerald-600 dark:text-[#00FF00] border border-emerald-500/30"
-          : (r.keluar > 0 ? "bg-rose-500/15 text-rose-600 dark:text-[#FF00FF] border border-[#FF00FF]/30" : "bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/30");
+          ? "bg-emerald-500/15 text-emerald-600 dark:text-[#22C55E] border border-emerald-500/30"
+          : (r.keluar > 0 ? "bg-rose-500/15 text-rose-600 dark:text-[#FF6B1A] border border-[#FF6B1A]/30" : "bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/30");
         const simbol = r.masuk > 0
           ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>`
           : (r.keluar > 0
             ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>`
             : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>`);
 
+        const tipeTeks = r.masuk > 0 ? "Masuk" : (r.keluar > 0 ? "Keluar" : "Saldo");
         listEl.innerHTML += `
-          <div class="flex items-center justify-between py-2.5 border-b border-slate-200/40 dark:border-white/10 last:border-0 gap-3">
+          <div class="flex items-center justify-between py-2.5 gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="w-9 h-9 rounded-xl ${badgeBg} flex items-center justify-center shrink-0">${simbol}</span>
+              <span class="w-10 h-10 rounded-full ${badgeBg} flex items-center justify-center shrink-0">${simbol}</span>
               <div class="min-w-0">
-                <p class="font-semibold text-slate-800 dark:text-white text-xs sm:text-sm truncate">${escapeHTML(r.komponen)}</p>
-                <p class="text-[11px] text-slate-400 dark:text-[#E0E0E0]/65 truncate">${escapeHTML(r.catatan || "")}</p>
+                <p class="font-semibold text-slate-900 dark:text-white text-[13px] truncate">${escapeHTML(r.komponen)}</p>
+                <p class="text-[11px] text-slate-400 dark:text-[#9CA3AF] truncate">${escapeHTML(r.catatan || "Operasional Ompreng")}</p>
               </div>
             </div>
-            <span class="font-bold text-xs sm:text-sm font-mono-num shrink-0 ${warna}">${nilaiTampil}</span>
+            <div class="text-right shrink-0">
+              <p class="font-bold text-[13px] tabular-nums ${warna}">${nilaiTampil}</p>
+              <p class="text-[11px] text-slate-400 dark:text-[#9CA3AF]">${tipeTeks}</p>
+            </div>
           </div>
         `;
       });
@@ -3930,7 +4142,7 @@
     // ==================== RENDER 2: ABSENSI & GAJI ====================
     function buatSelectStatusHTML(attrName, attrVal, selectedVal) {
       return `
-        <select ${attrName}="${attrVal}" class="abs-status-select cursor-pointer px-2.5 py-1.5 bg-white dark:bg-[#0D0B20] border border-[#0078F4]/30 rounded-xl text-xs font-semibold text-slate-800 dark:text-white">
+        <select ${attrName}="${attrVal}" class="abs-status-select cursor-pointer px-2.5 py-1.5 bg-white dark:bg-[#0D0B20] border border-[#FF6B1A]/30 rounded-xl text-xs font-semibold text-slate-800 dark:text-white">
           <option value="Hadir" ${selectedVal === "Hadir" ? "selected" : ""}>Hadir</option>
           <option value="Terlambat" ${selectedVal === "Terlambat" ? "selected" : ""}>Terlambat</option>
           <option value="Izin" ${selectedVal === "Izin" ? "selected" : ""}>Izin</option>
@@ -3950,7 +4162,7 @@
       const adj = (adjustmentsMap && adjustmentsMap[org.label]) || { bonus: 0, potongan: 0 };
       const hasAdj = (Number(adj.bonus) || 0) > 0 || (Number(adj.potongan) || 0) > 0;
       const dotBadge = hasAdj
-        ? `<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#00FFFF] shadow-[0_0_6px_#00FFFF]"></span>`
+        ? `<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FF7A2F] shadow-[0_0_6px_#FF7A2F]"></span>`
         : "";
       return `
         <div class="p-2.5 bg-slate-50 dark:bg-[#1d212c] rounded-xl border space-y-2">
@@ -3960,7 +4172,7 @@
               ${badgeHTML}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="toggleRelawanAdjDrawer('${key}')" title="Bonus / Pengurangan Gaji" aria-label="Bonus atau Pengurangan Gaji" class="relative cursor-pointer w-8 h-8 rounded-xl bg-white dark:bg-[#0D0B20] border border-[#0078F4]/30 text-[#0078F4] dark:text-[#00FFFF] hover:bg-[#0078F4]/15 flex items-center justify-center transition-all">
+              <button type="button" onclick="toggleRelawanAdjDrawer('${key}')" title="Bonus / Pengurangan Gaji" aria-label="Bonus atau Pengurangan Gaji" class="relative cursor-pointer w-8 h-8 rounded-xl bg-white dark:bg-[#0D0B20] border border-[#FF6B1A]/30 text-[#FF6B1A] dark:text-[#FF7A2F] hover:bg-[#FF6B1A]/15 flex items-center justify-center transition-all">
                 ${dotBadge}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
@@ -3971,11 +4183,11 @@
           </div>
           <div id="adj-drawer-${key}" class="${hasAdj ? "" : "hidden"} grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">
             <div>
-              <label class="block text-[10px] font-semibold text-emerald-600 dark:text-[#00FF00] mb-0.5">+ Bonus Gaji (Rp)</label>
+              <label class="block text-[10px] font-semibold text-emerald-600 dark:text-[#22C55E] mb-0.5">+ Bonus Gaji (Rp)</label>
               <input type="number" data-adj-bonus="${escapeHTML(org.label)}" value="${Number(adj.bonus) || ""}" placeholder="0" class="w-full px-2.5 py-1 bg-white dark:bg-[#0D0B20] border border-emerald-400/40 rounded-lg text-xs font-mono-num text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-[10px] font-semibold text-rose-600 dark:text-[#FF00FF] mb-0.5">- Pengurangan (Rp)</label>
+              <label class="block text-[10px] font-semibold text-rose-600 dark:text-[#FF6B1A] mb-0.5">- Pengurangan (Rp)</label>
               <input type="number" data-adj-potongan="${escapeHTML(org.label)}" value="${Number(adj.potongan) || ""}" placeholder="0" class="w-full px-2.5 py-1 bg-white dark:bg-[#0D0B20] border border-rose-400/40 rounded-lg text-xs font-mono-num text-slate-900 dark:text-white">
             </div>
           </div>
@@ -3995,20 +4207,20 @@
         adjustmentsMap = (getMetaAbsensi(tgl) || {}).adjustments || {};
       }
 
-      let html = `<p class="text-[11px] font-bold uppercase tracking-wider text-[#0078F4] dark:text-[#00FFFF] pt-1">Relawan Terdata (${ANGGOTA_TERDATA_WA.length} Orang)</p>`;
+      let html = `<p class="text-[11px] font-bold uppercase tracking-wider text-[#FF6B1A] dark:text-[#FF7A2F] pt-1">Relawan Terdata (${ANGGOTA_TERDATA_WA.length} Orang)</p>`;
 
       ANGGOTA_TERDATA_WA.forEach((org, idx) => {
         const val = org.sheetIdx === null || org.kategori === "non_gaji" ? (davaStatus || "Hadir") : (existingSheetStatuses[org.sheetIdx] || "Hadir");
         const attrName = org.sheetIdx === null || org.kategori === "non_gaji" ? "data-dava-status" : "data-sheet-idx";
         const attrVal = org.sheetIdx === null || org.kategori === "non_gaji" ? "1" : org.sheetIdx;
         const badgeDava = org.sheetIdx === null || org.kategori === "non_gaji"
-          ? `<span class="block text-[10px] font-normal text-amber-600 dark:text-[#00FFFF]/80">Tidak masuk perhitungan gaji</span>`
+          ? `<span class="block text-[10px] font-normal text-amber-600 dark:text-[#FF7A2F]/80">Tidak masuk perhitungan gaji</span>`
           : "";
         html += buatBarisRelawanHTML(org, idx, "t", val, attrName, attrVal, badgeDava, adjustmentsMap);
       });
 
       if (ANGGOTA_TIDAK_TERDATA_WA.length > 0) {
-        html += `<p class="text-[11px] font-bold uppercase tracking-wider text-[#0078F4] dark:text-[#00FFFF] pt-3">Relawan Tidak Terdata (${ANGGOTA_TIDAK_TERDATA_WA.length} Orang)</p>`;
+        html += `<p class="text-[11px] font-bold uppercase tracking-wider text-[#FF6B1A] dark:text-[#FF7A2F] pt-3">Relawan Tidak Terdata (${ANGGOTA_TIDAK_TERDATA_WA.length} Orang)</p>`;
         ANGGOTA_TIDAK_TERDATA_WA.forEach((org, idx) => {
           const val = existingSheetStatuses[org.sheetIdx] || "Hadir";
           html += buatBarisRelawanHTML(org, idx, "nt", val, "data-sheet-idx", org.sheetIdx, "", adjustmentsMap);
@@ -4068,7 +4280,7 @@
               <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/80 mt-0.5 font-mono-num">Masuk ${jamTampil} • Hadir Gaji: ${item.hadirTotal} org • ${rp(item.gajiPerOrang)}/org</p>
               <p class="text-xs text-slate-400 dark:text-[#E0E0E0]/60 font-mono-num">Anggaran: ${rp(item.anggaranHarian)}</p>
             </div>
-            <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/25 transition-all">
+            <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">
               WA
             </button>
           </div>
@@ -4210,7 +4422,7 @@
           const val = isOverridden ? override.ringkasan[r.label] : r.nilai;
           ringBox.innerHTML += `
             <div class="flex justify-between items-center">
-              <span class="text-slate-500 dark:text-[#E0E0E0]/75">${escapeHTML(r.label)} ${isOverridden ? '<span class="text-[10px] text-[#00FFFF]">(Manual)</span>' : ''}</span>
+              <span class="text-slate-500 dark:text-[#E0E0E0]/75">${escapeHTML(r.label)} ${isOverridden ? '<span class="text-[10px] text-[#FF7A2F]">(Manual)</span>' : ''}</span>
               <span class="font-bold text-slate-800 dark:text-white font-mono-num">${rp(val)}</span>
             </div>
           `;
@@ -4226,7 +4438,7 @@
         const hadirTampil = manualRow.hariHadir !== undefined ? manualRow.hariHadir : g.hariHadir;
         const gajiTampil = (manualRow.gajiDibayar !== undefined ? manualRow.gajiDibayar : g.gajiDibayar) + adj.netAdj;
         const adjBadge = adj.netAdj !== 0
-          ? `<span class="inline-block ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono-num ${adj.netAdj > 0 ? 'bg-emerald-500/15 text-emerald-600 dark:text-[#00FF00]' : 'bg-rose-500/15 text-rose-600 dark:text-[#FF00FF]'}">${adj.netAdj > 0 ? '+' : ''}${rpRapat(adj.netAdj)}</span>`
+          ? `<span class="inline-block ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono-num ${adj.netAdj > 0 ? 'bg-emerald-500/15 text-emerald-600 dark:text-[#22C55E]' : 'bg-rose-500/15 text-rose-600 dark:text-[#FF6B1A]'}">${adj.netAdj > 0 ? '+' : ''}${rpRapat(adj.netAdj)}</span>`
           : "";
 
         wadah.innerHTML += `
@@ -4237,10 +4449,10 @@
                 <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/75">${escapeHTML(g.status)} • Hadir: <b>${hadirTampil} hari</b>${adjBadge}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="openPrintNotaGaji(${idx})" class="cursor-pointer px-2.5 py-1 bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-300/60 dark:border-white/15 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/20 transition-all">
+                <button type="button" onclick="openPrintNotaGaji(${idx})" class="cursor-pointer px-2.5 py-1 bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-300/60 dark:border-white/15 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/20 transition-all">
                   Cetak Struk
                 </button>
-                <button type="button" onclick="kirimWASlipGaji(${idx})" class="cursor-pointer px-3 py-1 bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/25 transition-all">
+                <button type="button" onclick="kirimWASlipGaji(${idx})" class="cursor-pointer px-3 py-1 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">
                   Slip WA
                 </button>
               </div>
@@ -4253,7 +4465,7 @@
               </div>
               <div>
                 <span class="text-slate-400">Selisih / Transfer:</span>
-                <p class="font-bold text-[#0078F4] dark:text-[#00FFFF] text-sm font-mono-num">${rp(g.transfer)}</p>
+                <p class="font-bold text-[#FF6B1A] dark:text-[#FF7A2F] text-sm font-mono-num">${rp(g.transfer)}</p>
               </div>
             </div>
 
@@ -4268,13 +4480,13 @@
               </div>
               <div>
                 <label class="block text-[11px] text-slate-500 dark:text-[#E0E0E0]/75">Status</label>
-                <select id="gajiStatus-${idx}" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-xs font-semibold ${isSudah ? 'text-emerald-600 dark:text-[#00FF00]' : 'text-amber-600 dark:text-[#FF00FF]'}">
+                <select id="gajiStatus-${idx}" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-xs font-semibold ${isSudah ? 'text-emerald-600 dark:text-[#22C55E]' : 'text-amber-600 dark:text-[#FF6B1A]'}">
                   <option value="Belum" ${!isSudah ? "selected" : ""}>Belum</option>
                   <option value="Sudah" ${isSudah ? "selected" : ""}>Sudah</option>
                 </select>
               </div>
             </div>
-            <button type="button" onclick="simpanBarisGaji(${idx})" class="cursor-pointer w-full py-2 bg-slate-100 dark:bg-[#0078F4]/15 hover:bg-[#0078F4]/25 text-slate-800 dark:text-white border border-slate-200 dark:border-[#0078F4]/30 text-xs font-semibold rounded-xl transition-all">
+            <button type="button" onclick="simpanBarisGaji(${idx})" class="cursor-pointer w-full py-2 bg-slate-100 dark:bg-[#FF6B1A]/15 hover:bg-[#FF6B1A]/25 text-slate-800 dark:text-white border border-slate-200 dark:border-[#FF6B1A]/30 text-xs font-semibold rounded-xl transition-all">
               Simpan Perubahan Gaji
             </button>
           </div>
@@ -4603,7 +4815,7 @@
               </div>
               <button type="button" onclick="hapusArsipPeriode(${item.id})" class="cursor-pointer text-[11px] font-semibold text-rose-500 hover:underline">Hapus</button>
             </div>
-            <div class="flex justify-between text-xs font-bold text-[#0078F4] dark:text-[#00FFFF] pt-1">
+            <div class="flex justify-between text-xs font-bold text-[#FF6B1A] dark:text-[#FF7A2F] pt-1">
               <span>Total Pembayaran Gaji</span>
               <span class="font-mono-num">${rp(totalGaji)}</span>
             </div>
@@ -4643,8 +4855,8 @@
               ${item.keterangan ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(item.keterangan)}</p>` : ""}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openPrintNotaLimbahInput(${idx})" class="cursor-pointer px-2.5 py-1.5 bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-300/60 dark:border-white/15 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/20 transition-all">Nota</button>
-              <button type="button" onclick="kirimWAInputLimbah(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/25 transition-all">WA</button>
+              <button type="button" onclick="openPrintNotaLimbahInput(${idx})" class="cursor-pointer px-2.5 py-1.5 bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-300/60 dark:border-white/15 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/20 transition-all">Nota</button>
+              <button type="button" onclick="kirimWAInputLimbah(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">WA</button>
             </div>
           </div>
         `;
@@ -4660,8 +4872,8 @@
               <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/75 mt-0.5">${escapeHTML(item.tanggal)} • ${escapeHTML(item.metode)} ${item.periode ? `(${escapeHTML(item.periode)})` : ""}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openPrintNotaLimbahBayar(${idx})" class="cursor-pointer px-2.5 py-1.5 bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-300/60 dark:border-white/15 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/20 transition-all">Nota</button>
-              <button type="button" onclick="kirimWABayarLimbah(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/25 transition-all">WA</button>
+              <button type="button" onclick="openPrintNotaLimbahBayar(${idx})" class="cursor-pointer px-2.5 py-1.5 bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-white border border-slate-300/60 dark:border-white/15 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/20 transition-all">Nota</button>
+              <button type="button" onclick="kirimWABayarLimbah(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">WA</button>
             </div>
           </div>
         `;
@@ -4681,7 +4893,7 @@
           <div class="${isTotal ? 'glass-hero-card text-white' : 'bg-white dark:bg-[#151820] text-slate-800 dark:text-white border'} p-4 rounded-2xl shadow-2xs space-y-1.5">
             <div class="flex justify-between items-center">
               <span class="text-sm font-bold">${escapeHTML(r.pengambil)} (<span class="font-mono-num">${r.totalKg}</span> KG)</span>
-              <span class="text-xs px-2 py-0.5 rounded-full ${isTotal ? 'bg-white/10 text-[#00FF00]' : 'bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF]'} font-semibold">${escapeHTML(r.status)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${isTotal ? 'bg-white/10 text-[#22C55E]' : 'bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F]'} font-semibold">${escapeHTML(r.status)}</span>
             </div>
             <div class="grid grid-cols-2 gap-1 text-xs pt-1 opacity-90 font-mono-num">
               <span>Tagihan Periode: ${rp(r.tagihanPeriode)}</span>
@@ -4691,7 +4903,7 @@
             </div>
             <div class="pt-1 border-t ${isTotal ? 'border-white/15' : 'border-slate-200/40 dark:border-white/10'} flex justify-between text-xs font-bold">
               <span>Sisa Tagihan:</span>
-              <span class="font-mono-num ${isTotal ? 'text-[#00FFFF]' : 'text-rose-600 dark:text-[#FF00FF]'}">${rp(r.sisaTagihan)}</span>
+              <span class="font-mono-num ${isTotal ? 'text-[#FF7A2F]' : 'text-rose-600 dark:text-[#FF6B1A]'}">${rp(r.sisaTagihan)}</span>
             </div>
           </div>
         `;
@@ -4816,10 +5028,10 @@
       const bBon = document.getElementById("btnJenisBon");
       const bLunas = document.getElementById("btnJenisLunas");
       if (jenis === "bon") {
-        bBon.className = "cursor-pointer py-2 text-xs font-bold rounded-lg bg-white dark:bg-[#3A0CA3]/60 text-rose-600 dark:text-[#FF00FF] shadow-2xs transition-all";
+        bBon.className = "cursor-pointer py-2 text-xs font-bold rounded-lg bg-white dark:bg-[#EA580C]/60 text-rose-600 dark:text-[#FF6B1A] shadow-2xs transition-all";
         bLunas.className = "cursor-pointer py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-[#E0E0E0]/75 transition-all";
       } else {
-        bLunas.className = "cursor-pointer py-2 text-xs font-bold rounded-lg bg-white dark:bg-[#0078F4]/50 text-emerald-600 dark:text-[#00FF00] shadow-2xs transition-all";
+        bLunas.className = "cursor-pointer py-2 text-xs font-bold rounded-lg bg-white dark:bg-[#FF6B1A]/50 text-emerald-600 dark:text-[#22C55E] shadow-2xs transition-all";
         bBon.className = "cursor-pointer py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-[#E0E0E0]/75 transition-all";
       }
     }
@@ -4834,10 +5046,10 @@
           <div class="bg-white dark:bg-[#151820] p-3.5 rounded-2xl border shadow-2xs flex items-center justify-between gap-2">
             <div>
               <p class="text-xs font-bold text-slate-900 dark:text-white">${escapeHTML(h.nama)}</p>
-              <p class="text-xs ${isBon ? 'text-rose-600 dark:text-[#FF00FF]' : 'text-emerald-600 dark:text-[#00FF00]'} font-semibold mt-0.5 font-mono-num">${escapeHTML(h.jenis)}: ${rp(nom)}</p>
+              <p class="text-xs ${isBon ? 'text-rose-600 dark:text-[#FF6B1A]' : 'text-emerald-600 dark:text-[#22C55E]'} font-semibold mt-0.5 font-mono-num">${escapeHTML(h.jenis)}: ${rp(nom)}</p>
               <p class="text-[11px] text-slate-400">${escapeHTML(h.tanggal)} ${h.keterangan ? "• " + escapeHTML(h.keterangan) : ""}</p>
             </div>
-            <button type="button" onclick="kirimWAItemHutang(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/25 transition-all">WA</button>
+            <button type="button" onclick="kirimWAItemHutang(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">WA</button>
           </div>
         `;
       });
@@ -4854,7 +5066,7 @@
             </div>
             <div class="text-right">
               <p class="text-xs opacity-75">Sisa Hutang</p>
-              <p class="text-sm font-bold font-mono-num ${isTotal ? 'text-[#00FFFF]' : (r.sisaHutang > 0 ? 'text-rose-600 dark:text-[#FF00FF]' : 'text-emerald-600 dark:text-[#00FF00]')}">${rp(r.sisaHutang)}</p>
+              <p class="text-sm font-bold font-mono-num ${isTotal ? 'text-[#FF7A2F]' : (r.sisaHutang > 0 ? 'text-rose-600 dark:text-[#FF6B1A]' : 'text-emerald-600 dark:text-[#22C55E]')}">${rp(r.sisaHutang)}</p>
             </div>
           </div>
         `;
@@ -4932,7 +5144,7 @@
               <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/75 mt-0.5">${escapeHTML(p.tanggal)} • ${escapeHTML(p.metode)} ${p.penerima ? "• " + escapeHTML(p.penerima) : ""}</p>
               ${p.catatan ? `<p class="text-[11px] text-slate-400">${escapeHTML(p.catatan)}</p>` : ""}
             </div>
-            <button type="button" onclick="kirimWAPengeluaran(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF] border border-[#0078F4]/35 rounded-xl text-xs font-semibold hover:bg-[#0078F4]/25 transition-all">WA</button>
+            <button type="button" onclick="kirimWAPengeluaran(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">WA</button>
           </div>
         `;
       });
@@ -5308,14 +5520,14 @@
       const hint = document.getElementById("period-auto-hint");
 
       if (mode === "auto2w") {
-        btnAuto.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0078F4] text-white transition-all";
+        btnAuto.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#FF6B1A] text-white transition-all";
         btnManual.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-[#E0E0E0] transition-all";
         inputEnd.disabled = true;
         hint.classList.remove("hidden");
         pdfState.header.periodEnd = addDaysToYYYYMMDD(pdfState.header.periodStart, 13);
         inputEnd.value = pdfState.header.periodEnd;
       } else {
-        btnManual.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0078F4] text-white transition-all";
+        btnManual.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#FF6B1A] text-white transition-all";
         btnAuto.className = "cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-[#E0E0E0] transition-all";
         inputEnd.disabled = false;
         hint.classList.add("hidden");
@@ -5349,9 +5561,9 @@
         const btn = document.getElementById(`btn-cols-${c}`);
         if (!btn) return;
         if (pdfState.layout.columns === c) {
-          btn.className = "cursor-pointer p-2.5 rounded-xl border-2 border-[#0078F4] bg-[#0078F4]/10 text-left transition-all";
+          btn.className = "cursor-pointer p-2.5 rounded-xl border-2 border-[#FF6B1A] bg-[#FF6B1A]/10 text-left transition-all";
         } else {
-          btn.className = "cursor-pointer p-2.5 rounded-xl border border-slate-200 dark:border-[#0078F4]/25 text-left transition-all";
+          btn.className = "cursor-pointer p-2.5 rounded-xl border border-slate-200 dark:border-[#FF6B1A]/25 text-left transition-all";
         }
       });
 
@@ -5362,13 +5574,13 @@
 
       if (pdfState.layout.autoFitOnePage) {
         container.setAttribute("aria-checked", "true");
-        container.className = "cursor-pointer rounded-xl border-2 border-[#0078F4] bg-[#0078F4]/10 p-3.5 flex items-center justify-between gap-3 select-none transition-all";
-        pillBg.className = "w-11 h-6 rounded-full bg-[#0078F4] p-0.5 shrink-0 flex items-center transition-colors";
+        container.className = "cursor-pointer rounded-xl border-2 border-[#FF6B1A] bg-[#FF6B1A]/10 p-3.5 flex items-center justify-between gap-3 select-none transition-all";
+        pillBg.className = "w-11 h-6 rounded-full bg-[#FF6B1A] p-0.5 shrink-0 flex items-center transition-colors";
         pillDot.className = "w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5 transition-transform";
         desc.textContent = "Otomatis menyesuaikan skala tinggi agar seluruh foto muat tepat 1 lembar F4.";
       } else {
         container.setAttribute("aria-checked", "false");
-        container.className = "cursor-pointer rounded-xl border border-slate-200 dark:border-[#0078F4]/25 bg-slate-50 dark:bg-[#1d212c] p-3.5 flex items-center justify-between gap-3 select-none transition-all";
+        container.className = "cursor-pointer rounded-xl border border-slate-200 dark:border-[#FF6B1A]/25 bg-slate-50 dark:bg-[#1d212c] p-3.5 flex items-center justify-between gap-3 select-none transition-all";
         pillBg.className = "w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-600 p-0.5 shrink-0 flex items-center transition-colors";
         pillDot.className = "w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-0 transition-transform";
         desc.textContent = "Nonaktif: Foto dicetak ukuran penuh (dapat berlanjut ke halaman 2).";
@@ -5387,7 +5599,7 @@
         let photosGridHTML = "";
         if (photoCount > 0) {
           const cards = cat.photos.map((photo, pIdx) => `
-            <div class="relative rounded-xl overflow-hidden border border-[#0078F4]/30 bg-slate-100 dark:bg-[#0B0A18] animate-card-in">
+            <div class="relative rounded-xl overflow-hidden border border-[#FF6B1A]/30 bg-slate-100 dark:bg-[#0B0A18] animate-card-in">
               <div class="aspect-[4/3] w-full overflow-hidden">
                 <img src="${photo.pdfFrameDataUrl}" alt="Foto ${pIdx + 1}" class="w-full h-full object-contain" loading="lazy">
               </div>
@@ -5416,10 +5628,10 @@
         section.innerHTML = `
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#0078F4] to-[#3A0CA3] text-white text-xs font-bold flex items-center justify-center">${catNumber}</span>
+              <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#FF6B1A] to-[#EA580C] text-white text-xs font-bold flex items-center justify-center">${catNumber}</span>
               <h4 class="text-sm font-bold text-slate-900 dark:text-white">Kategori Limbah ${catNumber}</h4>
             </div>
-            <span class="text-[11px] font-semibold font-mono-num px-2.5 py-0.5 rounded-full ${photoCount > 0 ? "bg-[#0078F4]/15 text-[#0078F4] dark:text-[#00FFFF]" : "bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-[#E0E0E0]/70"}">${photoCount} Foto</span>
+            <span class="text-[11px] font-semibold font-mono-num px-2.5 py-0.5 rounded-full ${photoCount > 0 ? "bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F]" : "bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-[#E0E0E0]/70"}">${photoCount} Foto</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
@@ -5429,13 +5641,13 @@
             </div>
             <div class="sm:col-span-5">
               <label class="block text-[11px] font-medium text-slate-500 dark:text-[#E0E0E0]/75 mb-1">Total Limbah (Manual)</label>
-              <input type="text" value="${escapeHTML(cat.total)}" placeholder="${escapeHTML(cat.placeholderTotal)}" oninput="handlePdfCategoryInput(${index}, 'total', this.value)" class="w-full px-3 py-2 bg-[#0078F4]/10 border border-[#0078F4]/35 rounded-xl text-sm font-semibold font-mono-num text-[#0078F4] dark:text-[#00FFFF]">
+              <input type="text" value="${escapeHTML(cat.total)}" placeholder="${escapeHTML(cat.placeholderTotal)}" oninput="handlePdfCategoryInput(${index}, 'total', this.value)" class="w-full px-3 py-2 bg-[#FF6B1A]/10 border border-[#FF6B1A]/35 rounded-xl text-sm font-semibold font-mono-num text-[#FF6B1A] dark:text-[#FF7A2F]">
             </div>
           </div>
 
           <div>
             <input type="file" id="pdf-file-input-${cat.id}" accept="image/*" multiple class="hidden" onchange="handlePdfPhotoUpload(${index}, this)">
-            <button type="button" onclick="document.getElementById('pdf-file-input-${cat.id}').click()" class="cursor-pointer w-full py-3 px-4 rounded-xl border-2 border-dashed border-[#0078F4]/40 hover:border-[#00FFFF] bg-slate-50/70 dark:bg-[#1d212c] text-xs font-semibold text-slate-700 dark:text-white transition-all">
+            <button type="button" onclick="document.getElementById('pdf-file-input-${cat.id}').click()" class="cursor-pointer w-full py-3 px-4 rounded-xl border-2 border-dashed border-[#FF6B1A]/40 hover:border-[#FF7A2F] bg-slate-50/70 dark:bg-[#1d212c] text-xs font-semibold text-slate-700 dark:text-white transition-all">
               ${photoCount > 0 ? "+ Tambah Foto Lagi (Galeri / Kamera)" : "+ Unggah Foto atau Ambil dari Kamera"}
             </button>
             ${photosGridHTML}
@@ -6039,8 +6251,8 @@
       const b58 = document.getElementById("btnPaper58");
       const b80 = document.getElementById("btnPaper80");
       if (b58 && b80) {
-        b58.className = cols === 32 ? "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0078F4] text-white transition-all" : "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all";
-        b80.className = cols === 48 ? "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0078F4] text-white transition-all" : "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all";
+        b58.className = cols === 32 ? "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#FF6B1A] text-white transition-all" : "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all";
+        b80.className = cols === 48 ? "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold bg-[#FF6B1A] text-white transition-all" : "cursor-pointer px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-[#E0E0E0] transition-all";
       }
       const pre = document.getElementById("thermalReceiptPreview");
       if (pre) pre.style.maxWidth = cols === 48 ? "400px" : "300px";
@@ -6247,6 +6459,8 @@
     renderFormRelawan([], "Hadir");
     updateArsipBadge();
     initPdfSection();
+    renderEmberBarChart();
+    renderVolunteerAvatarStrip();
     muatSemuaData();
   </script>
 </body>
