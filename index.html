@@ -43,6 +43,9 @@
   <!-- html2canvas CDN untuk pembuatan gambar Rekap Gaji -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
+  <!-- Tesseract.js OCR untuk membaca angka Kg dari foto timbangan secara otomatis -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
   <!-- GSAP + ScrollTrigger, Lenis Smooth Scroll, & Motion (Framer Motion Engine) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -5261,9 +5264,9 @@
     }
 
     const DEFAULT_PDF_CATEGORIES = [
-      { id: 1, name: "", total: "", photos: [], placeholderName: "Contoh: Nasi", placeholderTotal: "Contoh: 67,52 Kg" },
-      { id: 2, name: "", total: "", photos: [], placeholderName: "Contoh: Sayur", placeholderTotal: "Contoh: 4,96 Kg" },
-      { id: 3, name: "", total: "", photos: [], placeholderName: "Contoh: Tempe orek & Ayam", placeholderTotal: "Contoh: 25,46 Kg" }
+      { id: 1, name: "", total: "", manualOverride: false, photos: [], placeholderName: "Contoh: Nasi", placeholderTotal: "Contoh: 67,52 Kg" },
+      { id: 2, name: "", total: "", manualOverride: false, photos: [], placeholderName: "Contoh: Sayur", placeholderTotal: "Contoh: 4,96 Kg" },
+      { id: 3, name: "", total: "", manualOverride: false, photos: [], placeholderName: "Contoh: Tempe orek & Ayam", placeholderTotal: "Contoh: 25,46 Kg" }
     ];
 
     function createInitialPdfState() {
@@ -5293,7 +5296,7 @@
         const payload = {
           header: pdfState.header,
           layout: pdfState.layout,
-          categories: pdfState.categories.map(cat => ({ id: cat.id, name: cat.name, total: cat.total }))
+          categories: pdfState.categories.map(cat => ({ id: cat.id, name: cat.name, total: cat.total, manualOverride: Boolean(cat.manualOverride) }))
         };
         localStorage.setItem(PDF_STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {}
@@ -5324,6 +5327,7 @@
             if (pdfState.categories[idx]) {
               pdfState.categories[idx].name = savedCat.name || "";
               pdfState.categories[idx].total = savedCat.total || "";
+              pdfState.categories[idx].manualOverride = Boolean(savedCat.manualOverride);
             }
           });
         }
@@ -5338,6 +5342,99 @@
         overlay.classList.remove("hidden");
       } else {
         overlay.classList.add("hidden");
+      }
+    }
+
+    function formatKgLabelID(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " Kg";
+    }
+
+    function extractKgFromOcrText(rawText) {
+      if (!rawText) return null;
+      const text = String(rawText).replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+      if (!text) return null;
+
+      // Prioritas 1: Angka yang diikuti satuan kg / kilogram
+      const kgUnitRegex = /(\d{1,3}(?:[.,]\d{1,3})?)\s*(?:kg|k\s*g|kilogram)/gi;
+      const unitMatches = [];
+      let m;
+      while ((m = kgUnitRegex.exec(text)) !== null) {
+        const val = parseDecimalInput(m[1]);
+        if (val > 0 && val <= 500) unitMatches.push(val);
+      }
+      if (unitMatches.length > 0) {
+        return Math.round(unitMatches[unitMatches.length - 1] * 100) / 100;
+      }
+
+      // Prioritas 2: Bersihkan tanggal, jam, dan tahun, lalu cari angka desimal timbangan
+      const cleaned = text
+        .replace(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/g, " ")
+        .replace(/\d{1,2}:\d{2}(?::\d{2})?/g, " ")
+        .replace(/\b20\d{2}\b/g, " ");
+
+      const decRegex = /\b(\d{1,3}[.,]\d{1,2})\b/g;
+      const decMatches = [];
+      while ((m = decRegex.exec(cleaned)) !== null) {
+        const val = parseDecimalInput(m[1]);
+        if (val >= 0.1 && val <= 300) decMatches.push(val);
+      }
+      if (decMatches.length > 0) {
+        return Math.round(decMatches[0] * 100) / 100;
+      }
+      return null;
+    }
+
+    async function detectKgFromImageDataUrl(dataUrl) {
+      if (typeof Tesseract === "undefined" || !Tesseract.recognize) return null;
+      try {
+        const ocrPromise = Tesseract.recognize(dataUrl, "eng", {
+          tessedit_char_whitelist: "0123456789.,kgKG:/- "
+        });
+        const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 12000));
+        const result = await Promise.race([ocrPromise, timeoutPromise]);
+        if (!result || !result.data || !result.data.text) return null;
+        return extractKgFromOcrText(result.data.text);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function recalculateCategoryTotalFromPhotos(catIndex, force = false) {
+      const cat = pdfState.categories[catIndex];
+      if (!cat) return;
+      if (cat.manualOverride && !force) return;
+      if (force) cat.manualOverride = false;
+
+      const sum = cat.photos.reduce((acc, p) => acc + (Number(p.detectedKg) || 0), 0);
+      const rounded = Math.round(sum * 100) / 100;
+      if (cat.photos.length === 0) {
+        cat.total = "";
+      } else if (rounded > 0) {
+        cat.total = formatKgLabelID(rounded);
+      } else {
+        cat.total = "";
+      }
+      savePdfTextStateToLocal();
+    }
+
+    function resetCategoryToAutoKg(catIndex) {
+      recalculateCategoryTotalFromPhotos(catIndex, true);
+      renderPdfCategories();
+      showAppToast("Total Limbah dihitung ulang otomatis dari foto.");
+    }
+
+    function updatePhotoDetectedKg(catIndex, photoId, rawVal) {
+      const cat = pdfState.categories[catIndex];
+      if (!cat) return;
+      const photo = cat.photos.find(p => p.id === photoId);
+      if (!photo) return;
+      const parsed = rawVal === "" ? null : parseDecimalInput(rawVal);
+      photo.detectedKg = parsed;
+      recalculateCategoryTotalFromPhotos(catIndex, false);
+      const totalInput = document.getElementById(`pdf-cat-total-${cat.id}`);
+      if (totalInput && !cat.manualOverride) {
+        totalInput.value = cat.total;
       }
     }
 
@@ -5629,11 +5726,17 @@
               <div class="aspect-[4/3] w-full overflow-hidden">
                 <img src="${photo.pdfFrameDataUrl}" alt="Foto ${pIdx + 1}" class="w-full h-full object-contain" loading="lazy">
               </div>
-              <div class="px-2 py-1 bg-white dark:bg-[#1d212c] border-t border-slate-200/40 dark:border-white/10 flex items-center justify-between">
-                <span class="text-[11px] font-bold text-slate-700 dark:text-white">Foto ${pIdx + 1}</span>
+              <div class="px-2 py-1.5 bg-white dark:bg-[#1d212c] border-t border-slate-200/40 dark:border-white/10 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-white">Foto ${pIdx + 1}</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="movePdfPhoto(${index}, ${pIdx}, -1)" ${pIdx === 0 ? "disabled" : ""} class="cursor-pointer w-6 h-6 rounded-lg border border-slate-200 dark:border-white/20 text-slate-600 dark:text-white disabled:opacity-30 text-xs font-bold">‹</button>
+                    <button type="button" onclick="movePdfPhoto(${index}, ${pIdx}, 1)" ${pIdx === photoCount - 1 ? "disabled" : ""} class="cursor-pointer w-6 h-6 rounded-lg border border-slate-200 dark:border-white/20 text-slate-600 dark:text-white disabled:opacity-30 text-xs font-bold">›</button>
+                  </div>
+                </div>
                 <div class="flex items-center gap-1">
-                  <button type="button" onclick="movePdfPhoto(${index}, ${pIdx}, -1)" ${pIdx === 0 ? "disabled" : ""} class="cursor-pointer w-6 h-6 rounded-lg border border-slate-200 dark:border-white/20 text-slate-600 dark:text-white disabled:opacity-30 text-xs font-bold">‹</button>
-                  <button type="button" onclick="movePdfPhoto(${index}, ${pIdx}, 1)" ${pIdx === photoCount - 1 ? "disabled" : ""} class="cursor-pointer w-6 h-6 rounded-lg border border-slate-200 dark:border-white/20 text-slate-600 dark:text-white disabled:opacity-30 text-xs font-bold">›</button>
+                  <input type="text" inputmode="decimal" value="${photo.detectedKg !== null && photo.detectedKg !== undefined ? photo.detectedKg : ""}" placeholder="Kg?" oninput="updatePhotoDetectedKg(${index}, '${photo.id}', this.value)" class="w-full px-1.5 py-0.5 rounded-md border text-[11px] font-mono-num text-center text-slate-900 dark:text-white" title="Berat terdeteksi dari foto (bisa diedit)">
+                  <span class="text-[10px] font-semibold text-slate-500 dark:text-[#9CA3AF]">kg</span>
                 </div>
               </div>
               <button type="button" onclick="removePdfPhoto(${index}, '${photo.id}')" aria-label="Hapus foto" class="cursor-pointer absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white flex items-center justify-center shadow transition-all">
@@ -5666,8 +5769,11 @@
               <input type="text" value="${escapeHTML(cat.name)}" placeholder="${escapeHTML(cat.placeholderName)}" oninput="handlePdfCategoryInput(${index}, 'name', this.value)" class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1d212c] border rounded-xl text-sm text-slate-900 dark:text-white">
             </div>
             <div class="sm:col-span-5">
-              <label class="block text-[11px] font-medium text-slate-500 dark:text-[#E0E0E0]/75 mb-1">Total Limbah (Manual)</label>
-              <input type="text" value="${escapeHTML(cat.total)}" placeholder="${escapeHTML(cat.placeholderTotal)}" oninput="handlePdfCategoryInput(${index}, 'total', this.value)" class="w-full px-3 py-2 bg-[#FF6B1A]/10 border border-[#FF6B1A]/35 rounded-xl text-sm font-semibold font-mono-num text-[#FF6B1A] dark:text-[#FF7A2F]">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-medium text-slate-500 dark:text-[#E0E0E0]/75">Total Limbah (${cat.manualOverride ? "Manual" : "Auto / Edit"})</label>
+                ${cat.manualOverride && photoCount > 0 ? `<button type="button" onclick="resetCategoryToAutoKg(${index})" class="cursor-pointer text-[10px] font-bold text-[#FF6B1A] hover:underline">Hitung Auto</button>` : ""}
+              </div>
+              <input type="text" id="pdf-cat-total-${cat.id}" value="${escapeHTML(cat.total)}" placeholder="${escapeHTML(cat.placeholderTotal)}" oninput="handlePdfCategoryInput(${index}, 'total', this.value)" class="w-full px-3 py-2 bg-[#FF6B1A]/10 border border-[#FF6B1A]/35 rounded-xl text-sm font-semibold font-mono-num text-[#FF6B1A] dark:text-[#FF7A2F]">
             </div>
           </div>
 
@@ -5687,6 +5793,9 @@
 
     function handlePdfCategoryInput(catIndex, field, value) {
       pdfState.categories[catIndex][field] = value;
+      if (field === "total") {
+        pdfState.categories[catIndex].manualOverride = value.trim() !== "";
+      }
       savePdfTextStateToLocal();
     }
 
@@ -5695,18 +5804,28 @@
       if (files.length === 0) return;
       inputElement.value = "";
 
-      setLoadingPdf(true, `Mengoptimalkan ${files.length} Foto...`, "Menjaga angka timbangan & stempel waktu");
+      let detectedCount = 0;
+      setLoadingPdf(true, `Memproses ${files.length} Foto...`, "Mengoptimalkan & membaca angka Kg otomatis");
       try {
         for (const file of files) {
           if (!file.type.startsWith("image/")) continue;
           try {
             const optimized = await optimizeImageFile(file);
+            const kg = await detectKgFromImageDataUrl(optimized.pdfFrameDataUrl);
+            optimized.detectedKg = kg;
+            if (kg !== null) detectedCount++;
             pdfState.categories[catIndex].photos.push(optimized);
           } catch (err) {}
         }
+        recalculateCategoryTotalFromPhotos(catIndex, false);
       } finally {
         setLoadingPdf(false);
         renderPdfCategories();
+        if (detectedCount > 0) {
+          showAppToast(`Berhasil membaca berat dari ${detectedCount} foto. Anda tetap bisa mengedit jika perlu.`);
+        } else {
+          showAppToast("Foto ditambahkan. Jika angka Kg tidak terbaca, silakan isi manual.");
+        }
       }
     }
 
@@ -5722,6 +5841,7 @@
 
     function removePdfPhoto(catIndex, photoId) {
       pdfState.categories[catIndex].photos = pdfState.categories[catIndex].photos.filter(p => p.id !== photoId);
+      recalculateCategoryTotalFromPhotos(catIndex, false);
       renderPdfCategories();
     }
 
