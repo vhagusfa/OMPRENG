@@ -991,7 +991,7 @@
       <!-- 3. Strip Avatar Relawan (Recent Transaction style - tanpa bingkai kartu luar) -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-[15px] font-semibold text-slate-900 dark:text-white">Relawan Terdata</h3>
+          <h3 class="text-[15px] font-semibold text-slate-900 dark:text-white">Relawan</h3>
           <button type="button" onclick="quickJump('absensi', 'gaji')" class="cursor-pointer text-xs font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-[#FF6B1A] transition-colors">Lihat semua</button>
         </div>
         <div id="volunteerAvatarStrip" class="flex items-center gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -3081,8 +3081,8 @@
     // ==================== PENGATURAN PROFIL, RELAWAN & PENGAMBIL LIMBAH ====================
     const APP_SETTINGS_KEY = "ompreng_app_settings_v1";
     const DEFAULT_RELAWAN = [
-      { label: "Alfin Dimas Efendi", sheetIdx: 0, kategori: "terdata" },
       { label: "Dava Gusfahendra", sheetIdx: null, kategori: "non_gaji" },
+      { label: "Alfin Dimas Efendi", sheetIdx: 0, kategori: "terdata" },
       { label: "Dian Dwi Bintang", sheetIdx: 1, kategori: "terdata" },
       { label: "Emi Herlinawati", sheetIdx: 2, kategori: "terdata" },
       { label: "Imelda Ellsa", sheetIdx: 3, kategori: "terdata" },
@@ -3243,6 +3243,7 @@
       saveAppSettings();
       updateHeaderProfileAndDate();
       renderProfileAvatarControls();
+      renderVolunteerAvatarStrip();
     }
 
     function handleProfilePhotoUpload(inputEl) {
@@ -3994,14 +3995,39 @@
     function renderVolunteerAvatarStrip() {
       const strip = document.getElementById("volunteerAvatarStrip");
       if (!strip) return;
-      const list = ANGGOTA_TERDATA_WA.concat(ANGGOTA_TIDAK_TERDATA_WA);
+      const rawList = ANGGOTA_TERDATA_WA.concat(ANGGOTA_TIDAK_TERDATA_WA);
+      const davaItems = rawList.filter(o => (o.label || "").toLowerCase().includes("dava"));
+      const otherItems = rawList.filter(o => !(o.label || "").toLowerCase().includes("dava"));
+      const list = davaItems.concat(otherItems);
+
+      const prof = appSettings.profile || {};
+      const profType = prof.avatarType || "initials";
+      const profPreset = PROFILE_AVATAR_PRESETS.find(a => a.id === prof.avatarPreset) || PROFILE_AVATAR_PRESETS[0];
+
       strip.innerHTML = list.map((org, idx) => {
+        const isDava = (org.label || "").toLowerCase().includes("dava") || idx === 0;
         const firstName = (org.label || "").split(" ")[0] || "Tim";
         const initials = (org.label || "TM").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-        const isHighlight = idx === 0;
+
+        let avatarInner = escapeHTML(initials);
+        let avatarStyle = "";
+        let avatarCls = "bg-slate-100 dark:bg-[#262629] border-slate-200 dark:border-white/10 text-slate-700 dark:text-white";
+
+        if (isDava) {
+          avatarCls = "border-[#FF6B1A] text-[#FF7A2F] bg-[#FF6B1A]/20";
+          if (profType === "image" && prof.avatarDataUrl) {
+            avatarInner = `<img src="${prof.avatarDataUrl}" alt="${escapeHTML(firstName)}" class="w-full h-full object-cover">`;
+            avatarCls = "border-[#FF6B1A]";
+          } else if (profType === "preset" && profPreset) {
+            avatarInner = profPreset.svg;
+            avatarStyle = `background: ${profPreset.bg};`;
+            avatarCls = "border-[#FF6B1A]";
+          }
+        }
+
         return `
           <button type="button" onclick="quickJump('absensi', 'gaji')" class="cursor-pointer flex flex-col items-center gap-1.5 shrink-0 group">
-            <span class="w-11 h-11 rounded-full flex items-center justify-center text-xs font-bold border transition-all group-hover:scale-105 ${isHighlight ? 'bg-[#FF6B1A]/20 border-[#FF6B1A] text-[#FF7A2F]' : 'bg-slate-100 dark:bg-[#262629] border-slate-200 dark:border-white/10 text-slate-700 dark:text-white'}">${escapeHTML(initials)}</span>
+            <span class="w-12 h-12 rounded-full flex items-center justify-center text-xs font-bold border overflow-hidden transition-all group-hover:scale-105 ${avatarCls}" style="${avatarStyle}">${avatarInner}</span>
             <span class="text-[11px] font-medium text-slate-600 dark:text-[#9CA3AF] max-w-[54px] truncate">${escapeHTML(firstName)}</span>
           </button>
         `;
