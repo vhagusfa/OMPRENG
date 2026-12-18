@@ -641,6 +641,14 @@
       justify-content: center;
       padding: 0 14px;
       pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+
+    body.modal-open .floating-nav-wrap {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(24px) !important;
     }
 
     @keyframes nav-float {
@@ -1763,7 +1771,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL PRATINJAU KERTAS F4 (215 x 330 mm) DENGAN MARGIN GUIDES 0,5 CM   -->
   <!-- ===================================================================== -->
-  <div id="preview-modal" class="hidden fixed inset-0 z-[300] bg-slate-950/88 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5" role="dialog" aria-modal="true" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+  <div id="preview-modal" class="hidden fixed inset-0 z-[300] bg-slate-950/88 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5" role="dialog" aria-modal="true" style="z-index: 300; padding-bottom: max(12px, env(safe-area-inset-bottom));">
     <div class="glass-modal-panel w-full max-w-4xl max-h-[88dvh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200/50 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
@@ -1783,7 +1791,7 @@
         <div id="preview-sheets-wrapper" class="w-full flex flex-col items-center gap-5 pb-2"></div>
       </div>
 
-      <div class="px-4 py-3 border-t border-slate-200/50 dark:border-white/10 flex items-center justify-end gap-2.5 shrink-0 bg-white/90 dark:bg-[#1B1B1D]/95">
+      <div class="px-4 py-3 border-t border-slate-200/50 dark:border-white/10 flex flex-wrap items-center justify-end gap-2.5 shrink-0 bg-white/95 dark:bg-[#1B1B1D]">
         <button type="button" onclick="closePreviewModal()" class="cursor-pointer px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-[#E0E0E0] border border-slate-300 dark:border-white/20 hover:bg-white/10 transition-all">Kembali Edit</button>
         <button type="button" onclick="closePreviewModal(); generateAndDownloadPDF();" class="cursor-pointer px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#FF6B1A] hover:bg-[#EA580C] shadow-md transition-all">Unduh PDF F4 Sekarang</button>
       </div>
@@ -5831,13 +5839,35 @@
       `;
 
       document.getElementById("preview-modal").classList.remove("hidden");
+      document.body.classList.add("modal-open");
       document.body.style.overflow = "hidden";
     }
 
     function closePreviewModal() {
       document.getElementById("preview-modal").classList.add("hidden");
-      document.body.style.overflow = "";
+      syncModalOpenState();
     }
+
+    function syncModalOpenState() {
+      const hasOpenModal = Array.from(document.querySelectorAll('[role="dialog"]')).some(el => !el.classList.contains("hidden"));
+      document.body.classList.toggle("modal-open", hasOpenModal);
+      document.body.style.overflow = hasOpenModal ? "hidden" : "";
+    }
+
+    (function setupModalNavGuard() {
+      const init = () => {
+        const dialogs = document.querySelectorAll('[role="dialog"]');
+        if (!dialogs.length || typeof MutationObserver === "undefined") return;
+        const obs = new MutationObserver(syncModalOpenState);
+        dialogs.forEach(d => obs.observe(d, { attributes: true, attributeFilter: ["class"] }));
+        syncModalOpenState();
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
 
     async function generateAndDownloadPDF() {
       syncPdfHeaderInputsToState();
