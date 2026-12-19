@@ -827,7 +827,47 @@
       box-shadow: 0 0 10px rgba(0, 120, 244, 0.65);
       cursor: pointer;
     }
-  </style>
+  
+    /* ===================================================================
+       KAMERA STAMP (TIMEMARK-STYLE WATERMARK & TEMPLATE)
+       =================================================================== */
+    #modal-stamp-camera .stamp-switch {
+      position: relative;
+      display: inline-flex;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: background 0.18s ease;
+      cursor: pointer;
+    }
+    #modal-stamp-camera .stamp-switch.is-on {
+      background: #22C55E;
+    }
+    #modal-stamp-camera .stamp-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      transition: transform 0.18s ease;
+    }
+    #modal-stamp-camera .stamp-switch.is-on::after {
+      transform: translateX(20px);
+    }
+    @keyframes stampFlash {
+      0% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+    .stamp-flash-active {
+      animation: stampFlash 0.22s ease-out forwards;
+    }
+</style>
 </head>
 <body class="text-slate-900 dark:text-[#FFFFFF] antialiased selection:bg-[#FF6B1A]/30">
 
@@ -1032,11 +1072,15 @@
       </div>
 
       <!-- 5. Grafik Batang Analitik (H / M / B / T) ala layar kanan atas -->
-      <div class="space-y-4 pt-2">
-        <div class="flex items-center justify-between">
+      <div class="space-y-3.5 pt-2">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-xs text-slate-500 dark:text-[#9CA3AF]">Statistik Limbah</p>
+            <p class="text-xs text-slate-500 dark:text-[#9CA3AF]">Statistik Limbah <span id="chartRangeLabel" class="text-[11px] font-medium text-[#FF6B1A] dark:text-[#FF7A2F]">• Harian</span></p>
             <h3 id="chartTotalMetric" class="text-[28px] font-bold text-slate-900 dark:text-white tabular-nums leading-tight mt-0.5">0 KG</h3>
+          </div>
+          <div id="chartSelectedBadge" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-[#FF6B1A]/15 border border-[#FF6B1A]/35 text-right">
+            <p id="chartSelectedDate" class="text-[10px] font-medium text-slate-600 dark:text-[#E0E0E0] leading-tight">-</p>
+            <p id="chartSelectedVal" class="text-xs font-bold text-[#FF6B1A] dark:text-[#FF7A2F] tabular-nums leading-tight mt-0.5">0 KG</p>
           </div>
         </div>
         <div class="grid grid-cols-4 gap-2">
@@ -1045,7 +1089,7 @@
           <button type="button" onclick="setAnalyticsRange('B')" data-chart-range="B" class="cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all">B</button>
           <button type="button" onclick="setAnalyticsRange('T')" data-chart-range="T" class="cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all">T</button>
         </div>
-        <div id="emberBarChart" class="h-36 flex items-end justify-between gap-2.5 pt-2 px-1"></div>
+        <div id="emberBarChart" class="h-44 flex items-end justify-between gap-2.5 pt-6 px-1"></div>
       </div>
 
       <!-- 6. Ringkasan Operasional (Scheduled Payments style: bingkai #1B1B1D, ikon jelas, font putih tegas) -->
@@ -1794,6 +1838,209 @@
       <div class="px-4 py-3 border-t border-slate-200/50 dark:border-white/10 flex flex-wrap items-center justify-end gap-2.5 shrink-0 bg-white/95 dark:bg-[#1B1B1D]">
         <button type="button" onclick="closePreviewModal()" class="cursor-pointer px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-[#E0E0E0] border border-slate-300 dark:border-white/20 hover:bg-white/10 transition-all">Kembali Edit</button>
         <button type="button" onclick="closePreviewModal(); generateAndDownloadPDF();" class="cursor-pointer px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#FF6B1A] hover:bg-[#EA580C] shadow-md transition-all">Unduh PDF F4 Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KAMERA STAMP (ALA TIMEMARK DENGAN EDIT TEMPLAT)                 -->
+  <!-- ===================================================================== -->
+  <div id="modal-stamp-camera" class="hidden fixed inset-0 bg-black flex flex-col justify-between overflow-hidden select-none" role="dialog" aria-modal="true" style="z-index: 350;">
+    <!-- Top Controls -->
+    <div class="shrink-0 flex items-center justify-between gap-2 px-3 pb-2.5 bg-black/95 text-white border-b border-white/10" style="padding-top: max(12px, env(safe-area-inset-top));">
+      <button type="button" onclick="closeStampCamera()" aria-label="Tutup kamera" class="cursor-pointer w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <button type="button" onclick="refreshStampGps(true)" class="cursor-pointer px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 text-[11px] font-semibold min-w-0 max-w-[65%] transition-all">
+        <span id="stamp-gps-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+        <span id="stamp-gps-status" class="truncate">Mencari GPS...</span>
+      </button>
+
+      <button type="button" onclick="flipStampCamera()" aria-label="Ganti kamera" class="cursor-pointer w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h3l2-2h6l2 2h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 13a2.5 2.5 0 014.4-1.6m.6 1.6a2.5 2.5 0 01-4.4 1.6"></path></svg>
+      </button>
+    </div>
+
+    <!-- Live Camera Viewfinder + Watermark Overlay -->
+    <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center overflow-hidden">
+      <video id="stamp-video" playsinline autoplay muted class="w-full h-full object-cover transition-transform duration-150 origin-center"></video>
+
+      <!-- Flash effect on capture -->
+      <div id="stamp-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0"></div>
+
+      <!-- Permission / Error fallback -->
+      <div id="stamp-error-box" class="hidden absolute inset-0 bg-[#111113]/95 flex flex-col items-center justify-center gap-3 px-6 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-[#FF6B1A]/15 text-[#FF6B1A] flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h2l1.5-2h7L17 5h2a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16"></path></svg>
+        </div>
+        <p id="stamp-error-text" class="text-sm font-semibold text-white">Akses kamera tidak tersedia.</p>
+        <p class="text-xs text-[#9CA3AF] max-w-xs">Izinkan akses kamera pada browser Safari/Chrome atau gunakan tombol Galeri untuk memilih foto.</p>
+        <div class="flex items-center gap-2 mt-1">
+          <button type="button" onclick="startStampVideoStream()" class="cursor-pointer px-4 py-2 rounded-xl bg-[#FF6B1A] text-white text-xs font-bold">Coba Lagi</button>
+          <button type="button" onclick="triggerGalleryFromStamp()" class="cursor-pointer px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold">Buka Galeri</button>
+        </div>
+      </div>
+
+      <!-- Zoom Switcher (right edge like Timemark) -->
+      <div class="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
+        <button type="button" data-stamp-zoom="2" onclick="setStampZoom(2)" class="stamp-zoom-btn cursor-pointer w-8 h-8 rounded-full bg-black/55 border border-white/25 text-white text-[10px] font-bold flex items-center justify-center backdrop-blur-xs">2x</button>
+        <button type="button" data-stamp-zoom="1.5" onclick="setStampZoom(1.5)" class="stamp-zoom-btn cursor-pointer w-8 h-8 rounded-full bg-black/55 border border-white/25 text-white text-[10px] font-bold flex items-center justify-center backdrop-blur-xs">1.5x</button>
+        <button type="button" data-stamp-zoom="1" onclick="setStampZoom(1)" class="stamp-zoom-btn cursor-pointer w-8 h-8 rounded-full bg-[#FACC15] border border-[#FACC15] text-black text-[10px] font-bold flex items-center justify-center shadow">1x</button>
+      </div>
+
+      <!-- Timemark-style Watermark Live Preview Overlay -->
+      <div id="stamp-overlay-wrap" class="pointer-events-none absolute left-3 bottom-3 right-14 z-10 flex flex-col items-start gap-1.5 max-w-[320px]">
+        <!-- Top badge: Time + Logo -->
+        <div id="stamp-ov-top" class="flex items-center gap-2.5 bg-white/95 rounded-lg px-2.5 py-1.5 shadow-md">
+          <div id="stamp-ov-time-wrap" class="flex items-baseline gap-1 text-[#0F294A]">
+            <span id="stamp-ov-time" class="text-xl font-extrabold leading-none tracking-tight font-mono-num">00:00</span>
+            <span class="text-[10px] font-bold">WIB</span>
+          </div>
+          <img id="stamp-ov-logo" alt="Logo" class="hidden h-7 w-7 rounded-full object-cover border border-slate-200">
+        </div>
+
+        <!-- Yellow bar details: Date, Address, Coordinates -->
+        <div id="stamp-ov-meta" class="border-l-[3px] border-[#FACC15] pl-2 py-0.5 text-white text-[11px] leading-snug drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] space-y-0.5">
+          <div id="stamp-ov-date" class="font-bold">Sabtu, 19 Desember 2026</div>
+          <div id="stamp-ov-address" class="text-white/95">Jalan Raya Ngantang, Kabupaten Malang</div>
+          <div id="stamp-ov-coords" class="text-white/90 font-mono-num text-[10px]">7.848527°S, 112.373805°E</div>
+        </div>
+
+        <!-- Custom notes -->
+        <div id="stamp-ov-notes" class="text-white text-[11px] font-semibold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] space-y-0.5">
+          <div id="stamp-ov-note1">SPPG Sumberagung 02</div>
+          <div id="stamp-ov-note2">Dishwasher</div>
+        </div>
+
+        <!-- Verification Code -->
+        <div id="stamp-ov-code-wrap" class="flex items-center gap-1 text-white/90 text-[9.5px] font-mono-num drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+          <svg class="w-3 h-3 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"></path></svg>
+          <span>Kode Foto: <strong id="stamp-ov-code">OMPRENG0001</strong></span>
+        </div>
+      </div>
+
+      <!-- Active category pill (top left) -->
+      <div class="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-1.5">
+        <span id="stamp-cat-label" class="px-2.5 py-1 rounded-full bg-black/55 border border-white/15 text-white text-[10.5px] font-semibold backdrop-blur-xs">Kategori 1</span>
+        <span id="stamp-shot-count" class="px-2 py-1 rounded-full bg-[#FF6B1A] text-white text-[10.5px] font-bold font-mono-num">0 Foto</span>
+      </div>
+    </div>
+
+    <!-- Bottom Camera Control Dock -->
+    <div class="shrink-0 bg-black/95 border-t border-white/10 px-6 pt-3.5" style="padding-bottom: max(18px, env(safe-area-inset-bottom));">
+      <div class="max-w-sm mx-auto flex items-center justify-between">
+        <button type="button" onclick="triggerGalleryFromStamp()" class="cursor-pointer flex flex-col items-center gap-1 text-white/90 hover:text-white active:scale-95 transition-all w-16">
+          <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 20"></path></svg>
+          </span>
+          <span class="text-[10.5px] font-semibold">Galeri</span>
+        </button>
+
+        <button type="button" id="stamp-shutter-btn" onclick="captureStampPhoto()" aria-label="Ambil foto" class="cursor-pointer w-[72px] h-[72px] rounded-full border-4 border-white flex items-center justify-center active:scale-90 transition-transform shadow-lg">
+          <span class="w-[56px] h-[56px] rounded-full bg-white hover:bg-slate-100 block"></span>
+        </button>
+
+        <button type="button" onclick="openStampTemplateSheet()" class="cursor-pointer flex flex-col items-center gap-1 text-white/90 hover:text-white active:scale-95 transition-all w-16">
+          <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path stroke-linecap="round" d="M8 9h8M8 13h6M8 17h4"></path></svg>
+          </span>
+          <span class="text-[10.5px] font-semibold">Templat</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide-up Edit Templat Sheet (ala Timemark) -->
+    <div id="stamp-template-sheet" class="hidden absolute inset-0 z-30 bg-black/60 flex items-end justify-center">
+      <div class="w-full max-w-md bg-[#1B1B1D] border-t border-white/15 rounded-t-3xl max-h-[82dvh] flex flex-col text-white shadow-2xl">
+        <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+          <h3 class="text-base font-bold">Edit Templat</h3>
+          <button type="button" onclick="closeStampTemplateSheet()" aria-label="Tutup templat" class="cursor-pointer w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-y-auto px-5 py-3 space-y-2.5">
+          <!-- Logo -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold">Logo</span>
+              <button type="button" id="tpl-toggle-logo" onclick="toggleStampField('showLogo')" class="stamp-switch" aria-label="Toggle logo"></button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" id="stamp-logo-input" accept="image/*" class="hidden" onchange="handleStampLogoUpload(this)">
+              <button type="button" onclick="document.getElementById('stamp-logo-input').click()" class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Unggah Logo</button>
+              <button type="button" onclick="clearStampLogo()" class="cursor-pointer px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-[11px] font-semibold">Hapus Logo</button>
+            </div>
+          </div>
+
+          <!-- Waktu & Tanggal -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold">Waktu (WIB)</div>
+              <div id="tpl-preview-time" class="text-[11px] text-[#9CA3AF] font-mono-num">23:14 WIB</div>
+            </div>
+            <button type="button" id="tpl-toggle-time" onclick="toggleStampField('showTime')" class="stamp-switch" aria-label="Toggle waktu"></button>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold">Tanggal</div>
+              <div id="tpl-preview-date" class="text-[11px] text-[#9CA3AF]">Sabtu, 19 Desember 2026</div>
+            </div>
+            <button type="button" id="tpl-toggle-date" onclick="toggleStampField('showDate')" class="stamp-switch" aria-label="Toggle tanggal"></button>
+          </div>
+
+          <!-- Alamat -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold">Alamat</span>
+              <button type="button" id="tpl-toggle-address" onclick="toggleStampField('showAddress')" class="stamp-switch" aria-label="Toggle alamat"></button>
+            </div>
+            <input type="text" id="tpl-input-address" oninput="updateStampFieldText('addressText', this.value)" placeholder="Contoh: Jalan Raya Ngantang, Malang" class="w-full px-3 py-2 rounded-xl bg-[#1B1B1D] border border-white/10 text-xs text-white focus:outline-none focus:border-[#FF6B1A]">
+          </div>
+
+          <!-- Koordinat -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold">Koordinat GPS</span>
+              <button type="button" id="tpl-toggle-coords" onclick="toggleStampField('showCoords')" class="stamp-switch" aria-label="Toggle koordinat"></button>
+            </div>
+            <input type="text" id="tpl-input-coords" oninput="updateStampFieldText('coordsText', this.value)" placeholder="Contoh: 7.848527°S, 112.373805°E" class="w-full px-3 py-2 rounded-xl bg-[#1B1B1D] border border-white/10 text-xs text-white font-mono-num focus:outline-none focus:border-[#FF6B1A]">
+          </div>
+
+          <!-- Catatan 1 (SPPG) -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold">Catatan 1</span>
+              <button type="button" id="tpl-toggle-note1" onclick="toggleStampField('showNote1')" class="stamp-switch" aria-label="Toggle catatan 1"></button>
+            </div>
+            <input type="text" id="tpl-input-note1" oninput="updateStampFieldText('note1', this.value)" placeholder="Contoh: SPPG Sumberagung 02" class="w-full px-3 py-2 rounded-xl bg-[#1B1B1D] border border-white/10 text-xs text-white focus:outline-none focus:border-[#FF6B1A]">
+          </div>
+
+          <!-- Catatan 2 (Dishwasher) -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold">Catatan 2</span>
+              <button type="button" id="tpl-toggle-note2" onclick="toggleStampField('showNote2')" class="stamp-switch" aria-label="Toggle catatan 2"></button>
+            </div>
+            <input type="text" id="tpl-input-note2" oninput="updateStampFieldText('note2', this.value)" placeholder="Contoh: Dishwasher" class="w-full px-3 py-2 rounded-xl bg-[#1B1B1D] border border-white/10 text-xs text-white focus:outline-none focus:border-[#FF6B1A]">
+          </div>
+
+          <!-- Kode Foto -->
+          <div class="p-3 rounded-2xl bg-[#262629] border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold">Kode Foto: verifikasi keaslian</div>
+              <div class="text-[11px] text-[#9CA3AF]">Kode unik otomatis per foto</div>
+            </div>
+            <button type="button" id="tpl-toggle-code" onclick="toggleStampField('showCode')" class="stamp-switch" aria-label="Toggle kode foto"></button>
+          </div>
+        </div>
+
+        <div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between gap-3 shrink-0" style="padding-bottom: max(14px, env(safe-area-inset-bottom));">
+          <button type="button" onclick="resetStampTemplateDefaults()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Reset</button>
+          <button type="button" onclick="closeStampTemplateSheet()" class="cursor-pointer flex-1 py-2.5 rounded-xl bg-[#FF6B1A] hover:bg-[#EA580C] text-xs font-bold text-white shadow">Selesai</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3911,6 +4158,8 @@
 
     // ==================== DARK EMBER UI WIDGETS (PROGRESS, BAR CHART, VOLUNTEERS, FILTER) ====================
     let currentAnalyticsRange = "H";
+    let selectedAnalyticsBarIdx = null;
+    let lastAnalyticsBars = [];
     let currentSaldoFilter = "all";
 
     function animateCounterValue(el, targetValue, formatter = rp) {
@@ -3936,12 +4185,22 @@
 
     function setAnalyticsRange(range) {
       currentAnalyticsRange = range;
+      selectedAnalyticsBarIdx = null;
       document.querySelectorAll("[data-chart-range]").forEach(btn => {
         const active = btn.getAttribute("data-chart-range") === range;
         btn.className = active
           ? "cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-[#FF6B1A] text-white transition-all"
           : "cursor-pointer py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242426] text-slate-500 dark:text-[#9CA3AF] transition-all";
       });
+      renderEmberBarChart();
+    }
+
+    function selectAnalyticsBar(idx) {
+      if (selectedAnalyticsBarIdx === idx) {
+        selectedAnalyticsBarIdx = null;
+      } else {
+        selectedAnalyticsBarIdx = idx;
+      }
       renderEmberBarChart();
     }
 
@@ -3953,55 +4212,154 @@
       return `${String(dt.getDate()).padStart(2, "0")} ${bln[dt.getMonth()]}`;
     }
 
+    function formatFullChartDate(dt) {
+      if (!dt) return "-";
+      const bln = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      return `${dt.getDate()} ${bln[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function aggregateLimbahBarsByRange(list, range) {
+      const blnShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const blnFull = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+      const valid = list
+        .map(item => {
+          const iso = normalizeDateISO(item.tanggal);
+          const dt = parseLocalDate(iso);
+          const val = Number(item.totalKg) || 0;
+          return dt ? { iso, dt, val } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.dt - b.dt);
+
+      if (valid.length === 0) return [];
+
+      const bucketMap = new Map();
+
+      valid.forEach(({ iso, dt, val }) => {
+        let key = iso;
+        let label = formatShortChartDate(iso);
+        let detailLabel = formatFullChartDate(dt);
+        let sortTs = dt.getTime();
+
+        if (range === "M") {
+          // Senin sebagai awal minggu
+          const day = dt.getDay();
+          const diffToMon = (day === 0 ? -6 : 1 - day);
+          const mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + diffToMon);
+          const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+          key = `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, "0")}-${String(mon.getDate()).padStart(2, "0")}`;
+          label = `${String(mon.getDate()).padStart(2, "0")}-${String(sun.getDate()).padStart(2, "0")}`;
+          detailLabel = `${mon.getDate()} ${blnShort[mon.getMonth()]} - ${sun.getDate()} ${blnShort[sun.getMonth()]} ${sun.getFullYear()}`;
+          sortTs = mon.getTime();
+        } else if (range === "B") {
+          const y = dt.getFullYear();
+          const m = dt.getMonth();
+          key = `${y}-${String(m + 1).padStart(2, "0")}`;
+          label = `${blnShort[m]} ${String(y).slice(-2)}`;
+          detailLabel = `${blnFull[m]} ${y}`;
+          sortTs = new Date(y, m, 1).getTime();
+        } else if (range === "T") {
+          const y = dt.getFullYear();
+          key = `${y}`;
+          label = `${y}`;
+          detailLabel = `Tahun ${y}`;
+          sortTs = new Date(y, 0, 1).getTime();
+        }
+
+        if (!bucketMap.has(key)) {
+          bucketMap.set(key, { key, label, detailLabel, val: 0, count: 0, sortTs });
+        }
+        const b = bucketMap.get(key);
+        b.val += val;
+        b.count += 1;
+      });
+
+      const allSorted = Array.from(bucketMap.values()).sort((a, b) => a.sortTs - b.sortTs);
+      const limit = range === "H" ? 7 : range === "M" ? 7 : range === "B" ? 6 : 5;
+      return allSorted.slice(-limit).map(b => ({
+        ...b,
+        val: Math.round(b.val * 100) / 100
+      }));
+    }
+
     function renderEmberBarChart() {
       const container = document.getElementById("emberBarChart");
       const metricEl = document.getElementById("chartTotalMetric");
+      const rangeLblEl = document.getElementById("chartRangeLabel");
+      const selectedBadge = document.getElementById("chartSelectedBadge");
+      const selectedDateEl = document.getElementById("chartSelectedDate");
+      const selectedValEl = document.getElementById("chartSelectedVal");
       if (!container) return;
 
-      const list = (appData && appData.limbah && appData.limbah.inputList) || [];
-      let bars = [];
+      const rangeNames = { H: "Harian", M: "Mingguan", B: "Bulanan", T: "Tahunan" };
+      if (rangeLblEl) rangeLblEl.textContent = `• ${rangeNames[currentAnalyticsRange] || "Harian"}`;
 
-      if (list.length > 0) {
-        const recent = list.slice(0, 7).reverse();
-        bars = recent.map(item => ({
-          label: formatShortChartDate(item.tanggal),
-          val: Number(item.totalKg) || 0
-        }));
-      }
+      const list = (appData && appData.limbah && appData.limbah.inputList) || [];
+      let bars = aggregateLimbahBarsByRange(list, currentAnalyticsRange);
+
       if (bars.length === 0) {
         bars = [
-          { label: "Sen", val: 18 },
-          { label: "Sel", val: 24 },
-          { label: "Rab", val: 36 },
-          { label: "Kam", val: 28 },
-          { label: "Jum", val: 42 },
-          { label: "Sab", val: 22 }
+          { label: "Sen", detailLabel: "Senin (contoh)", val: 18, count: 1 },
+          { label: "Sel", detailLabel: "Selasa (contoh)", val: 24, count: 1 },
+          { label: "Rab", detailLabel: "Rabu (contoh)", val: 36, count: 1 },
+          { label: "Kam", detailLabel: "Kamis (contoh)", val: 28, count: 1 },
+          { label: "Jum", detailLabel: "Jumat (contoh)", val: 42, count: 1 },
+          { label: "Sab", detailLabel: "Sabtu (contoh)", val: 22, count: 1 }
         ];
       }
 
-      const totalKg = bars.reduce((s, b) => s + b.val, 0);
+      lastAnalyticsBars = bars;
+
+      const totalKg = Math.round(bars.reduce((s, b) => s + b.val, 0) * 100) / 100;
       if (metricEl) metricEl.textContent = `${totalKg.toLocaleString("id-ID", { maximumFractionDigits: 2 })} KG`;
 
-      const maxVal = Math.max(10, Math.ceil(Math.max(...bars.map(b => b.val)) / 10) * 10);
+      const rawMax = Math.max(...bars.map(b => b.val), 10);
+      const stepUnit = rawMax > 500 ? 100 : rawMax > 100 ? 50 : 10;
+      const maxVal = Math.max(stepUnit, Math.ceil(rawMax / stepUnit) * stepUnit);
       const peakIdx = bars.reduce((best, b, i) => (b.val > bars[best].val ? i : best), 0);
+
+      if (selectedAnalyticsBarIdx !== null && selectedAnalyticsBarIdx >= bars.length) {
+        selectedAnalyticsBarIdx = null;
+      }
+      const activeIdx = selectedAnalyticsBarIdx !== null ? selectedAnalyticsBarIdx : peakIdx;
+
+      if (selectedBadge && selectedDateEl && selectedValEl) {
+        const activeBar = bars[selectedAnalyticsBarIdx];
+        if (selectedAnalyticsBarIdx !== null && activeBar) {
+          selectedBadge.classList.remove("hidden");
+          const suffix = activeBar.count > 1 ? ` (${activeBar.count} input)` : "";
+          selectedDateEl.textContent = `${activeBar.detailLabel}${suffix}`;
+          selectedValEl.textContent = `${activeBar.val.toLocaleString("id-ID", { maximumFractionDigits: 2 })} KG`;
+        } else {
+          selectedBadge.classList.add("hidden");
+        }
+      }
+
+      const formatAxis = (v) => (v >= 1000 ? `${(v / 1000).toFixed(1).replace(".", ",")}t` : `${v}kg`);
 
       const yAxisHTML = `
         <div class="flex flex-col justify-between h-full pb-5 pr-2 text-[10px] font-medium text-slate-400 dark:text-[#9CA3AF] tabular-nums shrink-0">
-          <span>${maxVal}kg</span>
-          <span>${Math.round(maxVal * 0.66)}kg</span>
-          <span>${Math.round(maxVal * 0.33)}kg</span>
+          <span>${formatAxis(maxVal)}</span>
+          <span>${formatAxis(Math.round(maxVal * 0.66))}</span>
+          <span>${formatAxis(Math.round(maxVal * 0.33))}</span>
           <span>0kg</span>
         </div>
       `;
 
       const barsHTML = bars.map((b, idx) => {
-        const heightPct = Math.max(12, Math.round((b.val / maxVal) * 100));
-        const isPeak = idx === peakIdx;
+        const heightPct = b.val <= 0 ? 6 : Math.max(12, Math.round((b.val / maxVal) * 100));
+        const isActive = idx === activeIdx;
+        const isSelected = idx === selectedAnalyticsBarIdx;
+        const valShort = b.val.toLocaleString("id-ID", { maximumFractionDigits: 2 });
         return `
-          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group cursor-pointer min-w-0" title="${escapeHTML(b.label)}: ${b.val} KG">
-            <div class="w-3.5 sm:w-4 rounded-full transition-all duration-300 ${isPeak ? 'bg-[#FF6B1A] shadow-[0_0_14px_rgba(255,107,26,0.45)]' : 'bg-slate-200 dark:bg-[#2E2E32] group-hover:bg-[#FF6B1A]/60'}" style="height: ${heightPct}%;"></div>
-            <span class="text-[10px] font-medium text-slate-500 dark:text-[#9CA3AF] truncate max-w-full">${escapeHTML(b.label)}</span>
-          </div>
+          <button type="button" onclick="selectAnalyticsBar(${idx})" aria-label="${escapeHTML(b.detailLabel)}: ${valShort} KG" class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group cursor-pointer min-w-0 focus:outline-none">
+            <div class="relative w-full flex-1 flex flex-col items-center justify-end min-h-0">
+              ${isSelected ? `<span class="mb-1.5 px-1.5 py-0.5 rounded-md bg-[#FF6B1A] text-white text-[9.5px] font-bold tabular-nums leading-none whitespace-nowrap shadow-sm">${valShort}</span>` : ""}
+              <div class="w-4 sm:w-5 rounded-full transition-all duration-300 ${isActive ? 'bg-[#FF6B1A] shadow-[0_0_14px_rgba(255,107,26,0.45)]' : 'bg-slate-200 dark:bg-[#2E2E32] group-hover:bg-[#FF6B1A]/60'}" style="height: ${heightPct}%;"></div>
+            </div>
+            <span class="text-[10px] font-medium truncate max-w-full ${isSelected ? 'text-[#FF6B1A] dark:text-[#FF7A2F] font-bold' : 'text-slate-500 dark:text-[#9CA3AF]'}">${escapeHTML(b.label)}</span>
+          </button>
         `;
       }).join("");
 
@@ -4322,9 +4680,14 @@
               <p class="text-xs text-slate-500 dark:text-[#E0E0E0]/80 mt-0.5 font-mono-num">Masuk ${jamTampil} • Hadir Gaji: ${item.hadirTotal} org • ${rp(item.gajiPerOrang)}/org</p>
               <p class="text-xs text-slate-400 dark:text-[#E0E0E0]/60 font-mono-num">Anggaran: ${rp(item.anggaranHarian)}</p>
             </div>
-            <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">
-              WA
-            </button>
+            <div class="flex flex-col items-stretch gap-1.5 shrink-0">
+              <button type="button" onclick="kirimWAAbsensiIdx(${idx})" class="cursor-pointer px-3 py-1.5 bg-[#FF6B1A]/15 text-[#FF6B1A] dark:text-[#FF7A2F] border border-[#FF6B1A]/35 rounded-xl text-xs font-semibold hover:bg-[#FF6B1A]/25 transition-all">
+                WA
+              </button>
+              <button type="button" onclick="editAbsensiIdx(${idx})" aria-label="Edit manual absensi" title="Edit manual absensi" class="cursor-pointer px-3 py-1.5 bg-slate-200/80 dark:bg-[#262629] text-slate-700 dark:text-[#E0E0E0] border border-slate-300/70 dark:border-white/15 rounded-xl text-xs font-semibold hover:border-[#FF6B1A] hover:text-[#FF6B1A] flex items-center justify-center transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 7.125L16.862 4.487"></path></svg>
+              </button>
+            </div>
           </div>
         `;
       });
@@ -4338,6 +4701,29 @@
       const davaStatus = meta.davaStatus || "Hadir";
       const teks = buatTeksAbsensiWA(tglNorm, jamMasuk, item.status || [], davaStatus);
       prosesKirimWA(teks, `Absensi ${formatHariTanggalID(tglNorm)} siap dikirim.`, true);
+    }
+
+    function editAbsensiIdx(idx) {
+      const item = appData && appData.absensi && appData.absensi.list ? appData.absensi.list[idx] : null;
+      if (!item) return;
+      const tglNorm = normalizeDateISO(item.tanggal);
+      const tglInput = document.getElementById("absTanggal");
+      const formEl = document.getElementById("formAbsensi");
+      const btn = document.getElementById("btnSimpanAbsensi");
+      if (!tglInput || !formEl) return;
+
+      tglInput.value = tglNorm;
+      cekTanggalAbsensi();
+
+      if (btn) btn.innerText = "Simpan Perubahan Absensi";
+
+      // Highlight form briefly so user notices edit mode
+      const card = formEl.closest(".rounded-2xl") || formEl;
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      card.classList.add("ring-2", "ring-[#FF6B1A]/70");
+      setTimeout(() => card.classList.remove("ring-2", "ring-[#FF6B1A]/70"), 1800);
+
+      showAppToast(`Mode edit: ${formatHariTanggalID(tglNorm)}. Ubah data lalu simpan.`);
     }
 
     document.getElementById("formAbsensi").addEventListener("submit", async function(e) {
@@ -5689,9 +6075,16 @@
 
           <div>
             <input type="file" id="pdf-file-input-${cat.id}" accept="image/*" multiple class="hidden" onchange="handlePdfPhotoUpload(${index}, this)">
-            <button type="button" onclick="document.getElementById('pdf-file-input-${cat.id}').click()" class="cursor-pointer w-full py-3 px-4 rounded-xl border-2 border-dashed border-[#FF6B1A]/40 hover:border-[#FF7A2F] bg-slate-50/70 dark:bg-[#1d212c] text-xs font-semibold text-slate-700 dark:text-white transition-all">
-              ${photoCount > 0 ? "+ Tambah Foto Lagi (Galeri / Kamera)" : "+ Unggah Foto atau Ambil dari Kamera"}
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openStampCamera(${index})" class="cursor-pointer py-3 px-3 rounded-xl bg-[#FF6B1A] hover:bg-[#EA580C] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.98]">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h2l1.5-2h7L17 5h2a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+                <span>Kamera Stamp</span>
+              </button>
+              <button type="button" onclick="document.getElementById('pdf-file-input-${cat.id}').click()" class="cursor-pointer py-3 px-3 rounded-xl border-2 border-dashed border-[#FF6B1A]/40 hover:border-[#FF7A2F] bg-slate-50/70 dark:bg-[#1d212c] text-xs font-semibold text-slate-700 dark:text-white flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 20"></path></svg>
+                <span>${photoCount > 0 ? "Tambah Galeri" : "Galeri / File"}</span>
+              </button>
+            </div>
             ${photosGridHTML}
           </div>
         `;
@@ -6534,5 +6927,623 @@
     renderVolunteerAvatarStrip();
     muatSemuaData();
   </script>
+
+  <script>
+    const STAMP_TEMPLATE_KEY = "ompreng_stamp_template_v1";
+    const DEFAULT_STAMP_TEMPLATE = {
+      showLogo: false,
+      logoDataUrl: "",
+      showTime: true,
+      showDate: true,
+      showAddress: true,
+      addressText: "Jalan Raya Ngantang, Ngantang, Kabupaten Malang",
+      showCoords: true,
+      coordsText: "",
+      showNote1: true,
+      note1: "SPPG Sumberagung 02",
+      showNote2: true,
+      note2: "Dishwasher",
+      showCode: true
+    };
+
+    let stampTemplate = loadStampTemplate();
+    let stampCameraState = {
+      catIndex: 0,
+      stream: null,
+      facingMode: "environment",
+      zoom: 1,
+      timerId: null,
+      currentCode: "",
+      gpsManualOverride: false
+    };
+
+    function loadStampTemplate() {
+      try {
+        const raw = localStorage.getItem(STAMP_TEMPLATE_KEY);
+        if (!raw) return Object.assign({}, DEFAULT_STAMP_TEMPLATE);
+        return Object.assign({}, DEFAULT_STAMP_TEMPLATE, JSON.parse(raw));
+      } catch (e) {
+        return Object.assign({}, DEFAULT_STAMP_TEMPLATE);
+      }
+    }
+
+    function saveStampTemplate() {
+      try {
+        localStorage.setItem(STAMP_TEMPLATE_KEY, JSON.stringify(stampTemplate));
+      } catch (e) {}
+    }
+
+    function generateStampPhotoCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 12; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return out;
+    }
+
+    function formatStampClockWIB(now) {
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function formatStampDateID(now) {
+      const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      return `${hari[now.getDay()]}, ${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    function formatCoordsFromLatLon(lat, lon) {
+      const latDir = lat < 0 ? "S" : "N";
+      const lonDir = lon < 0 ? "W" : "E";
+      return `${Math.abs(lat).toFixed(6)}°${latDir}, ${Math.abs(lon).toFixed(6)}°${lonDir}`;
+    }
+
+    function refreshStampOverlayUI() {
+      const now = new Date();
+      const timeStr = formatStampClockWIB(now);
+      const dateStr = formatStampDateID(now);
+
+      const ovTop = document.getElementById("stamp-ov-top");
+      const ovTimeWrap = document.getElementById("stamp-ov-time-wrap");
+      const ovTime = document.getElementById("stamp-ov-time");
+      const ovLogo = document.getElementById("stamp-ov-logo");
+      const ovMeta = document.getElementById("stamp-ov-meta");
+      const ovDate = document.getElementById("stamp-ov-date");
+      const ovAddr = document.getElementById("stamp-ov-address");
+      const ovCoords = document.getElementById("stamp-ov-coords");
+      const ovNotes = document.getElementById("stamp-ov-notes");
+      const ovNote1 = document.getElementById("stamp-ov-note1");
+      const ovNote2 = document.getElementById("stamp-ov-note2");
+      const ovCodeWrap = document.getElementById("stamp-ov-code-wrap");
+      const ovCode = document.getElementById("stamp-ov-code");
+
+      if (ovTime) ovTime.textContent = timeStr;
+      if (ovDate) ovDate.textContent = dateStr;
+      if (ovAddr) ovAddr.textContent = stampTemplate.addressText || "";
+      if (ovCoords) ovCoords.textContent = stampTemplate.coordsText || "GPS belum tersedia";
+      if (ovNote1) ovNote1.textContent = stampTemplate.note1 || "";
+      if (ovNote2) ovNote2.textContent = stampTemplate.note2 || "";
+      if (ovCode) ovCode.textContent = stampCameraState.currentCode || generateStampPhotoCode();
+
+      const hasLogo = Boolean(stampTemplate.showLogo && stampTemplate.logoDataUrl);
+      if (ovLogo) {
+        if (hasLogo) {
+          ovLogo.src = stampTemplate.logoDataUrl;
+          ovLogo.classList.remove("hidden");
+        } else {
+          ovLogo.classList.add("hidden");
+        }
+      }
+      if (ovTimeWrap) ovTimeWrap.classList.toggle("hidden", !stampTemplate.showTime);
+      if (ovTop) ovTop.classList.toggle("hidden", !stampTemplate.showTime && !hasLogo);
+
+      if (ovDate) ovDate.classList.toggle("hidden", !stampTemplate.showDate);
+      if (ovAddr) ovAddr.classList.toggle("hidden", !stampTemplate.showAddress || !stampTemplate.addressText);
+      if (ovCoords) ovCoords.classList.toggle("hidden", !stampTemplate.showCoords || !stampTemplate.coordsText);
+      if (ovMeta) {
+        const anyMeta = stampTemplate.showDate || (stampTemplate.showAddress && stampTemplate.addressText) || (stampTemplate.showCoords && stampTemplate.coordsText);
+        ovMeta.classList.toggle("hidden", !anyMeta);
+      }
+
+      if (ovNote1) ovNote1.classList.toggle("hidden", !stampTemplate.showNote1 || !stampTemplate.note1);
+      if (ovNote2) ovNote2.classList.toggle("hidden", !stampTemplate.showNote2 || !stampTemplate.note2);
+      if (ovNotes) {
+        const anyNote = (stampTemplate.showNote1 && stampTemplate.note1) || (stampTemplate.showNote2 && stampTemplate.note2);
+        ovNotes.classList.toggle("hidden", !anyNote);
+      }
+
+      if (ovCodeWrap) ovCodeWrap.classList.toggle("hidden", !stampTemplate.showCode);
+
+      // Update template sheet previews & switches
+      const previewTime = document.getElementById("tpl-preview-time");
+      const previewDate = document.getElementById("tpl-preview-date");
+      if (previewTime) previewTime.textContent = `${timeStr} WIB`;
+      if (previewDate) previewDate.textContent = dateStr;
+
+      const toggleMap = {
+        "tpl-toggle-logo": stampTemplate.showLogo,
+        "tpl-toggle-time": stampTemplate.showTime,
+        "tpl-toggle-date": stampTemplate.showDate,
+        "tpl-toggle-address": stampTemplate.showAddress,
+        "tpl-toggle-coords": stampTemplate.showCoords,
+        "tpl-toggle-note1": stampTemplate.showNote1,
+        "tpl-toggle-note2": stampTemplate.showNote2,
+        "tpl-toggle-code": stampTemplate.showCode
+      };
+      Object.entries(toggleMap).forEach(([id, active]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("is-on", Boolean(active));
+      });
+
+      updateStampCategoryBadge();
+    }
+
+    function updateStampCategoryBadge() {
+      const cat = pdfState.categories[stampCameraState.catIndex];
+      if (!cat) return;
+      const lbl = document.getElementById("stamp-cat-label");
+      const cnt = document.getElementById("stamp-shot-count");
+      if (lbl) lbl.textContent = cat.name ? `Kategori ${stampCameraState.catIndex + 1}: ${cat.name}` : `Kategori Limbah ${stampCameraState.catIndex + 1}`;
+      if (cnt) cnt.textContent = `${cat.photos.length} Foto`;
+    }
+
+    function setStampZoom(zoomLevel) {
+      stampCameraState.zoom = zoomLevel;
+      const video = document.getElementById("stamp-video");
+      if (video) {
+        video.style.transform = zoomLevel > 1 ? `scale(${zoomLevel})` : "scale(1)";
+      }
+      document.querySelectorAll(".stamp-zoom-btn").forEach(btn => {
+        const z = Number(btn.dataset.stampZoom);
+        if (z === zoomLevel) {
+          btn.className = "stamp-zoom-btn cursor-pointer w-8 h-8 rounded-full bg-[#FACC15] border border-[#FACC15] text-black text-[10px] font-bold flex items-center justify-center shadow";
+        } else {
+          btn.className = "stamp-zoom-btn cursor-pointer w-8 h-8 rounded-full bg-black/55 border border-white/25 text-white text-[10px] font-bold flex items-center justify-center backdrop-blur-xs";
+        }
+      });
+    }
+
+    function stopStampVideoStream() {
+      if (stampCameraState.stream) {
+        stampCameraState.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+        stampCameraState.stream = null;
+      }
+      const video = document.getElementById("stamp-video");
+      if (video) video.srcObject = null;
+    }
+
+    async function startStampVideoStream() {
+      stopStampVideoStream();
+      const errorBox = document.getElementById("stamp-error-box");
+      const errorText = document.getElementById("stamp-error-text");
+      if (errorBox) errorBox.classList.add("hidden");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (errorText) errorText.textContent = "Browser tidak mendukung akses kamera langsung.";
+        if (errorBox) errorBox.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: stampCameraState.facingMode },
+            width: { ideal: 1280 },
+            height: { ideal: 960 }
+          },
+          audio: false
+        });
+        stampCameraState.stream = stream;
+        const video = document.getElementById("stamp-video");
+        if (video) {
+          video.srcObject = stream;
+          await video.play().catch(() => {});
+        }
+      } catch (err) {
+        if (errorText) errorText.textContent = "Izin kamera ditolak atau sedang dipakai aplikasi lain.";
+        if (errorBox) errorBox.classList.remove("hidden");
+      }
+    }
+
+    function refreshStampGps(showToastFeedback = false) {
+      const dot = document.getElementById("stamp-gps-dot");
+      const status = document.getElementById("stamp-gps-status");
+      if (!navigator.geolocation) {
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-rose-400 shrink-0";
+        if (status) status.textContent = "GPS Manual";
+        return;
+      }
+      if (dot) dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+      if (status) status.textContent = "Mencari GPS...";
+
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          stampTemplate.coordsText = formatCoordsFromLatLon(lat, lon);
+          saveStampTemplate();
+          const coordsInput = document.getElementById("tpl-input-coords");
+          if (coordsInput) coordsInput.value = stampTemplate.coordsText;
+
+          if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+          if (status) status.textContent = "GPS Aktif";
+          refreshStampOverlayUI();
+
+          try {
+            const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=id`);
+            if (resp.ok) {
+              const data = await resp.json();
+              const a = data.address || {};
+              const parts = [
+                a.road || a.pedestrian || a.neighbourhood || "",
+                a.suburb || a.village || a.town || a.municipality || "",
+                a.county || a.city || a.state_district || "",
+                a.state || ""
+              ].filter(Boolean);
+              const cleanAddr = parts.length > 0 ? parts.join(", ") : (data.display_name || "");
+              if (cleanAddr) {
+                stampTemplate.addressText = cleanAddr;
+                saveStampTemplate();
+                const addrInput = document.getElementById("tpl-input-address");
+                if (addrInput) addrInput.value = cleanAddr;
+                refreshStampOverlayUI();
+              }
+            }
+          } catch (e) {}
+
+          if (showToastFeedback) showAppToast("Lokasi GPS berhasil diperbarui.");
+        },
+        () => {
+          if (dot) dot.className = "w-2 h-2 rounded-full bg-rose-400 shrink-0";
+          if (status) status.textContent = "GPS Manual";
+          if (showToastFeedback) showAppToast("GPS tidak aktif. Anda bisa isi alamat manual di Templat.");
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    async function openStampCamera(catIndex) {
+      stampCameraState.catIndex = catIndex;
+      stampCameraState.currentCode = generateStampPhotoCode();
+      setStampZoom(1);
+
+      const modal = document.getElementById("modal-stamp-camera");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      syncStampTemplateInputs();
+      refreshStampOverlayUI();
+      if (typeof syncModalOpenState === "function") syncModalOpenState();
+
+      if (stampCameraState.timerId) clearInterval(stampCameraState.timerId);
+      stampCameraState.timerId = setInterval(refreshStampOverlayUI, 1000);
+
+      refreshStampGps(false);
+      await startStampVideoStream();
+    }
+
+    function closeStampCamera() {
+      stopStampVideoStream();
+      if (stampCameraState.timerId) {
+        clearInterval(stampCameraState.timerId);
+        stampCameraState.timerId = null;
+      }
+      const sheet = document.getElementById("stamp-template-sheet");
+      if (sheet) sheet.classList.add("hidden");
+      const modal = document.getElementById("modal-stamp-camera");
+      if (modal) modal.classList.add("hidden");
+      if (typeof syncModalOpenState === "function") syncModalOpenState();
+    }
+
+    async function flipStampCamera() {
+      stampCameraState.facingMode = stampCameraState.facingMode === "environment" ? "user" : "environment";
+      await startStampVideoStream();
+    }
+
+    function triggerGalleryFromStamp() {
+      const cat = pdfState.categories[stampCameraState.catIndex];
+      closeStampCamera();
+      if (cat) {
+        const input = document.getElementById(`pdf-file-input-${cat.id}`);
+        if (input) input.click();
+      }
+    }
+
+    function syncStampTemplateInputs() {
+      const addrIn = document.getElementById("tpl-input-address");
+      const coordIn = document.getElementById("tpl-input-coords");
+      const n1In = document.getElementById("tpl-input-note1");
+      const n2In = document.getElementById("tpl-input-note2");
+      if (addrIn) addrIn.value = stampTemplate.addressText || "";
+      if (coordIn) coordIn.value = stampTemplate.coordsText || "";
+      if (n1In) n1In.value = stampTemplate.note1 || "";
+      if (n2In) n2In.value = stampTemplate.note2 || "";
+    }
+
+    function openStampTemplateSheet() {
+      syncStampTemplateInputs();
+      refreshStampOverlayUI();
+      const sheet = document.getElementById("stamp-template-sheet");
+      if (sheet) sheet.classList.remove("hidden");
+    }
+
+    function closeStampTemplateSheet() {
+      const sheet = document.getElementById("stamp-template-sheet");
+      if (sheet) sheet.classList.add("hidden");
+    }
+
+    function toggleStampField(fieldKey) {
+      stampTemplate[fieldKey] = !stampTemplate[fieldKey];
+      saveStampTemplate();
+      refreshStampOverlayUI();
+    }
+
+    function updateStampFieldText(fieldKey, val) {
+      stampTemplate[fieldKey] = val;
+      saveStampTemplate();
+      refreshStampOverlayUI();
+    }
+
+    function handleStampLogoUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      inputEl.value = "";
+      const reader = new FileReader();
+      reader.onload = e => {
+        stampTemplate.logoDataUrl = e.target.result;
+        stampTemplate.showLogo = true;
+        saveStampTemplate();
+        refreshStampOverlayUI();
+        showAppToast("Logo templat berhasil diperbarui.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearStampLogo() {
+      stampTemplate.logoDataUrl = "";
+      stampTemplate.showLogo = false;
+      saveStampTemplate();
+      refreshStampOverlayUI();
+    }
+
+    function resetStampTemplateDefaults() {
+      stampTemplate = Object.assign({}, DEFAULT_STAMP_TEMPLATE);
+      saveStampTemplate();
+      syncStampTemplateInputs();
+      refreshStampOverlayUI();
+      showAppToast("Templat direset ke pengaturan awal.");
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      words.forEach(w => {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawStampRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    async function loadLogoImageOptional(dataUrl) {
+      if (!dataUrl) return null;
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    async function captureStampPhoto() {
+      const video = document.getElementById("stamp-video");
+      if (!video || !stampCameraState.stream || video.videoWidth === 0) {
+        showAppToast("Kamera belum siap. Coba sebentar lagi.", "error");
+        return;
+      }
+
+      // Flash feedback
+      const flash = document.getElementById("stamp-flash");
+      if (flash) {
+        flash.classList.remove("stamp-flash-active");
+        void flash.offsetWidth;
+        flash.classList.add("stamp-flash-active");
+      }
+
+      const OUT_W = 1120;
+      const OUT_H = 840;
+      const canvas = document.createElement("canvas");
+      canvas.width = OUT_W;
+      canvas.height = OUT_H;
+      const ctx = canvas.getContext("2d");
+
+      // Center-crop video frame to 4:3 with zoom applied
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const targetRatio = OUT_W / OUT_H;
+      const srcRatio = vw / vh;
+      let baseW = vw;
+      let baseH = vh;
+      if (srcRatio > targetRatio) {
+        baseW = vh * targetRatio;
+      } else {
+        baseH = vw / targetRatio;
+      }
+      const zoom = stampCameraState.zoom || 1;
+      const cropW = baseW / zoom;
+      const cropH = baseH / zoom;
+      const sx = (vw - cropW) / 2;
+      const sy = (vh - cropH) / 2;
+
+      ctx.save();
+      if (stampCameraState.facingMode === "user") {
+        ctx.translate(OUT_W, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, OUT_W, OUT_H);
+      ctx.restore();
+
+      // Subtle bottom gradient for crisp text contrast
+      const grad = ctx.createLinearGradient(0, OUT_H * 0.55, 0, OUT_H);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(1, "rgba(0,0,0,0.48)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, OUT_H * 0.55, OUT_W, OUT_H * 0.45);
+
+      const now = new Date();
+      const timeStr = formatStampClockWIB(now);
+      const dateStr = formatStampDateID(now);
+      const photoCode = stampCameraState.currentCode || generateStampPhotoCode();
+      const logoImg = (stampTemplate.showLogo && stampTemplate.logoDataUrl)
+        ? await loadLogoImageOptional(stampTemplate.logoDataUrl)
+        : null;
+
+      // Measure bottom-up stack from bottom-left margin
+      const padX = 32;
+      const bottomY = OUT_H - 30;
+      let cursorY = bottomY;
+      ctx.textBaseline = "bottom";
+
+      // 1. Kode Foto
+      if (stampTemplate.showCode) {
+        ctx.font = "600 18px 'JetBrains Mono', monospace";
+        ctx.shadowColor = "rgba(0,0,0,0.85)";
+        ctx.shadowBlur = 6;
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.fillText(`Kode Foto: ${photoCode}`, padX, cursorY);
+        cursorY -= 30;
+      }
+
+      // 2. Notes (note2 then note1)
+      ctx.font = "700 22px 'Plus Jakarta Sans', 'Inter', sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      if (stampTemplate.showNote2 && stampTemplate.note2) {
+        ctx.fillText(stampTemplate.note2, padX, cursorY);
+        cursorY -= 28;
+      }
+      if (stampTemplate.showNote1 && stampTemplate.note1) {
+        ctx.fillText(stampTemplate.note1, padX, cursorY);
+        cursorY -= 34;
+      }
+
+      // 3. Yellow bar meta block (date, address, coords)
+      const metaLines = [];
+      if (stampTemplate.showDate) metaLines.push({ text: dateStr, font: "700 22px 'Plus Jakarta Sans', 'Inter', sans-serif", color: "#FFFFFF" });
+      if (stampTemplate.showAddress && stampTemplate.addressText) {
+        ctx.font = "600 20px 'Plus Jakarta Sans', 'Inter', sans-serif";
+        wrapCanvasText(ctx, stampTemplate.addressText, 640).forEach(line => {
+          metaLines.push({ text: line, font: "600 20px 'Plus Jakarta Sans', 'Inter', sans-serif", color: "rgba(255,255,255,0.95)" });
+        });
+      }
+      if (stampTemplate.showCoords && stampTemplate.coordsText) {
+        metaLines.push({ text: stampTemplate.coordsText, font: "600 18px 'JetBrains Mono', monospace", color: "rgba(255,255,255,0.92)" });
+      }
+
+      if (metaLines.length > 0) {
+        const lineH = 27;
+        const blockH = metaLines.length * lineH;
+        const topMetaY = cursorY - blockH + 4;
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(padX, topMetaY, 6, blockH - 4);
+
+        ctx.shadowColor = "rgba(0,0,0,0.85)";
+        ctx.shadowBlur = 5;
+        let lineY = topMetaY + lineH - 4;
+        metaLines.forEach(item => {
+          ctx.font = item.font;
+          ctx.fillStyle = item.color;
+          ctx.fillText(item.text, padX + 18, lineY);
+          lineY += lineH;
+        });
+        cursorY = topMetaY - 14;
+      }
+
+      // 4. White badge: Time + Logo
+      const showTime = Boolean(stampTemplate.showTime);
+      const showLogo = Boolean(logoImg);
+      if (showTime || showLogo) {
+        ctx.shadowBlur = 0;
+        let badgeW = 28;
+        let timeTextW = 0;
+        let wibTextW = 0;
+        if (showTime) {
+          ctx.font = "800 44px 'JetBrains Mono', monospace";
+          timeTextW = ctx.measureText(timeStr).width;
+          ctx.font = "700 18px 'Plus Jakarta Sans', 'Inter', sans-serif";
+          wibTextW = ctx.measureText("WIB").width;
+          badgeW += timeTextW + 8 + wibTextW;
+        }
+        if (showTime && showLogo) badgeW += 16;
+        if (showLogo) badgeW += 54;
+        const badgeH = 68;
+        const badgeY = cursorY - badgeH;
+
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        drawStampRoundedRect(ctx, padX, badgeY, badgeW, badgeH, 12);
+        ctx.fill();
+
+        let bx = padX + 14;
+        if (showTime) {
+          ctx.fillStyle = "#0F294A";
+          ctx.textBaseline = "middle";
+          ctx.font = "800 44px 'JetBrains Mono', monospace";
+          ctx.fillText(timeStr, bx, badgeY + badgeH / 2 + 2);
+          bx += timeTextW + 6;
+          ctx.font = "700 18px 'Plus Jakarta Sans', 'Inter', sans-serif";
+          ctx.fillText("WIB", bx, badgeY + badgeH / 2 + 8);
+          bx += wibTextW + 16;
+        }
+        if (showLogo) {
+          const lr = 26;
+          const cx = bx + lr;
+          const cy = badgeY + badgeH / 2;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, lr, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(logoImg, cx - lr, cy - lr, lr * 2, lr * 2);
+          ctx.restore();
+        }
+      }
+
+      const pdfFrameDataUrl = canvas.toDataURL("image/jpeg", 0.88);
+      const cat = pdfState.categories[stampCameraState.catIndex];
+      if (!cat) return;
+
+      cat.photos.push({
+        id: `photo_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+        pdfFrameDataUrl,
+        name: `stamp_${photoCode}.jpg`
+      });
+
+      stampCameraState.currentCode = generateStampPhotoCode();
+      renderPdfCategories();
+      updateStampCategoryBadge();
+      showAppToast(`Foto ber-watermark berhasil ditambahkan (${cat.photos.length} foto).`);
+    }
+  </script>
+
 </body>
 </html>
